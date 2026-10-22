@@ -519,7 +519,13 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 <span>Generated Build Command</span>
               </div>
-              <button class="btn btn-primary btn-sm" id="copy-cmd-btn">Copy Command</button>
+              <div class="output-header-actions">
+                <button class="btn btn-secondary btn-sm" id="copy-cmd-btn">Copy Command</button>
+                <button class="btn btn-primary btn-sm" id="simulate-build-btn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span id="simulate-build-btn-text">Simulate Build</span>
+                </button>
+              </div>
             </div>
 
             <!-- Volume ID Live Validator -->
@@ -527,7 +533,7 @@
               <div>
                 <span>VolID: </span>
                 <code id="output-volid-val">APEX-EDGE-44-AI</code>
-                <span style="color:var(--text-muted); font-size: 0.7rem; margin-left: 0.4rem;" id="output-volid-count">16 / 32 chars</span>
+                <span style="color:var(--text-muted); font-size: 0.7rem; margin-left: 0.4rem;" id="output-volid-count">15 / 32 chars</span>
               </div>
               <span class="volid-status valid" id="output-volid-status">VALID ISO9660</span>
             </div>
@@ -545,8 +551,49 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
               </p>
             </div>
 
-            <div style="font-size:0.75rem; color:var(--text-muted); line-height: 1.5;">
-              💡 <strong>Note:</strong> Builds run chrooted with <code>--no-virt</code> on Linux hosts with at least 25GB free space in <code>/var/tmp</code>.
+            <!-- Dynamic Build Status Tracker Component -->
+            <div class="build-tracker" id="build-tracker" aria-live="polite">
+              <div class="build-tracker-header">
+                <div class="build-tracker-title-row">
+                  <span class="build-state-indicator idle" id="build-state-dot" aria-hidden="true"></span>
+                  <span class="build-tracker-title">Build Pipeline Status</span>
+                  <span class="build-state-label idle" id="build-state-label">Ready</span>
+                </div>
+                <div class="build-tracker-metrics">
+                  <span class="build-metric-item" id="build-stage-counter">Stage 0 / 7</span>
+                  <span class="build-metric-sep" aria-hidden="true">·</span>
+                  <span class="build-metric-item" id="build-elapsed-time">00:00.0</span>
+                  <span class="build-metric-sep" aria-hidden="true">·</span>
+                  <span class="build-metric-pct" id="build-progress-pct">0%</span>
+                </div>
+              </div>
+
+              <!-- Progress Bar Track -->
+              <div class="build-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="build-progress-bar-wrap">
+                <div class="build-progress-fill" id="build-progress-fill"></div>
+              </div>
+
+              <!-- Current Active Phase Subtitle -->
+              <div class="build-phase-bar">
+                <span class="build-phase-text" id="build-phase-text">Awaiting build execution for APEX-EDGE-44-AI</span>
+                <div class="build-log-controls">
+                  <button type="button" class="build-log-action-btn" id="copy-build-log-btn" title="Copy build logs">Copy Log</button>
+                  <button type="button" class="build-log-action-btn" id="reset-build-btn" title="Reset build tracker">Reset</button>
+                </div>
+              </div>
+
+              <!-- Streaming Status Log Window -->
+              <div class="build-log-window" id="build-log-window" role="log" aria-label="Simulated ISO build output logs">
+                <div class="build-log-line log-muted">
+                  <span class="log-ts">[00:00.0]</span>
+                  <span class="log-tag tag-info">READY</span>
+                  <span class="log-msg">Pipeline initialized. Click "Simulate Build" to run the chroot ISO generator sequence.</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:0.75rem; color:var(--text-muted); line-height: 1.5; margin-top: 1rem;">
+              <strong>Note:</strong> Builds run chrooted with <code>--no-virt</code> on Linux hosts with at least 25GB free space in <code>/var/tmp</code>.
             </div>
           </div>
         </div>

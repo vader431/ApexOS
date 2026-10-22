@@ -1071,7 +1071,16 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   margin-bottom: 1.25rem;
+}
+
+.output-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .output-badge {
@@ -1085,6 +1094,7 @@ h1, h2, h3, h4 {
   background: rgba(0, 180, 216, 0.15);
   color: var(--apex-cyan-light);
   border: 1px solid var(--border-glow);
+  white-space: nowrap;
 }
 
 .volid-validator {
@@ -1092,6 +1102,7 @@ h1, h2, h3, h4 {
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   background: rgba(0, 0, 0, 0.4);
   padding: 0.5rem 0.75rem;
@@ -1128,7 +1139,7 @@ h1, h2, h3, h4 {
   color: var(--text-muted);
   border-top: 1px solid var(--border-subtle);
   padding-top: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .output-recipe-info p {
@@ -1140,6 +1151,223 @@ h1, h2, h3, h4 {
   background: rgba(255, 255, 255, 0.05);
   padding: 0.15rem 0.4rem;
   border-radius: 4px;
+}
+
+/* Dynamic Build Status Tracker */
+.build-tracker {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.25rem;
+}
+
+.build-tracker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.build-tracker-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.build-state-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-muted);
+}
+
+.build-state-indicator.idle {
+  background: var(--text-muted);
+}
+
+.build-state-indicator.running {
+  background: var(--apex-cyan);
+  box-shadow: 0 0 8px var(--apex-cyan);
+}
+
+.build-state-indicator.completed {
+  background: var(--apex-emerald);
+}
+
+.build-state-indicator.aborted {
+  background: var(--apex-amber);
+}
+
+.build-tracker-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.build-state-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.build-state-label.idle { color: var(--text-muted); }
+.build-state-label.running { color: var(--apex-cyan-light); }
+.build-state-label.completed { color: var(--apex-emerald); }
+.build-state-label.aborted { color: var(--apex-amber); }
+
+.build-tracker-metrics {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.build-metric-sep {
+  color: var(--text-muted);
+}
+
+.build-metric-pct {
+  color: var(--text-primary);
+  font-weight: 700;
+  min-width: 3ch;
+  text-align: right;
+}
+
+.build-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #05070a;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 0.65rem;
+}
+
+.build-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--apex-blue) 0%, var(--apex-cyan) 65%, var(--apex-cyan-light) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.build-progress-fill.completed {
+  background: linear-gradient(90deg, #059669 0%, var(--apex-emerald) 100%);
+}
+
+.build-progress-fill.aborted {
+  background: linear-gradient(90deg, #d97706 0%, var(--apex-amber) 100%);
+}
+
+.build-phase-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.build-phase-text {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.build-log-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.build-log-action-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.build-log-action-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.build-log-window {
+  background: #05070a;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  height: 175px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.73rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.build-log-window::-webkit-scrollbar {
+  width: 5px;
+}
+
+.build-log-window::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+}
+
+.build-log-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  word-break: break-word;
+}
+
+.build-log-line.log-muted {
+  color: var(--text-muted);
+}
+
+.log-ts {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.log-tag {
+  font-weight: 700;
+  flex-shrink: 0;
+  min-width: 5.5ch;
+}
+
+.log-tag.tag-info { color: var(--apex-cyan); }
+.log-tag.tag-stage { color: #38bdf8; }
+.log-tag.tag-ok { color: var(--apex-emerald); }
+.log-tag.tag-warn { color: var(--apex-amber); }
+
+.log-msg {
+  color: #e2e8f0;
+  flex: 1;
 }
 
 /* Architecture Deep-Dive Grid */
