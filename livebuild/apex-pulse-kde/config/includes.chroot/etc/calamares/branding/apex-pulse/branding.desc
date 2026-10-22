@@ -1,0 +1,40 @@
+# Calamares Branding Configuration - Apex Pulse KDE (Ubuntu LTS Baseline)
+# Path: /etc/calamares/branding/apex-pulse/branding.desc
+---
+componentName:  apex-pulse
+
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:   true
+windowExpanding:        normal
+windowSize:             880px, 580px
+windowPlacement:        center
+
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "Apex Pulse"
+    shortProductName:    "Pulse"
+    version:             "24.04"
+    shortVersion:        "24.04"
+    versionedName:       "Apex Pulse 24.04 LTS KDE (Noble)"
+    shortVersionedName:  "Apex Pulse 24.04"
+    bootloaderEntryName: "Apex Pulse"
+    productUrl:          "https://github.com/apex-os"
+    supportUrl:          "https://github.com/apex-os/support"
+    bugTrackerUrl:       "https://github.com/apex-os/issues"
+    knownIssuesUrl:      "https://github.com/apex-os/issues"
+    releaseNotesUrl:     "https://github.com/apex-os/releases"
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.html"
+
+style:
+   SidebarBackground:    "#1a1b26"
+   SidebarText:          "#c0caf5"
+   SidebarTextSelect:    "#7aa2f7"
+   SidebarTextHighlight: "#bb9af7"

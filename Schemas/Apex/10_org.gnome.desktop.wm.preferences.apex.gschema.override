@@ -1,0 +1,3 @@
+[org.gnome.desktop.wm.preferences]
+titlebar-font='Inter Semi-Bold 11'
+button-layout='appmenu:minimize,maximize,close'

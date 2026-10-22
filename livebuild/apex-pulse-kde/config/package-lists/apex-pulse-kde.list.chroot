@@ -1,0 +1,97 @@
+# Apex Pulse KDE Base & Kernel Packages
+linux-generic-hwe-24.04
+linux-headers-generic-hwe-24.04
+linux-firmware
+intel-microcode
+amd64-microcode
+systemd
+systemd-sysv
+btrfs-progs
+xfsprogs
+e2fsprogs
+dosfstools
+parted
+sudo
+polkitd
+zram-tools
+
+# Network & Connectivity
+network-manager
+wpasupplicant
+curl
+wget
+rsync
+ethtool
+iproute2
+ufw
+
+# Audio & Multimedia Stack (PipeWire)
+pipewire
+pipewire-audio
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+ffmpeg
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+gstreamer1.0-vaapi
+mesa-va-drivers
+intel-media-va-driver
+
+# KDE Plasma Desktop Environment & Wayland Session
+kde-plasma-desktop
+plasma-workspace-wayland
+sddm
+sddm-theme-breeze
+plasma-nm
+plasma-pa
+powerdevil
+bluedevil
+breeze-icon-theme
+fonts-inter
+fonts-jetbrains-mono
+
+# KDE Applications & Utilities
+dolphin
+dolphin-plugins
+konsole
+kate
+spectacle
+ark
+gwenview
+plasma-discover
+plasma-discover-backend-flatpak
+
+# Packaging & Flatpak Ecosystem (Flatpak-first architecture)
+flatpak
+
+# Modern Productivity & Terminal Utilities
+git
+git-delta
+ripgrep
+fd-find
+bat
+eza
+htop
+btop
+nvtop
+jq
+tmux
+nano
+vim
+
+# Python & Build Toolchain
+python3
+python3-pip
+python3-venv
+python3-dev
+build-essential
+cmake
+ninja-build
+
+# Live Boot & Installer Utilities
+casper
+calamares

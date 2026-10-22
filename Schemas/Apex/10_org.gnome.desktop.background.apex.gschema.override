@@ -1,0 +1,12 @@
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/apex/apex-default-light.png'
+picture-uri-dark='file:///usr/share/backgrounds/apex/apex-default-dark.png'
+picture-options='zoom'
+primary-color='#090d16'
+secondary-color='#090d16'
+
+[org.gnome.desktop.screensaver]
+picture-uri='file:///usr/share/backgrounds/apex/apex-default-dark.png'
+picture-options='zoom'
+primary-color='#090d16'
+secondary-color='#090d16'

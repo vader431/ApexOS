@@ -1,0 +1,14 @@
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+font-name='Inter 10.5'
+monospace-font-name='JetBrains Mono 10'
+document-font-name='Inter 10.5'
+
+[org.gnome.desktop.wm.preferences]
+titlebar-font='Inter Semi-Bold 11'
+button-layout='appmenu:minimize,maximize,close'
+
+[org.gnome.desktop.background]
+picture-options='zoom'
+picture-uri='file:///usr/share/backgrounds/apex-dark.png'
+picture-uri-dark='file:///usr/share/backgrounds/apex-dark.png'

@@ -1,0 +1,87 @@
+# Apex Pulse Base & Kernel Packages
+linux-generic-hwe-24.04
+linux-headers-generic-hwe-24.04
+linux-firmware
+intel-microcode
+amd64-microcode
+systemd
+systemd-sysv
+btrfs-progs
+xfsprogs
+e2fsprogs
+dosfstools
+parted
+sudo
+polkitd
+zram-tools
+
+# Network & Connectivity
+network-manager
+network-manager-gnome
+wpasupplicant
+curl
+wget
+rsync
+ethtool
+iproute2
+ufw
+
+# Audio & Multimedia Stack (PipeWire)
+pipewire
+pipewire-audio
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+ffmpeg
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+gstreamer1.0-vaapi
+mesa-va-drivers
+intel-media-va-driver
+
+# GNOME Workstation Desktop Environment
+gnome-core
+gnome-tweaks
+gnome-terminal
+nautilus
+gdm3
+xdg-user-dirs
+xdg-user-dirs-gtk
+xdg-utils
+fonts-inter
+fonts-jetbrains-mono
+
+# Packaging & Flatpak Ecosystem (Flatpak-first architecture)
+flatpak
+gnome-software-plugin-flatpak
+
+# Modern Productivity & Terminal Utilities
+git
+git-delta
+ripgrep
+fd-find
+bat
+eza
+htop
+btop
+nvtop
+jq
+tmux
+nano
+vim
+
+# Python & AI Runtime Stack
+python3
+python3-pip
+python3-venv
+python3-dev
+build-essential
+cmake
+ninja-build
+
+# Live Boot & Installer Utilities
+casper
+calamares

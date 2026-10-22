@@ -1,0 +1,230 @@
+/**
+ * Apex OS Interactive Web Terminal & MOTD Simulator
+ * Simulates the dynamic pre-login issue banner and interactive ANSI MOTD
+ * from the Apex OS kickstart snippets and system overlays.
+ */
+
+class ApexTerminal {
+  constructor(containerId, inputId) {
+    this.container = document.getElementById(containerId);
+    this.input = document.getElementById(inputId);
+    this.history = [];
+    this.historyIndex = -1;
+    this.init();
+  }
+
+  init() {
+    if (!this.container || !this.input) return;
+
+    this.renderMotd();
+
+    this.input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = this.input.value.trim();
+        if (cmd) {
+          this.history.push(cmd);
+          this.historyIndex = this.history.length;
+          this.executeCommand(cmd);
+        } else {
+          this.appendOutput(`<div class="terminal-input-row"><span class="terminal-prompt-label">liveuser@apex:~$</span></div>`);
+        }
+        this.input.value = '';
+        this.scrollToBottom();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (this.historyIndex > 0) {
+          this.historyIndex--;
+          this.input.value = this.history[this.historyIndex];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (this.historyIndex < this.history.length - 1) {
+          this.historyIndex++;
+          this.input.value = this.history[this.historyIndex];
+        } else {
+          this.historyIndex = this.history.length;
+          this.input.value = '';
+        }
+      }
+    });
+
+    // Focus input on terminal click
+    this.container.addEventListener('click', () => {
+      this.input.focus();
+    });
+  }
+
+  appendOutput(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    this.container.appendChild(div);
+  }
+
+  scrollToBottom() {
+    this.container.scrollTop = this.container.scrollHeight;
+  }
+
+  clear() {
+    this.container.innerHTML = '';
+  }
+
+  renderMotd() {
+    const motd = `
+<pre><span class="term-cyan term-bold">    ___    ____  _______  __   ____  _____
+   /   |  / __ \\/ ____/ |/ /  / __ \\/ ___/
+  / /| | / /_/ / __/  |   /  / / / /\\__ \\ 
+ / ___ |/ ____/ /___ /   |  / /_/ /___/ / 
+/_/  |_/_/   /_____//_/|_|  \\____//____/  </span>
+
+<span class="term-bold">Apex OS</span> (<span class="term-blue">Apex Edge 44 Workstation</span>) - x86_64 Live Environment
+Kernel: <span class="term-green">6.14.0-58.fc44.x86_64</span> | GNOME <span class="term-green">48.2 (Wayland)</span>
+
+<span class="term-bold">System Status:</span>
+ • <span class="term-gray">Memory:</span>     3.8 GiB / 31.2 GiB (12%)  |  <span class="term-cyan">ZRAM zstd: 31.2 GiB [Active]</span>
+ • <span class="term-gray">Storage:</span>    Btrfs Subvolumes: <span class="term-blue">@ (root), @home, @var, @snapshots</span>
+ • <span class="term-gray">Network:</span>    enp5s0: <span class="term-yellow">192.168.1.142</span> (DHCP)
+ • <span class="term-gray">Web Console:</span><span class="term-cyan">https://192.168.1.142:9090</span> (Cockpit Socket Active)
+ • <span class="term-gray">AI Studio:</span>  ComfyUI Service [<span class="term-green">ACTIVE</span>] on <span class="term-cyan">http://127.0.0.1:8188</span>
+ • <span class="term-gray">GPU Accel:</span>  NVIDIA GeForce RTX (CUDA 12.4 / Driver 570.86)
+
+Type <span class="term-cyan term-bold">'help'</span> to inspect simulated commands or test the ISO generator.</pre>`;
+    this.appendOutput(motd);
+  }
+
+  executeCommand(cmd) {
+    // Print prompt line
+    this.appendOutput(`
+      <div style="margin-top: 0.5rem; margin-bottom: 0.25rem;">
+        <span class="terminal-prompt-label">liveuser@apex:~$</span> <span style="color:#ffffff;">${this.escapeHtml(cmd)}</span>
+      </div>
+    `);
+
+    const parts = cmd.split(' ');
+    const root = parts[0].toLowerCase();
+
+    switch (root) {
+      case 'help':
+        this.appendOutput(`
+<pre><span class="term-bold">Available Interactive Commands:</span>
+  <span class="term-cyan">motd</span>              Print the dynamic pre-login issue banner and telemetry
+  <span class="term-cyan">editions</span>          Display the 6 distribution baselines and VolIDs
+  <span class="term-cyan">build-iso</span>         Simulate the universal Live ISO generator script
+  <span class="term-cyan">apex-fetch-model</span>  Simulate the AI model downloader utility
+  <span class="term-cyan">podman ps</span>         Inspect active container Quadlets and services
+  <span class="term-cyan">zramctl</span>           Inspect ZRAM memory swap device and compression
+  <span class="term-cyan">uname -a</span>          Print kernel architecture and release
+  <span class="term-cyan">clear</span>             Clear the terminal screen
+</pre>`);
+        break;
+
+      case 'motd':
+        this.renderMotd();
+        break;
+
+      case 'editions':
+        this.appendOutput(`
+<pre><span class="term-bold">Apex OS Unified Distribution Matrix:</span>
+┌─────────────────────┬──────────────────┬───────────────────┬─────────────────────┐
+│ Edition             │ Baseline         │ Desktop / Role    │ Volume ID (<=32)    │
+├─────────────────────┼──────────────────┼───────────────────┼─────────────────────┤
+│ <span class="term-cyan">Apex Edge</span>           │ Fedora 44        │ GNOME 48 / Plasma6│ APEX-EDGE-44-WS     │
+│ <span class="term-magenta">Apex Edge AI Studio</span> │ Fedora 44 + CUDA │ ComfyUI Native    │ APEX-EDGE-44-AI     │
+│ <span class="term-blue">Apex Velocity</span>       │ Arch Rolling     │ GNOME 48 Wayland  │ APEX_VELOCITY       │
+│ <span class="term-yellow">Apex Pulse</span>          │ Ubuntu LTS       │ GNOME 48 / Plasma6│ APEX_PULSE_LTS      │
+│ <span class="term-magenta">Apex Horizon</span>        │ Debian 13        │ GNOME 48 Calamares│ APEX_HORIZON_13     │
+│ <span class="term-green">Apex Iron</span>           │ Rocky Linux 9    │ GNOME 40 / Server │ APEX-IRON-9-SRV     │
+│ <span class="term-blue">Apex Core</span>           │ AlmaLinux 9      │ GNOME 40 / Server │ APEX-CORE-9-SRV     │
+└─────────────────────┴──────────────────┴───────────────────┴─────────────────────┘</pre>`);
+        break;
+
+      case 'build-iso':
+        this.appendOutput(`
+<pre><span class="term-bold">Apex OS Universal Image Builder (scripts/build-iso.sh)</span>
+Usage: sudo ./scripts/build-iso.sh [OPTIONS]
+
+Options:
+  --distro  [fedora|rocky|alma]      Target distribution ecosystem
+  --release [44|9]                   Release version identifier
+  --spin    [workstation|kde|xfce|server|ai] Target desktop or headless profile
+  --no-virt                          Run direct chroot build (requires root & loop)
+  --test                             Trigger post-build automated QEMU smoke test
+
+Example:
+  <span class="term-cyan">sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</span></pre>`);
+        break;
+
+      case 'apex-fetch-model':
+        const flag = parts[1] || '--list';
+        if (flag === '--list') {
+          this.appendOutput(`
+<pre><span class="term-bold">Curated Models in Apex AI Registry:</span>
+  • <span class="term-cyan">sdxl-base-1.0</span>       Stable Diffusion XL Base (6.94 GB) -> /var/lib/comfyui/models/checkpoints/
+  • <span class="term-cyan">flux-1-schnell</span>      FLUX.1 Schnell 4-step (23.8 GB)   -> /var/lib/comfyui/models/unet/
+  • <span class="term-cyan">sd-turbo</span>            SD Turbo Realtime 512 (2.1 GB)    -> /var/lib/comfyui/models/checkpoints/
+  • <span class="term-cyan">controlnet-canny</span>    ControlNet 1.1 Canny (1.45 GB)    -> /var/lib/comfyui/models/controlnet/
+
+Use: <span class="term-yellow">apex-fetch-model --get &lt;model-name&gt;</span> to download with SHA-256 validation.</pre>`);
+        } else if (flag === '--get') {
+          const modelName = parts[2] || 'sd-turbo';
+          this.appendOutput(`
+<pre>[+] Fetching model: <span class="term-cyan">${modelName}</span>
+[+] Target Directory: /var/lib/comfyui/models/checkpoints/
+[+] Downloading: 100% [==================================] 2.1 GB (78.4 MB/s)
+[+] Verifying SHA-256 checksum... <span class="term-green">OK</span>
+[+] Permissions granted to group: <span class="term-blue">comfyui</span>
+[✓] Model ready in ComfyUI workflow graph.</pre>`);
+        } else {
+          this.appendOutput(`<div class="term-yellow">Unknown argument. Try 'apex-fetch-model --list' or 'apex-fetch-model --get sd-turbo'</div>`);
+        }
+        break;
+
+      case 'podman':
+        if (parts[1] === 'ps') {
+          this.appendOutput(`
+<pre>CONTAINER ID  IMAGE                              COMMAND               CREATED        STATUS            PORTS                   NAMES
+a8f192b0c3d4  ghcr.io/comfyanonymous/comfyui:cu124  python main.py --...  2 hours ago    Up 2 hours        0.0.0.0:8188->8188/tcp  comfyui-quadlet
+3c9e11f0a2e7  systemd/cockpit-ws:latest          /usr/libexec/cock...  4 days ago     Up 4 days (socket) 0.0.0.0:9090->9090/tcp  cockpit-service</pre>`);
+        } else {
+          this.appendOutput(`<pre>Emulated podman. Try: <span class="term-cyan">podman ps</span></pre>`);
+        }
+        break;
+
+      case 'zramctl':
+        this.appendOutput(`
+<pre>NAME       ALGORITHM DISKSIZE  DATA  COMPR  TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd         31.2G  1.2G 380.4M 412.0M      16 [SWAP]
+Memory Compression Ratio: <span class="term-green">3.15x</span> | Zero-paging overhead.</pre>`);
+        break;
+
+      case 'uname':
+        this.appendOutput(`<pre>Linux apex-workstation 6.14.0-58.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Mar 29 18:22:10 UTC 2026 x86_64 GNU/Linux</pre>`);
+        break;
+
+      case 'clear':
+        this.clear();
+        break;
+
+      default:
+        this.appendOutput(`
+<pre><span class="term-magenta">bash: command not found: ${this.escapeHtml(cmd)}</span>
+Type <span class="term-cyan">'help'</span> to see available simulated commands.</pre>`);
+        break;
+    }
+  }
+
+  escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+}
+
+// Global hook for quick-command buttons
+window.runTermCommand = function(cmd) {
+  if (window.apexTerminal) {
+    const input = window.apexTerminal.input;
+    input.value = cmd;
+    window.apexTerminal.executeCommand(cmd);
+    input.value = '';
+    window.apexTerminal.scrollToBottom();
+    input.focus();
+  }
+};

@@ -1,0 +1,15 @@
+# Set Desktop Theme #
+xfconf-query -c xsettings -p /Net/ThemeName -s Arc-Dark
+xfconf-query -c xfwm4 -p /general/theme -s Arc-Dark
+
+# Set Icon Theme #
+xfconf-query -c xsettings -p /Net/IconThemeName -s Yaru
+
+
+# Window Title Font #
+xfconf-query -c xfwm4 -p /general/title_font -s "Sans Bold 10"
+
+# Set Workspace To 1 #
+xfconf-query -c xfwm4 -p /general/workspace_count -s 1
+
+

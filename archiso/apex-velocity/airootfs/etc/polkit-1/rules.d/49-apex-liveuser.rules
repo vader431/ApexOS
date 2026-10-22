@@ -1,0 +1,6 @@
+/* Apex Velocity Live User Administration Privileges */
+polkit.addRule(function(action, subject) {
+    if (subject.isInGroup("wheel") || subject.user === "liveuser") {
+        return polkit.Result.YES;
+    }
+});

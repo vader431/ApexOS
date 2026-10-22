@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex OS | Multi-Distribution Operating System Family & Live Spin Hub</title>
+  <meta name="description" content="Curated, performance-tuned, hardened Linux Live ISO spins and production server editions across Fedora, Enterprise Linux (Rocky & Alma), Arch Linux, Debian 13, and Ubuntu LTS.">
+  <meta name="keywords" content="Apex OS, Fedora 44, Rocky Linux 9, AlmaLinux 9, Arch Linux, Debian 13, Ubuntu LTS, ComfyUI, livemedia-creator, mkarchiso, live-build, Linux ISO">
+  <meta name="author" content="Apex OS Engineering Team">
+
+  <!-- OpenGraph / Social Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apex OS - Multi-Distribution Operating System Family">
+  <meta property="og:description" content="Turnkey AI workstations, hardened enterprise servers, and modern desktop Live spins across 6 unified Linux ecosystems.">
+  <meta property="og:image" content="assets/wallpapers/apex-default-dark.png">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/apex-mark.svg">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Ambient Radiant Glow Orbs -->
+  <div class="ambient-glow ambient-glow-1"></div>
+  <div class="ambient-glow ambient-glow-2"></div>
+  <div class="ambient-glow ambient-glow-3"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand" aria-label="Apex OS Home">
+        <img src="assets/icons/apex-mark.svg" alt="Apex OS Emblem" class="brand-logo-img">
+        <div class="brand-text">APEX <span>OS</span></div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#editions" class="nav-link">Editions</a></li>
+          <li><a href="#terminal-section" class="nav-link">Terminal Simulator</a></li>
+          <li><a href="#configurator" class="nav-link">ISO Builder</a></li>
+          <li><a href="#architecture" class="nav-link">Architecture</a></li>
+          <li><a href="#quickstart" class="nav-link">Quickstart</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#configurator" class="btn btn-primary btn-sm">
+          <span>Configure ISO</span>
+          <svg class="btn-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>Apex OS 2026.10 • 6 Linux Ecosystems Unified</span>
+        </div>
+
+        <h1 class="hero-title">
+          The Engineered Linux Universe <br>
+          <span class="text-gradient">Redefined for Speed & Precision</span>
+        </h1>
+
+        <p class="hero-description">
+          A synchronized family of performance-tuned, hardened, and container-ready Live Workstations and Production Servers spanning <strong>Fedora 44</strong>, <strong>Enterprise Linux (Rocky &amp; Alma)</strong>, <strong>Arch Linux</strong>, <strong>Debian 13</strong>, and <strong>Ubuntu LTS</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#configurator" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Launch ISO Configurator</span>
+          </a>
+          <a href="#terminal-section" class="btn btn-secondary">
+            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Try Terminal Demo</span>
+          </a>
+          <a href="#editions" class="btn btn-secondary">
+            <span>Explore 6 Editions</span>
+          </a>
+        </div>
+
+        <!-- Hero Stats Bar -->
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-number">6<span>+</span></div>
+            <div class="stat-label">Distro Baselines</div>
+            <div class="stat-subtext">Fedora, Arch, Debian, Ubuntu, EL9</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">AI<span> Ready</span></div>
+            <div class="stat-label">Turnkey ComfyUI</div>
+            <div class="stat-subtext">CUDA 12.4 &amp; ROCm 6.2 autodetection</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100<span>%</span></div>
+            <div class="stat-label">ZRAM zstd Swap</div>
+            <div class="stat-subtext">Zero out-of-memory kernel locks</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">Podman<span> 5</span></div>
+            <div class="stat-label">Cockpit Web Socket</div>
+            <div class="stat-subtext">Headless port 9090 management</div>
+          </div>
+        </div>
+
+        <!-- Wallpaper Showcase Frame -->
+        <div class="showcase-container">
+          <div class="showcase-header">
+            <div class="showcase-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Apex Official Desktop Identity (4K UHD)</span>
+            </div>
+            <div class="showcase-controls">
+              <button class="theme-toggle-btn active" id="theme-btn-dark" aria-label="Show Dark Theme">Dark Mode</button>
+              <button class="theme-toggle-btn" id="theme-btn-light" aria-label="Show Light Theme">Light Mode</button>
+            </div>
+          </div>
+          <div class="showcase-preview-frame">
+            <img src="assets/wallpapers/apex-default-dark.png" alt="Apex OS Dark Wallpaper" class="showcase-wallpaper" id="showcase-wp-dark">
+            <img src="assets/wallpapers/apex-default-light.png" alt="Apex OS Light Wallpaper" class="showcase-wallpaper hidden" id="showcase-wp-light">
+            <div class="showcase-overlay-info">
+              <span class="showcase-badge">THEME OVERLAY</span>
+              <span class="showcase-caption" id="showcase-caption">Apex Cybernetic Dark UHD (GNOME 48 / Plasma 6 default)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Distribution Editions Matrix -->
+    <section id="editions">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Distribution Family</div>
+          <h2 class="section-title">Engineered Across Six Universes</h2>
+          <p class="section-subtitle">
+            Every edition shares our unified visual identity, dynamic terminal MOTD, and ZRAM memory engine, built natively with the distribution's best-in-class tooling.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">All Editions (6)</button>
+          <button class="filter-btn" data-filter="workstation">Workstations</button>
+          <button class="filter-btn" data-filter="ai">AI Studio</button>
+          <button class="filter-btn" data-filter="server">Headless Servers</button>
+          <button class="filter-btn" data-filter="rolling">Rolling Release</button>
+          <button class="filter-btn" data-filter="lts">Long Term Support</button>
+        </div>
+
+        <!-- Editions Grid -->
+        <div class="editions-grid">
+          
+          <!-- Card 1: Apex Edge (Fedora 44) -->
+          <article class="edition-card" data-category="workstation">
+            <div>
+              <div class="card-top">
+                <span class="distro-badge fedora">Fedora 44</span>
+                <span class="status-pill">Active Live ISO</span>
+              </div>
+              <h3 class="edition-name">Apex Edge Workstation</h3>
+              <div class="edition-baseline">Fedora 44 • GNOME 48/50 &amp; KDE Plasma 6</div>
+              <p class="edition-desc">
+                Bleeding-edge developer flagship featuring DNF 5, modern PipeWire audio, Btrfs subvolumes (@, @home, @var), and pre-seeded VS Code &amp; Chrome repositories.
+              </p>
+              <div class="feature-tag-list">
+                <span class="feature-tag">Btrfs zstd</span>
+                <span class="feature-tag">DNF 5</span>
+                <span class="feature-tag">GNOME 48</span>
+                <span class="feature-tag">Plasma 6</span>
+                <span class="feature-tag">ZRAM Swap</span>
+              </div>
+              <div class="volid-box">
+                <span>Volume ID:</span>
+                <code>APEX-EDGE-44-WS</code>
+              </div>
+            </div>
+            <div class="edition-actions">
+              <button class="btn btn-secondary btn-sm" onclick="selectAndConfigure('fedora', 'workstation-gnome')">Configure</button>
+              <a href="#quickstart" class="btn btn-primary btn-sm">Build ISO</a>
+            </div>
+          </article>
+
+          <!-- Card 2: Apex Edge AI Studio (ComfyUI) -->
+          <article class="edition-card featured" data-category="ai workstation">
+            <div>
+              <div class="card-top">
+                <span class="distro-badge fedora">Fedora 44 + AI</span>
+                <span class="status-pill">Flagship Edition</span>
+              </div>
+              <h3 class="edition-name">Apex Edge AI Studio</h3>
+              <div class="edition-baseline">Fedora 44 • ComfyUI + CUDA / ROCm</div>
+              <p class="edition-desc">
+                Turnkey generative image &amp; video workstation. Pre-configured with NVIDIA CUDA 12.4, automated hardware GPU sensing, native systemd ComfyUI service, and the <code>apex-fetch-model</code> CLI.
+              </p>
+              <div class="feature-tag-list">
+                <span class="feature-tag">NVIDIA CUDA 12.4</span>
+                <span class="feature-tag">ComfyUI Systemd</span>
+                <span class="feature-tag">PyTorch 2.6</span>
+                <span class="feature-tag">Podman Quadlets</span>
+                <span class="feature-tag">Model Fetch CLI</span>
+              </div>
+              <div class="volid-box">
+                <span>Volume ID:</span>
+                <code>APEX-EDGE-44-AI</code>
+              </div>
+            </div>
+            <div class="edition-actions">
+              <button class="btn btn-secondary btn-sm" onclick="selectAndConfigure('fedora', 'ai')">Configure</button>
+              <a href="#quickstart" class="btn btn-primary btn-sm">Build ISO</a>
+            </div>
+          </article>
+
+          <!-- Card 3: Apex Velocity (Arch Linux) -->
+          <article class="edition-card" data-category="rolling workstation">
+            <div>
+              <div class="card-top">
+                <span class="distro-badge arch">Arch Linux</span>
+                <span class="status-pill">Rolling Baseline</span>
+              </div>
+              <h3 class="edition-name">Apex Velocity</h3>
+              <div class="edition-baseline">Arch Linux Rolling • GNOME 48 Wayland</div>
+              <p class="edition-desc">
+                High-performance rolling distribution generated via <code>mkarchiso</code>. Features modern Calamares visual installer, Snapper-assisted Btrfs snapshots, and zstd-compressed squashfs.
+              </p>
+              <div class="feature-tag-list">
+                <span class="feature-tag">mkarchiso</span>
+                <span class="feature-tag">Calamares</span>
+                <span class="feature-tag">GNOME 48</span>
+                <span class="feature-tag">Snapper Btrfs</span>
+                <span class="feature-tag">Pacman</span>
+              </div>
+              <div class="volid-box">
+                <span>Volume ID:</span>
+                <code>APEX_VELOCITY</code>
+              </div>
+            </div>
+            <div class="edition-actions">
+              <button class="btn btn-secondary btn-sm" onclick="selectAndConfigure('arch', 'workstation-gnome')">Configure</button>
+              <a href="#quickstart" class="btn btn-primary btn-sm">Build ISO</a>
+            </div>
+          </article>
+
+          <!-- Card 4: Apex Pulse (Ubuntu LTS) -->
+          <article class="edition-card" data-category="lts workstation">
+            <div>
+              <div class="card-top">
+                <span class="distro-badge ubuntu">Ubuntu LTS</span>
+                <span class="status-pill">Commercial LTS</span>
+              </div>
+              <h3 class="edition-name">Apex Pulse &amp; Pulse KDE</h3>
+              <div class="edition-baseline">Ubuntu Noble / Resolute • GNOME &amp; Plasma 6</div>
+              <p class="edition-desc">
+                High-stability LTS with commercial compatibility. Snap-free native deb Firefox via Mozilla official APT repository, pre-configured Flathub integration, and Calamares installer.
+              </p>
+              <div class="feature-tag-list">
+                <span class="feature-tag">live-build</span>
+                <span class="feature-tag">Flatpak First</span>
+                <span class="feature-tag">Native .deb Firefox</span>
+                <span class="feature-tag">Plasma 6 Wayland</span>
+                <span class="feature-tag">Calamares</span>
+              </div>
+              <div class="volid-box">
+                <span>Volume ID:</span>
+                <code>APEX_PULSE_LTS</code>
+              </div>
+            </div>
+            <div class="edition-actions">
+              <button class="btn btn-secondary btn-sm" onclick="selectAndConfigure('ubuntu', 'workstation-gnome')">Configure</button>
+              <a href="#quickstart" class="btn btn-primary btn-sm">Build ISO</a>
+            </div>
+          </article>
+
+          <!-- Card 5: Apex Horizon (Debian 13) -->
+          <article class="edition-card" data-category="workstation">
+            <div>
+              <div class="card-top">
+                <span class="distro-badge debian">Debian 13</span>
+                <span class="status-pill">Trixie Baseline</span>
+              </div>
+              <h3 class="edition-name">Apex Horizon</h3>
+              <div class="edition-baseline">Debian 13 (Trixie) • GNOME 48 Wayland</div>
+              <p class="edition-desc">
+                The universal rock-solid operating system engineered via <code>live-build</code> with non-free firmware, modern GNOME 48, PipeWire audio, and Calamares live installer.
+              </p>
+              <div class="feature-tag-list">
+                <span class="feature-tag">Debian Trixie</span>
+                <span class="feature-tag">Non-Free Firmware</span>
+                <span class="feature-tag">Calamares</span>
+                <span class="feature-tag">PipeWire</span>
+                <span class="feature-tag">Hybrid ISO</span>
+              </div>
+              <div class="volid-box">
+                <span>Volume ID:</span>
+                <code>APEX_HORIZON_13</code>
+              </div>
+            </div>
+            <div class="edition-actions">
+              <button class="btn btn-secondary btn-sm" onclick="selectAndConfigure('debian', 'workstation-gnome')">Configure</button>
+              <a href="#quickstart" class="btn btn-primary btn-sm">Build ISO</a>
+            </div>
+          </article>
+
+          <!-- Card 6: Apex Iron & Apex Core (Rocky & Alma 9) -->
+          <article class="edition-card" data-category="server workstation">
+            <div>
+              <div class="card-top">
+                <span class="distro-badge rocky">Enterprise Linux 9</span>
+                <span class="status-pill">Production Ready</span>
+              </div>
+              <h3 class="edition-name">Apex Iron &amp; Apex Core</h3>
+              <div class="edition-baseline">Rocky Linux 9 &amp; AlmaLinux 9 • Enterprise Server</div>
+              <p class="edition-desc">
+                Hardened enterprise powerhouses. Configured for KVM virtualization, LVM on XFS storage, Cockpit web console (:9090), rootless Podman 5, and EPEL 9 integration.
+              </p>
+              <div class="feature-tag-list">
+                <span class="feature-tag">Rocky 9 / Alma 9</span>
+                <span class="feature-tag">LVM on XFS</span>
+                <span class="feature-tag">Cockpit :9090</span>
+                <span class="feature-tag">Podman 5</span>
+                <span class="feature-tag">KVM Libvirt</span>
+              </div>
+              <div class="volid-box">
+                <span>Volume ID:</span>
+                <code>APEX-IRON-9-SRV</code>
+              </div>
+            </div>
+            <div class="edition-actions">
+              <button class="btn btn-secondary btn-sm" onclick="selectAndConfigure('rocky', 'server')">Configure</button>
+              <a href="#quickstart" class="btn btn-primary btn-sm">Build ISO</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- In-Browser Terminal & MOTD Simulator -->
+    <section id="terminal-section" style="background: rgba(13, 18, 28, 0.4);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Interactive Terminal</div>
+          <h2 class="section-title">Live Shell &amp; Telemetry Simulator</h2>
+          <p class="section-subtitle">
+            Experience the dynamic pre-login issue banner and interactive ANSI MOTD bundled in every Apex OS release. Type commands directly below.
+          </p>
+        </div>
+
+        <div class="terminal-wrapper">
+          <div class="terminal-header">
+            <div class="terminal-window-buttons">
+              <span class="terminal-btn close"></span>
+              <span class="terminal-btn minimize"></span>
+              <span class="terminal-btn maximize"></span>
+            </div>
+            <div class="terminal-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h10M7 9l3 3-3 3"/></svg>
+              <span>liveuser@apex-workstation: ~ (tty1)</span>
+            </div>
+            <div class="terminal-actions">
+              <button class="terminal-tool-btn" onclick="window.runTermCommand('clear')">Clear</button>
+              <button class="terminal-tool-btn" onclick="window.runTermCommand('motd')">Reset MOTD</button>
+            </div>
+          </div>
+
+          <div class="terminal-body" id="terminal-body">
+            <!-- Simulated Shell Content Injected by JS -->
+          </div>
+
+          <div style="padding: 0.75rem 1.5rem; background: #0c101a; border-top: 1px solid var(--border-subtle);">
+            <div class="terminal-input-row">
+              <span class="terminal-prompt-label">liveuser@apex:~$</span>
+              <input type="text" id="terminal-cli-input" class="terminal-input" placeholder="Type a command (e.g. 'help', 'editions', 'apex-fetch-model', 'build-iso')..." autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Command Chips -->
+        <div class="quick-commands">
+          <span style="font-size:0.75rem; color:var(--text-muted); margin-right: 0.25rem;">Try quick commands:</span>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('motd')">motd</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('editions')">editions</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('build-iso')">build-iso</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-fetch-model --list')">apex-fetch-model</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('podman ps')">podman ps</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('zramctl')">zramctl</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('clear')">clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive ISO Build Command Generator (The Configurator) -->
+    <section id="configurator">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Interactive Generator</div>
+          <h2 class="section-title">Universal ISO Command Configurator</h2>
+          <p class="section-subtitle">
+            Customize distribution, desktop environment, and hardware acceleration options to generate the exact build runner command.
+          </p>
+        </div>
+
+        <div class="configurator-grid">
+          <!-- Controls Panel -->
+          <div class="configurator-controls">
+            
+            <!-- Step 1: Distribution Family -->
+            <div class="config-group">
+              <label class="config-label">1. Choose Distribution Ecosystem</label>
+              <span class="config-hint">Select the baseline Linux ecosystem for package management &amp; kernel.</span>
+              <div class="option-cards-grid">
+                <div class="option-card-btn active" data-config-distro="fedora">
+                  <span class="option-icon">🔵</span>
+                  <span class="option-title">Fedora 44</span>
+                </div>
+                <div class="option-card-btn" data-config-distro="arch">
+                  <span class="option-icon">🏹</span>
+                  <span class="option-title">Arch Linux</span>
+                </div>
+                <div class="option-card-btn" data-config-distro="ubuntu">
+                  <span class="option-icon">🟠</span>
+                  <span class="option-title">Ubuntu LTS</span>
+                </div>
+                <div class="option-card-btn" data-config-distro="debian">
+                  <span class="option-icon">🔴</span>
+                  <span class="option-title">Debian 13</span>
+                </div>
+                <div class="option-card-btn" data-config-distro="rocky">
+                  <span class="option-icon">🟢</span>
+                  <span class="option-title">Rocky Linux 9</span>
+                </div>
+                <div class="option-card-btn" data-config-distro="alma">
+                  <span class="option-icon">🌐</span>
+                  <span class="option-title">AlmaLinux 9</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Role / Desktop Flavor -->
+            <div class="config-group">
+              <label class="config-label">2. Target Role &amp; Desktop Environment</label>
+              <span class="config-hint">Select the desktop interface or headless deployment profile.</span>
+              <div class="option-cards-grid">
+                <div class="option-card-btn active" data-config-flavor="ai">
+                  <span class="option-icon">✨</span>
+                  <span class="option-title">AI Studio (ComfyUI)</span>
+                </div>
+                <div class="option-card-btn" data-config-flavor="workstation-gnome">
+                  <span class="option-icon">🖥️</span>
+                  <span class="option-title">GNOME 48/50</span>
+                </div>
+                <div class="option-card-btn" data-config-flavor="workstation-kde">
+                  <span class="option-icon">⚡</span>
+                  <span class="option-title">KDE Plasma 6</span>
+                </div>
+                <div class="option-card-btn" data-config-flavor="xfce">
+                  <span class="option-icon">🐭</span>
+                  <span class="option-title">XFCE Lightweight</span>
+                </div>
+                <div class="option-card-btn" data-config-flavor="server">
+                  <span class="option-icon">🖧</span>
+                  <span class="option-title">Headless Server</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Hardware & Performance Optimizations -->
+            <div class="config-group">
+              <label class="config-label">3. Acceleration &amp; Feature Flags</label>
+              <span class="config-hint">Hardware drivers, memory acceleration, and developer tooling.</span>
+              <div class="checkbox-list">
+                <label class="checkbox-item" for="chk-cuda">
+                  <input type="checkbox" id="chk-cuda" checked>
+                  <div class="checkbox-text">
+                    <span class="checkbox-title">NVIDIA CUDA 12.4 &amp; Proprietary Driver Repos</span>
+                    <span class="checkbox-desc">Pre-seed official CUDA network repos and PyTorch acceleration.</span>
+                  </div>
+                </label>
+                <label class="checkbox-item" for="chk-zram">
+                  <input type="checkbox" id="chk-zram" checked>
+                  <div class="checkbox-text">
+                    <span class="checkbox-title">Dynamic ZRAM Swap (100% RAM with zstd)</span>
+                    <span class="checkbox-desc">Prevents out-of-memory kernel locks during live image testing.</span>
+                  </div>
+                </label>
+                <label class="checkbox-item" for="chk-flatpak">
+                  <input type="checkbox" id="chk-flatpak" checked>
+                  <div class="checkbox-text">
+                    <span class="checkbox-title">Flatpak First &amp; Flathub Repository</span>
+                    <span class="checkbox-desc">Pre-enable systemwide Flathub for fast sandboxed app installs.</span>
+                  </div>
+                </label>
+                <label class="checkbox-item" for="chk-dev">
+                  <input type="checkbox" id="chk-dev" checked>
+                  <div class="checkbox-text">
+                    <span class="checkbox-title">Developer Suite (VS Code, Chrome, Git tools)</span>
+                    <span class="checkbox-desc">Pre-bundle modern IDEs, PowerShell, and compilation toolchains.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Output Panel -->
+          <div class="configurator-output">
+            <div class="output-header">
+              <div class="output-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <span>Generated Build Command</span>
+              </div>
+              <button class="btn btn-primary btn-sm" id="copy-cmd-btn">Copy Command</button>
+            </div>
+
+            <!-- Volume ID Live Validator -->
+            <div class="volid-validator">
+              <div>
+                <span>VolID: </span>
+                <code id="output-volid-val">APEX-EDGE-44-AI</code>
+                <span style="color:var(--text-muted); font-size: 0.7rem; margin-left: 0.4rem;" id="output-volid-count">16 / 32 chars</span>
+              </div>
+              <span class="volid-status valid" id="output-volid-status">VALID ISO9660</span>
+            </div>
+
+            <!-- Formatted Code Output -->
+            <div class="code-output-block" id="code-command-output">sudo setenforce 0
+sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
+
+            <!-- Recipe Information -->
+            <div class="output-recipe-info">
+              <p><strong>Builder Engine:</strong> <span id="output-build-tool">livemedia-creator (Lorax)</span></p>
+              <p><strong>Kickstart / Profile:</strong> <code id="output-recipe-path">kickstarts/apex-edge-44-ai-workstation.ks</code></p>
+              <p style="margin-top: 0.65rem;" id="output-distro-desc">
+                Fedora 44 Rawhide/Branch with GNOME 48/50, NVIDIA CUDA 12.4, ComfyUI Systemd Service &amp; PyTorch 2.6.
+              </p>
+            </div>
+
+            <div style="font-size:0.75rem; color:var(--text-muted); line-height: 1.5;">
+              💡 <strong>Note:</strong> Builds run chrooted with <code>--no-virt</code> on Linux hosts with at least 25GB free space in <code>/var/tmp</code>.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Architectural Pillars Deep Dive -->
+    <section id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">System Blueprints</div>
+          <h2 class="section-title">Architectural Pillars</h2>
+          <p class="section-subtitle">
+            Engineered from source kickstarts, spec files, and systemd Quadlets to deliver uncompromising performance and security.
+          </p>
+        </div>
+
+        <div class="architecture-grid">
+          
+          <div class="arch-card">
+            <div class="arch-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5a2.5 2.5 0 0 1-5 0v-5a2.5 2.5 0 0 1 5 0z"/><circle cx="12" cy="7" r="1"/></svg>
+            </div>
+            <h3 class="arch-card-title">Turnkey Generative AI</h3>
+            <p class="arch-card-desc">
+              Hardware-sensing ComfyUI environment automatically routes workflows to CUDA, ROCm, or CPU. Native systemd service and Podman Quadlet container isolation.
+            </p>
+            <ul class="arch-spec-list">
+              <li class="arch-spec-item">PyTorch 2.6 + Torchvision pre-installed</li>
+              <li class="arch-spec-item">CLI model fetch tool with SHA-256 verification</li>
+              <li class="arch-spec-item">Standard /var/lib/comfyui/models cache hierarchy</li>
+            </ul>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3 class="arch-card-title">Memory &amp; Storage Tuning</h3>
+            <p class="arch-card-desc">
+              Aggressive dynamic ZRAM swap configuration allocating 100% of RAM with zstd compression, paired with optimized volatile journald and Btrfs subvolumes.
+            </p>
+            <ul class="arch-spec-list">
+              <li class="arch-spec-item">ZRAM zstd prevents live environment OOM locks</li>
+              <li class="arch-spec-item">Btrfs subvolumes (@, @home, @var, @snapshots)</li>
+              <li class="arch-spec-item">Enterprise LVM on XFS thin-provisioning on EL9</li>
+            </ul>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="arch-card-title">Headless Web Console</h3>
+            <p class="arch-card-desc">
+              Socket-activated Cockpit on port 9090 on all Server spins. Manage Podman containers, storage pools, network interfaces, and virtual machines through a browser.
+            </p>
+            <ul class="arch-spec-list">
+              <li class="arch-spec-item">Socket activation: systemctl enable cockpit.socket</li>
+              <li class="arch-spec-item">cockpit-podman, cockpit-machines &amp; cockpit-storaged</li>
+              <li class="arch-spec-item">Dynamic pre-login IP banner on local console and SSH</li>
+            </ul>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="arch-card-title">Security &amp; Cryptography</h3>
+            <p class="arch-card-desc">
+              Strict password hashing standards (SHA-512 and yescrypt), locked root accounts, SSH hardening drop-ins, and dedicated Polkit rule sets for administrative delegation.
+            </p>
+            <ul class="arch-spec-list">
+              <li class="arch-spec-item">SHA-512 / yescrypt password hash enforcement</li>
+              <li class="arch-spec-item">49-apex-liveuser.rules passwordless elevation</li>
+              <li class="arch-spec-item">Root login locked with administrative wheel user</li>
+            </ul>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3 class="arch-card-title">Dual Installer Modernization</h3>
+            <p class="arch-card-desc">
+              Seamless graphical installation tailored to distribution conventions: Anaconda liveinst with bespoke .buildstamp on RPM targets, and dark-mode Calamares on Debian, Ubuntu &amp; Arch.
+            </p>
+            <ul class="arch-spec-list">
+              <li class="arch-spec-item">Anaconda /etc/anaconda/product.d/apex.conf</li>
+              <li class="arch-spec-item">Calamares dark-mode QSS stylesheets &amp; slideshows</li>
+              <li class="arch-spec-item">Automated Btrfs &amp; LVM partition presets</li>
+            </ul>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h3 class="arch-card-title">RPM Packaging &amp; Repos</h3>
+            <p class="arch-card-desc">
+              Dedicated <code>apex-branding</code> RPM specifications providing OS identification, GNOME/KDE schemas, Cockpit styling, and automated AppStream HiDPI metadata generation.
+            </p>
+            <ul class="arch-spec-list">
+              <li class="arch-spec-item">createrepo_c + appstream-builder automation</li>
+              <li class="arch-spec-item">Dual-platform specs (Fedora &amp; EL9 mock support)</li>
+              <li class="arch-spec-item">Compiled GLib/dconf GSettings schema overrides</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Quickstart & Build Host Guide -->
+    <section id="quickstart" style="background: rgba(13, 18, 28, 0.4);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Developer Quickstart</div>
+          <h2 class="section-title">Build Your First Apex Live ISO</h2>
+          <p class="section-subtitle">
+            Follow these copy-paste commands to prepare your host system and generate an image using the repository build scripts.
+          </p>
+        </div>
+
+        <div class="quickstart-container">
+          <!-- OS Tabs -->
+          <div class="quickstart-tabs">
+            <button class="qs-tab-btn active" data-tab="qs-fedora">Fedora / Rocky / Alma (RPM)</button>
+            <button class="qs-tab-btn" data-tab="qs-arch">Arch Linux (Velocity)</button>
+            <button class="qs-tab-btn" data-tab="qs-debian">Debian / Ubuntu (Horizon &amp; Pulse)</button>
+          </div>
+
+          <!-- Tab Content 1: Fedora/EL -->
+          <div class="qs-tab-content active" id="qs-fedora">
+            <div class="qs-step">
+              <div class="qs-step-title">
+                <span class="qs-step-num">1</span>
+                <span>Install Build Dependencies</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">Install Lorax, createrepo, and QEMU testing utilities:</p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo dnf install -y lorax lorax-lmc-novirt createrepo_c appstream-builder qemu-system-x86 pykickstart</code>
+              </div>
+            </div>
+
+            <div class="qs-step">
+              <div class="qs-step-title">
+                <span class="qs-step-num">2</span>
+                <span>Pre-Flight Checks (SELinux &amp; Storage)</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">Permissive SELinux is required for --no-virt chrooted loops:</p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo setenforce 0 &amp;&amp; losetup -f</code>
+              </div>
+            </div>
+
+            <div class="qs-step">
+              <div class="qs-step-title">
+                <span class="qs-step-num">3</span>
+                <span>Execute Universal Build Runner</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">Build the Apex Edge AI Workstation ISO:</p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</code>
+              </div>
+            </div>
+
+            <div class="qs-step">
+              <div class="qs-step-title">
+                <span class="qs-step-num">4</span>
+                <span>Smoke-Test in QEMU (UEFI)</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">Test the generated ISO in a virtual environment:</p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>./scripts/test-iso.sh --gui --uefi ~/ISO/Apex-Edge-AI-Workstation-44-*.iso</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content 2: Arch -->
+          <div class="qs-tab-content" id="qs-arch">
+            <div class="qs-step">
+              <div class="qs-step-title">
+                <span class="qs-step-num">1</span>
+                <span>Install Archiso &amp; Virtualization</span>
+              </div>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo pacman -S --needed archiso qemu-desktop ovmf</code>
+              </div>
+            </div>
+            <div class="qs-step">
+              <div class="qs-step-title">
+                <span class="qs-step-num">2</span>
+                <span>Build Apex Velocity Rolling Image</span>
+              </div>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo ./scripts/build-arch-iso.sh</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content 3: Debian / Ubuntu -->
+          <div class="qs-tab-content" id="qs-debian">
+            <div class="qs-step">
+              <div class="qs-step-title">
+                <span class="qs-step-num">1</span>
+                <span>Install Live-Build &amp; Debootstrap</span>
+              </div>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo apt update &amp;&amp; sudo apt install -y live-build debootstrap xorriso isolinux</code>
+              </div>
+            </div>
+            <div class="qs-step">
+              <div class="qs-step-title">
+                <span class="qs-step-num">2</span>
+                <span>Build Debian Horizon or Ubuntu Pulse</span>
+              </div>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo ./scripts/build-ubuntu-iso.sh --desktop kde</code>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="brand">
+            <img src="assets/icons/apex-mark.svg" alt="Apex OS" class="brand-logo-img">
+            <div class="brand-text">APEX <span>OS</span></div>
+          </a>
+          <p class="footer-brand-desc">
+            Open-source multi-distribution operating system family engineering turnkey AI studios, hardened enterprise servers, and modern desktop spins.
+          </p>
+          <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">
+            GPG Release Key: <code style="color:var(--apex-cyan);">RPM-GPG-KEY-apex-release</code>
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-column-title">Editions</div>
+          <ul class="footer-links">
+            <li><a href="#editions" class="footer-link">Apex Edge (Fedora 44)</a></li>
+            <li><a href="#editions" class="footer-link">Apex Edge AI Studio</a></li>
+            <li><a href="#editions" class="footer-link">Apex Velocity (Arch)</a></li>
+            <li><a href="#editions" class="footer-link">Apex Pulse (Ubuntu LTS)</a></li>
+            <li><a href="#editions" class="footer-link">Apex Horizon (Debian 13)</a></li>
+            <li><a href="#editions" class="footer-link">Apex Iron &amp; Core (EL9)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-column-title">Architecture</div>
+          <ul class="footer-links">
+            <li><a href="#architecture" class="footer-link">ComfyUI AI Stack</a></li>
+            <li><a href="#architecture" class="footer-link">ZRAM zstd Acceleration</a></li>
+            <li><a href="#architecture" class="footer-link">Btrfs Subvolumes Layout</a></li>
+            <li><a href="#architecture" class="footer-link">Cockpit Web Management</a></li>
+            <li><a href="#architecture" class="footer-link">Calamares &amp; Anaconda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-column-title">Resources</div>
+          <ul class="footer-links">
+            <li><a href="#configurator" class="footer-link">ISO Command Builder</a></li>
+            <li><a href="#terminal-section" class="footer-link">MOTD Terminal Simulator</a></li>
+            <li><a href="#quickstart" class="footer-link">Build Host Requirements</a></li>
+            <li><a href="../README.md" class="footer-link">Project Documentation</a></li>
+            <li><a href="../TODO.md" class="footer-link">Engineering Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Apex OS Project. Released under GPL-2.0 &amp; MIT Licenses.
+        </div>
+        <div style="display:flex; align-items:center; gap: 1.5rem;">
+          <a href="#hero" class="footer-link" style="font-size:0.8rem;">↑ Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/terminal.js"></script>
+  <script src="js/configurator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

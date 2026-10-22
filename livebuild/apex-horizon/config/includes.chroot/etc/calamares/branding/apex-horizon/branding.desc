@@ -1,0 +1,40 @@
+# Calamares Branding Configuration - Apex Horizon (Debian 13 Baseline)
+# Path: /etc/calamares/branding/apex-horizon/branding.desc
+---
+componentName:  apex-horizon
+
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:   true
+windowExpanding:        normal
+windowSize:             880px, 580px
+windowPlacement:        center
+
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "Apex Horizon"
+    shortProductName:    "Horizon"
+    version:             "13"
+    shortVersion:        "13"
+    versionedName:       "Apex Horizon 13 (Trixie)"
+    shortVersionedName:  "Apex Horizon 13"
+    bootloaderEntryName: "Apex Horizon"
+    productUrl:          "https://github.com/apex-os"
+    supportUrl:          "https://github.com/apex-os/support"
+    bugTrackerUrl:       "https://github.com/apex-os/issues"
+    knownIssuesUrl:      "https://github.com/apex-os/issues"
+    releaseNotesUrl:     "https://github.com/apex-os/releases"
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.html"
+
+style:
+   SidebarBackground:    "#1a1b26"
+   SidebarText:          "#c0caf5"
+   SidebarTextSelect:    "#7aa2f7"
+   SidebarTextHighlight: "#bb9af7"

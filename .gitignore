@@ -1,0 +1,32 @@
+# RPM build output directories
+rpmbuild/BUILD/
+rpmbuild/BUILDROOT/
+rpmbuild/RPMS/
+rpmbuild/SRPMS/
+
+# Build artifacts & images
+*.iso
+*.img
+*.qcow2
+*.raw
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Live image / Lorax / Live-build scratch & logs
+*.log
+livebuild/**/binary/
+livebuild/**/chroot/
+livebuild/**/.build/
+archiso/**/work/
+archiso/**/out/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Install Apex Pulse
+GenericName=Live System Installer
+Comment=Install Apex Pulse permanently to your computer's hard drive or SSD
+Exec=pkexec calamares
+Icon=system-software-install
+Terminal=false
+Type=Application
+Categories=System;Utility;GTK;Qt;
+StartupNotify=true
+NoDisplay=false
+X-Desktop-File-Install-Version=0.26
+Keywords=install;installer;calamares;system;setup;

@@ -1,0 +1,2 @@
+[org.gnome.shell]
+favorite-apps=['firefox.desktop', 'org.gnome.Nautilus.desktop', 'ptyxis.desktop', 'gnome-terminal.desktop', 'calamares.desktop']

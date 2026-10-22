@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>Apex Modern Dark (Default)</name>
+    <filename>/usr/share/backgrounds/apex/apex-default-dark.png</filename>
+    <filename-dark>/usr/share/backgrounds/apex/apex-default-dark.png</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#090d16</pcolor>
+    <scolor>#090d16</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Apex Modern Light</name>
+    <filename>/usr/share/backgrounds/apex/apex-default-light.png</filename>
+    <filename-dark>/usr/share/backgrounds/apex/apex-default-dark.png</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#f1f5f9</pcolor>
+    <scolor>#f1f5f9</scolor>
+  </wallpaper>
+</wallpapers>

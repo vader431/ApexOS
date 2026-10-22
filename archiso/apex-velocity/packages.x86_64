@@ -1,0 +1,97 @@
+# Apex Velocity Core & Base System
+base
+base-devel
+linux
+linux-headers
+linux-firmware
+intel-ucode
+amd-ucode
+btrfs-progs
+xfsprogs
+e2fsprogs
+dosfstools
+parted
+efibootmgr
+systemd
+systemd-sysvcompat
+sudo
+polkit
+zram-generator
+
+# Network & Connectivity
+networkmanager
+network-manager-applet
+wireless_tools
+wpa_supplicant
+curl
+wget
+rsync
+ethtool
+iproute2
+firewalld
+
+# Audio & Multimedia Stack (PipeWire)
+pipewire
+pipewire-audio
+pipewire-pulse
+pipewire-alsa
+pipewire-jack
+wireplumber
+alsa-utils
+ffmpeg
+gst-plugins-base
+gst-plugins-good
+gst-plugins-bad
+gst-plugins-ugly
+gst-libav
+
+# Graphics & Hardware Acceleration
+mesa
+vulkan-intel
+vulkan-radeon
+vulkan-mesa-layers
+libva-mesa-driver
+intel-media-driver
+libva-utils
+vdpauinfo
+
+# GNOME Workstation Desktop Environment
+gnome-shell
+gnome-control-center
+gnome-session
+gnome-settings-daemon
+gnome-tweaks
+gnome-terminal
+ptyxis
+nautilus
+gdm
+xdg-user-dirs
+xdg-user-dirs-gtk
+xdg-utils
+
+# Modern Productivity & Terminal Utilities
+git
+git-delta
+ripgrep
+fd
+bat
+eza
+htop
+btop
+nvtop
+jq
+tmux
+screen
+nano
+vim
+
+# Python & AI Runtime Stack
+python
+python-pip
+python-virtualenv
+python-wheel
+
+# Graphical Installer & Live Utilities
+calamares
+arch-install-scripts
+reflector

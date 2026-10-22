@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0;
+    padding: 30px;
+    background-color: #1a1b26;
+    color: #c0caf5;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .slide-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    animation: fadeIn 0.8s ease-in-out;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .badge {
+    background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+    color: #15161e;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 12px;
+  }
+  h1 {
+    font-size: 26px;
+    margin: 0;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 18px;
+    color: #7aa2f7;
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #a9b1d6;
+    margin-bottom: 20px;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 15px;
+  }
+  .feature-card {
+    background-color: #24283b;
+    border: 1px solid #414868;
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .feature-title {
+    color: #7aa2f7;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .feature-desc {
+    color: #9aa5ce;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="slide-container">
+  <div class="header">
+    <span class="badge">Debian 13 Baseline</span>
+    <h1>Apex Horizon 13</h1>
+  </div>
+  <h2>Rock-Solid Enterprise Foundation with Modern Desktop Innovation</h2>
+  <p>Apex Horizon combines the legendary stability and vast software ecosystem of Debian 13 (Trixie) with a tailored, modern GNOME Workstation environment.</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-title">Pure PipeWire Audio</div>
+      <div class="feature-desc">Low-latency pro audio engine with WirePlumber session management out of the box.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">Developer Ready</div>
+      <div class="feature-desc">Integrated modern terminal utilities (Ptyxis, eza, bat, ripgrep) and Python AI stack.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">Flexible Storage</div>
+      <div class="feature-desc">Ext4 reliability or modern Btrfs subvolumes with automated swap & LUKS encryption.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">Long-Term Reliability</div>
+      <div class="feature-desc">Universal package availability, rock-solid security updates, and predictable operation.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

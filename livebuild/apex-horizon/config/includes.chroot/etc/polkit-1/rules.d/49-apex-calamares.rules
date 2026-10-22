@@ -1,0 +1,8 @@
+/* Apex OS Passwordless Calamares Execution in Live Session */
+polkit.addRule(function(action, subject) {
+    if ((action.id == "com.github.calamares.calamares.pkexec.run" ||
+         action.id == "org.freedesktop.policykit.exec") &&
+        (subject.isInGroup("sudo") || subject.user == "user" || subject.user == "live")) {
+        return polkit.Result.YES;
+    }
+});

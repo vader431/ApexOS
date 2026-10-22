@@ -1,0 +1,6 @@
+/* Apex Pulse Live User Administration Privileges */
+polkit.addRule(function(action, subject) {
+    if (subject.isInGroup("sudo") || subject.user === "liveuser") {
+        return polkit.Result.YES;
+    }
+});

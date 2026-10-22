@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0;
+    padding: 30px;
+    background-color: #1a1b26;
+    color: #c0caf5;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .slide-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    animation: fadeIn 0.8s ease-in-out;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .badge {
+    background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+    color: #15161e;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 12px;
+  }
+  h1 {
+    font-size: 26px;
+    margin: 0;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 18px;
+    color: #7aa2f7;
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #a9b1d6;
+    margin-bottom: 20px;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 15px;
+  }
+  .feature-card {
+    background-color: #24283b;
+    border: 1px solid #414868;
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .feature-title {
+    color: #7aa2f7;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .feature-desc {
+    color: #9aa5ce;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="slide-container">
+  <div class="header">
+    <span class="badge">Ubuntu LTS Baseline</span>
+    <h1>Apex Pulse 24.04 LTS</h1>
+  </div>
+  <h2>Next-Generation Workstation Experience with Flatpak-First Architecture</h2>
+  <p>Apex Pulse pairs the rock-solid hardware enablement and driver support of Ubuntu LTS with a refined, bloat-free modern desktop stack.</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-title">Flatpak First Ecosystem</div>
+      <div class="feature-desc">Integrated Flathub repositories with sandboxed application security and native deb Firefox.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">Advanced Btrfs Subvolumes</div>
+      <div class="feature-desc">Subvolume layout with transparent zstd compression and instant snapshot capabilities.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">Low-Latency PipeWire</div>
+      <div class="feature-desc">Modern PipeWire and WirePlumber stack for seamless Bluetooth, pro audio, and screen capture.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">HWE Kernel Enablement</div>
+      <div class="feature-desc">Optimized for latest Intel, AMD, and NVIDIA hardware with automatic microcode updates.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

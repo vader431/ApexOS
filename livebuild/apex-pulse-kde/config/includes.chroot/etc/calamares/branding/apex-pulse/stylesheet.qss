@@ -1,0 +1,104 @@
+/* Calamares Stylesheet - Apex Pulse KDE Dark Aesthetic */
+/* Color Palette: Tokyo Night / Slate (#1a1b26, #24283b, #7aa2f7, #c0caf5) */
+
+QWidget {
+    background-color: #1a1b26;
+    color: #c0caf5;
+    font-family: "Inter", "Cantarell", sans-serif;
+    font-size: 10pt;
+}
+
+QDialog {
+    background-color: #1a1b26;
+}
+
+/* Sidebar styling */
+#sidebarApp {
+    background-color: #16161e;
+    min-width: 190px;
+    padding-top: 15px;
+}
+
+#sidebarApp QLabel {
+    color: #565f89;
+    font-size: 11pt;
+    padding: 6px 16px;
+    font-weight: 500;
+}
+
+#sidebarApp QLabel[selected=true] {
+    color: #7aa2f7;
+    font-weight: bold;
+    border-left: 3px solid #7aa2f7;
+    background-color: #1f2335;
+}
+
+/* Push buttons */
+QPushButton {
+    background-color: #24283b;
+    border: 1px solid #414868;
+    border-radius: 6px;
+    padding: 7px 18px;
+    color: #c0caf5;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background-color: #292e42;
+    border-color: #7aa2f7;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #7aa2f7;
+    color: #15161e;
+}
+
+QPushButton:disabled {
+    background-color: #1f2335;
+    border-color: #2f334d;
+    color: #565f89;
+}
+
+/* Primary Action Buttons */
+QPushButton#nextButton {
+    background-color: #7aa2f7;
+    border: 1px solid #7aa2f7;
+    color: #15161e;
+    font-weight: bold;
+}
+
+QPushButton#nextButton:hover {
+    background-color: #89b4fa;
+    border-color: #89b4fa;
+}
+
+/* Comboboxes & LineEdits */
+QComboBox, QLineEdit, QSpinBox {
+    background-color: #24283b;
+    border: 1px solid #414868;
+    border-radius: 4px;
+    padding: 5px 10px;
+    color: #c0caf5;
+    selection-background-color: #7aa2f7;
+    selection-color: #15161e;
+}
+
+QComboBox:focus, QLineEdit:focus {
+    border: 1px solid #7aa2f7;
+}
+
+/* Progress bar */
+QProgressBar {
+    background-color: #24283b;
+    border: 1px solid #414868;
+    border-radius: 4px;
+    text-align: center;
+    color: #ffffff;
+    height: 18px;
+}
+
+QProgressBar::chunk {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #7aa2f7, stop:1 #bb9af7);
+    border-radius: 3px;
+}

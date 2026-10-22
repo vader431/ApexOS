@@ -1,0 +1,11 @@
+#!/bin/sh
+# Calamares setup hook inside chroot
+set -e
+
+if [ -f /etc/skel/Desktop/calamares.desktop ]; then
+    chmod 755 /etc/skel/Desktop/calamares.desktop
+fi
+
+if [ -f /usr/share/applications/calamares.desktop ]; then
+    chmod 644 /usr/share/applications/calamares.desktop
+fi

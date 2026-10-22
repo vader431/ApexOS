@@ -1,0 +1,23 @@
+#!/bin/sh
+# Apex Pulse KDE (Ubuntu LTS Baseline) Live-Build Auto Config
+# Path: livebuild/apex-pulse-kde/auto/config
+set -e
+
+lb config noauto \
+    --mode ubuntu \
+    --system live \
+    --distribution noble \
+    --architectures amd64 \
+    --archive-areas "main restricted universe multiverse" \
+    --parent-archive-areas "main restricted universe multiverse" \
+    --parent-mirror-bootstrap "http://archive.ubuntu.com/ubuntu/" \
+    --parent-mirror-chroot "http://archive.ubuntu.com/ubuntu/" \
+    --mirror-bootstrap "http://archive.ubuntu.com/ubuntu/" \
+    --mirror-chroot "http://archive.ubuntu.com/ubuntu/" \
+    --image-name "apex-pulse-kde-live" \
+    --iso-application "Apex Pulse KDE Ubuntu LTS Workstation" \
+    --iso-publisher "Apex OS Project <https://apex-os.org>" \
+    --iso-volume "APEX_PULSE_KDE" \
+    --bootloader syslinux,grub-efi \
+    --bootappend-live "boot=casper quiet splash persistence hostname=apex-pulse-kde username=liveuser" \
+    "${@}"
