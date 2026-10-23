@@ -1153,6 +1153,136 @@ h1, h2, h3, h4 {
   border-radius: 4px;
 }
 
+/* Host Pre-Flight Prerequisites Panel */
+.prereq-panel {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.prereq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.prereq-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prereq-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.prereq-status-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prereq-status-label.verified {
+  color: var(--apex-emerald);
+}
+
+.prereq-status-label.unverified {
+  color: var(--apex-amber);
+}
+
+.prereq-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.prereq-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.prereq-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-medium);
+}
+
+.prereq-item input[type="checkbox"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border: 2px solid var(--border-medium);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-fast);
+}
+
+.prereq-item input[type="checkbox"]:checked {
+  background: var(--apex-emerald);
+  border-color: var(--apex-emerald);
+}
+
+.prereq-item input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #000000;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.prereq-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.prereq-item-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.prereq-item-name code {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--apex-cyan-light);
+}
+
+.prereq-item-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.prereq-item-meta.met {
+  color: var(--apex-emerald);
+}
+
+.prereq-item-meta.unmet {
+  color: var(--apex-amber);
+}
+
 /* Dynamic Build Status Tracker */
 .build-tracker {
   border-top: 1px solid var(--border-subtle);
@@ -1198,6 +1328,10 @@ h1, h2, h3, h4 {
   background: var(--apex-amber);
 }
 
+.build-state-indicator.failed {
+  background: var(--apex-rose);
+}
+
 .build-tracker-title {
   font-family: var(--font-display);
   font-size: 0.85rem;
@@ -1217,6 +1351,7 @@ h1, h2, h3, h4 {
 .build-state-label.running { color: var(--apex-cyan-light); }
 .build-state-label.completed { color: var(--apex-emerald); }
 .build-state-label.aborted { color: var(--apex-amber); }
+.build-state-label.failed { color: var(--apex-rose); }
 
 .build-tracker-metrics {
   display: flex;
@@ -1266,6 +1401,10 @@ h1, h2, h3, h4 {
 
 .build-progress-fill.aborted {
   background: linear-gradient(90deg, #d97706 0%, var(--apex-amber) 100%);
+}
+
+.build-progress-fill.failed {
+  background: linear-gradient(90deg, #be123c 0%, var(--apex-rose) 100%);
 }
 
 .build-phase-bar {
@@ -1364,6 +1503,7 @@ h1, h2, h3, h4 {
 .log-tag.tag-stage { color: #38bdf8; }
 .log-tag.tag-ok { color: var(--apex-emerald); }
 .log-tag.tag-warn { color: var(--apex-amber); }
+.log-tag.tag-error { color: var(--apex-rose); }
 
 .log-msg {
   color: #e2e8f0;
@@ -1552,7 +1692,7 @@ h1, h2, h3, h4 {
   color: #000000;
 }
 
-/* Toast Notifications */
+/* Toast Notifications & Validation Alerts */
 .toast-container {
   position: fixed;
   bottom: 2rem;
@@ -1561,23 +1701,123 @@ h1, h2, h3, h4 {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  max-width: 440px;
   pointer-events: none;
 }
 
 .toast {
   background: #0e1626;
   border: 1px solid var(--apex-cyan);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px var(--apex-cyan-glow);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
   color: #ffffff;
-  padding: 0.75rem 1.25rem;
+  padding: 0.85rem 1.1rem;
   border-radius: var(--radius-md);
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   font-weight: 500;
   display: flex;
-  align-items: center;
-  gap: 0.65rem;
+  align-items: flex-start;
+  gap: 0.75rem;
   pointer-events: auto;
-  animation: slideInToast 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideInToast 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast.toast-error {
+  background: #1a0d14;
+  border-color: var(--apex-rose);
+}
+
+.toast.toast-warning {
+  background: #19130b;
+  border-color: var(--apex-amber);
+}
+
+.toast-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+  background: rgba(0, 180, 216, 0.18);
+  color: var(--apex-cyan-light);
+}
+
+.toast-error .toast-icon {
+  background: rgba(244, 63, 94, 0.2);
+  color: var(--apex-rose);
+}
+
+.toast-warning .toast-icon {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--apex-amber);
+}
+
+.toast-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-title {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.toast-error .toast-title {
+  color: #fda4af;
+}
+
+.toast-warning .toast-title {
+  color: #fcd34d;
+}
+
+.toast-message {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.toast-action-btn {
+  background: rgba(244, 63, 94, 0.18);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  color: #fecdd3;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: center;
+  transition: var(--transition-fast);
+}
+
+.toast-action-btn:hover {
+  background: var(--apex-rose);
+  color: #ffffff;
+}
+
+.toast-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.15rem;
+  flex-shrink: 0;
+  transition: var(--transition-fast);
+}
+
+.toast-close-btn:hover {
+  color: var(--text-primary);
 }
 
 @keyframes slideInToast {

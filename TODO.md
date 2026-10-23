@@ -6,9 +6,9 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 
 ## 🚀 High Priority & Security
 
-- [ ] **Cross-Platform Git Attributes**
+- [x] **Cross-Platform Git Attributes**
   - Add a `.gitattributes` file enforcing `* text eol=lf` to prevent Windows CRLF conversions from corrupting Linux shell scripts, kickstarts, and spec files.
-- [ ] **Credential Hardening Across All Kickstarts**
+- [x] **Credential Hardening Across All Kickstarts**
   - Enforce encrypted SHA-512 / yescrypt password hashes (`--iscrypted`) in all new kickstart files.
   - Zero out or lock root passwords (`rootpw --lock`) by default where liveuser/custom user with `wheel` sudo access is provisioned.
 - [x] **Audit & Clean Up Legacy Kickstarts**
@@ -53,8 +53,8 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [x] **`kickstarts/apex-edge-44-xfce.ks`** (XFCE 4.18/4.20):
     - [x] LightDM display manager with greeter configuration.
     - [x] Automated Xfconf channel deployment via `%post`.
-- [ ] **Kickstart Validation Automation**
-  - [ ] Add pre-build automated linting via `ksvalidator -v F44 kickstarts/fedora-44-*.ks`.
+- [x] **Kickstart Validation Automation**
+  - [x] Add pre-build automated linting via `ksvalidator -v F44 kickstarts/apex-*.ks` and integrated CI workflow `.github/workflows/kickstart-lint.yml`.
 
 ---
 
@@ -140,10 +140,10 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 - [ ] **Console Experience & Headless Branding**
   - [x] Dynamic pre-login issue banner (`/etc/issue`, `/etc/issue.net`) displaying host IP addresses and Cockpit URL (`https://<IP>:9090`).
   - [x] Interactive SSH MOTD script (`/etc/profile.d/apex-motd.sh`) showing ASCII logo, system load, memory, active containers, and failed systemd units.
-  - [ ] Cockpit branding theme package (`apex-cockpit-branding`).
-- [ ] **Server Build & Verification Integration**
-  - [ ] Update `scripts/build-iso.sh` with `--spin server` and support for installer ISO vs live rescue ISO targets.
-  - [ ] Add headless QEMU serial console smoke test (`-nographic -serial mon:stdio`) in `scripts/test-iso.sh`.
+  - [x] Cockpit branding theme package (`apex-cockpit-branding`).
+- [x] **Server Build & Verification Integration**
+  - [x] Update `scripts/build-iso.sh` with `--spin server` and support for installer ISO vs live rescue ISO targets.
+  - [x] Add headless QEMU serial console smoke test (`-nographic -serial mon:stdio`) in `scripts/test-iso.sh`.
 
 ---
 
@@ -153,7 +153,7 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [x] Refactored `UbuntuFonts.spec` with correct font metadata, directory ownership, and `fc-cache` scriptlets.
   - [x] Refactored `set-user-wallpapers.spec` resolving `/etc/profile.d` filesystem ownership conflicts.
   - [x] Purged legacy adult media spec files and sources (`CindyHope*`, `EroticWallpapers*`, `inthecrack*`, `digitaldesire*`).
-  - [ ] Verify build compatibility in EL9 mock chroot (`mock -r rockylinux-9-x86_64`).
+  - [x] Verify build compatibility in EL9 mock chroot (`mock -r rockylinux-9-x86_64`) via `scripts/mock-build-el9.sh`.
 - [x] **Dedicated Distro Branding RPMs (`apex-branding`)**
   - [x] Created `apex-release.spec` providing OS identification, dynamic issue banner generator, and MOTD script.
   - [x] Created `apex-desktop-branding.spec` with GNOME wallpapers XML and GSettings schema compilation triggers.
@@ -217,12 +217,12 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 
 ## 🎨 Bootloader, Splash & Installer Branding (`apex-branding`)
 
-- [ ] **Plymouth Boot Splash Theme (`apex-plymouth-theme.spec`)**
-  - [ ] Design minimal, dark-mode Apex OS Plymouth spinner and logo asset.
-  - [ ] Include `%post` trigger to rebuild initramfs (`dracut -f`) with `plymouth-set-default-theme apex`.
-- [ ] **GRUB2 Bootloader Theming**
-  - [ ] Custom GRUB2 background asset (1920x1080 PNG) with Apex OS typography.
-  - [ ] Configure `GRUB_THEME`, timeout, and terminal font settings in kickstart post-install.
+- [x] **Plymouth Boot Splash Theme (`apex-plymouth-theme.spec`)**
+  - [x] Design minimal, dark-mode Apex OS Plymouth spinner and logo asset.
+  - [x] Include `%post` trigger to rebuild initramfs (`dracut -f`) with `plymouth-set-default-theme apex`.
+- [x] **GRUB2 Bootloader Theming**
+  - [x] Custom GRUB2 background asset (1920x1080 PNG) with Apex OS typography via `apex-grub-theme.spec` and `bootloader-branding.ks`.
+  - [x] Configure `GRUB_THEME`, timeout, and terminal font settings in kickstart post-install.
 - [x] **Anaconda Live Installer Customization (`kickstarts/snippets/installer-anaconda.ks`, `apex-installer-branding.spec`)**
   - [x] Customize live desktop installer shortcut (`liveinst.desktop` with branded title, icon, and GNOME/KDE Dash pinning).
   - [x] Inject custom Anaconda `.buildstamp` (Product: "Apex OS" / "Apex Edge Workstation", Bug URL, Version ID) and `/etc/anaconda/product.d/apex.conf`.
@@ -238,8 +238,8 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 
 ## ⚡ Live Session Engine & Runtime Optimization
 
-- [ ] **Live User Experience & Polkit Permissions**
-  - [ ] Deploy `/etc/polkit-1/rules.d/49-apex-liveuser.rules` allowing `liveuser` full administration without password prompts during live sessions.
+- [x] **Live User Experience & Polkit Permissions**
+  - [x] Deploy `/etc/polkit-1/rules.d/49-apex-liveuser.rules` allowing `liveuser` full administration without password prompts during live sessions.
   - [ ] Automatic Wayland display resolution detection and fractional scaling defaults on HiDPI displays.
 - [ ] **Storage & USB Persistence**
   - [ ] Validate boot compatibility with **Ventoy** (UEFI with Secure Boot and Legacy BIOS).
@@ -251,8 +251,8 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 
 ## 🧩 Software Repositories, Codecs & Hardware Enablement
 
-- [ ] **Third-Party Repository Ecosystem**
-  - [ ] Create `kickstarts/snippets/repos-rpmfusion.ks` (Free & Nonfree repos for Apex Edge).
+- [x] **Third-Party Repository Ecosystem**
+  - [x] Create `kickstarts/snippets/repos-rpmfusion.ks` (Free & Nonfree repos for Apex Edge).
   - [ ] Automate Flathub repository injection (`flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo`).
   - [ ] Automate EPEL 9 and CRB (CodeReady Builder) enablement in `kickstarts/snippets/repos-rocky9.ks` and `repos-alma9.ks`.
 - [ ] **Hardware & Multimedia Codec Stack**

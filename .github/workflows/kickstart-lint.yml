@@ -1,0 +1,30 @@
+name: Kickstart Lint & Security Audit
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'kickstarts/**'
+      - 'scripts/lint-kickstarts.sh'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'kickstarts/**'
+      - 'scripts/lint-kickstarts.sh'
+
+jobs:
+  lint-kickstarts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install pykickstart & Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pykickstart
+
+      - name: Run Kickstart Validator
+        run: |
+          chmod +x scripts/lint-kickstarts.sh
+          ./scripts/lint-kickstarts.sh

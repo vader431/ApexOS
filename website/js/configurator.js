@@ -17,7 +17,7 @@ class ApexConfigurator {
     };
 
     // Build tracker simulation state
-    this.buildState = 'idle'; // 'idle' | 'running' | 'completed' | 'aborted'
+    this.buildState = 'idle'; // 'idle' | 'running' | 'completed' | 'aborted' | 'failed'
     this.buildProgress = 0;
     this.currentStage = 0;
     this.totalStages = 7;
@@ -26,7 +26,14 @@ class ApexConfigurator {
     this.stepTimeouts = [];
     this.logEntries = [];
 
-    this. currentMeta = {
+    // Host Pre-Flight Prerequisites state
+    this.prerequisites = {
+      root: false,
+      space: false,
+      loop: true
+    };
+
+    this.currentMeta = {
       volId: 'APEX-EDGE-44-AI',
       buildCommand: '',
       recipePath: 'kickstarts/apex-edge-44-ai-workstation.ks',
@@ -73,7 +80,7 @@ class ApexConfigurator {
       });
     });
 
-    // Bind Checkboxes
+    // Bind Feature Checkboxes
     const chkCuda = document.getElementById('chk-cuda');
     const chkZram = document.getElementById('chk-zram');
     const chkFlatpak = document.getElementById('chk-flatpak');
@@ -83,6 +90,51 @@ class ApexConfigurator {
     if (chkZram) chkZram.addEventListener('change', (e) => { this.options.zram = e.target.checked; this.render(); this.resetBuildTracker(true); });
     if (chkFlatpak) chkFlatpak.addEventListener('change', (e) => { this.options.flatpak = e.target.checked; this.render(); this.resetBuildTracker(true); });
     if (chkDev) chkDev.addEventListener('change', (e) => { this.options.dev = e.target.checked; this.render(); this.resetBuildTracker(true); });
+
+    // Bind Host Prerequisite Checkboxes
+    const chkPrereqRoot = document.getElementById('chk-prereq-root');
+    const chkPrereqSpace = document.getElementById('chk-prereq-space');
+    const chkPrereqLoop = document.getElementById('chk-prereq-loop');
+    const toggleAllPrereqBtn = document.getElementById('prereq-toggle-all-btn');
+
+    if (chkPrereqRoot) {
+      this.prerequisites.root = chkPrereqRoot.checked;
+      chkPrereqRoot.addEventListener('change', (e) => {
+        this.prerequisites.root = e.target.checked;
+        this.updatePrereqUI();
+      });
+    }
+
+    if (chkPrereqSpace) {
+      this.prerequisites.space = chkPrereqSpace.checked;
+      chkPrereqSpace.addEventListener('change', (e) => {
+        this.prerequisites.space = e.target.checked;
+        this.updatePrereqUI();
+      });
+    }
+
+    if (chkPrereqLoop) {
+      this.prerequisites.loop = chkPrereqLoop.checked;
+      chkPrereqLoop.addEventListener('change', (e) => {
+        this.prerequisites.loop = e.target.checked;
+        this.updatePrereqUI();
+      });
+    }
+
+    if (toggleAllPrereqBtn) {
+      toggleAllPrereqBtn.addEventListener('click', () => {
+        const allMet = this.prerequisites.root && this.prerequisites.space && this.prerequisites.loop;
+        const targetState = !allMet;
+        this.setAllPrerequisites(targetState);
+        if (window.showToast) {
+          if (targetState) {
+            window.showToast('All host pre-flight prerequisites verified (root, ≥25 GB /var/tmp, loop0).', 'success');
+          } else {
+            window.showToast('Simulated unprivileged host state with low /var/tmp disk space.', 'warning');
+          }
+        }
+      });
+    }
 
     // Copy command button
     const copyBtn = document.getElementById('copy-cmd-btn');
@@ -135,8 +187,91 @@ class ApexConfigurator {
       });
     }
 
+    this.updatePrereqUI();
     this.render();
     this.resetBuildTracker(true);
+  }
+
+  setAllPrerequisites(fulfilled) {
+    this.prerequisites.root = fulfilled;
+    this.prerequisites.space = fulfilled;
+    this.prerequisites.loop = fulfilled;
+
+    const chkPrereqRoot = document.getElementById('chk-prereq-root');
+    const chkPrereqSpace = document.getElementById('chk-prereq-space');
+    const chkPrereqLoop = document.getElementById('chk-prereq-loop');
+
+    if (chkPrereqRoot) chkPrereqRoot.checked = fulfilled;
+    if (chkPrereqSpace) chkPrereqSpace.checked = fulfilled;
+    if (chkPrereqLoop) chkPrereqLoop.checked = fulfilled;
+
+    this.updatePrereqUI();
+  }
+
+  updatePrereqUI() {
+    const rootMeta = document.getElementById('prereq-root-meta');
+    const spaceMeta = document.getElementById('prereq-space-meta');
+    const loopMeta = document.getElementById('prereq-loop-meta');
+    const statusLabel = document.getElementById('prereq-status-label');
+    const toggleBtn = document.getElementById('prereq-toggle-all-btn');
+
+    if (rootMeta) {
+      rootMeta.innerText = this.prerequisites.root
+        ? 'Verified: UID 0 (sudo root session active)'
+        : 'Current: unprivileged user (UID 1000 — missing sudo)';
+      rootMeta.className = `prereq-item-meta ${this.prerequisites.root ? 'met' : 'unmet'}`;
+    }
+
+    if (spaceMeta) {
+      spaceMeta.innerText = this.prerequisites.space
+        ? 'Verified: 42.8 GB free in /var/tmp (≥ 25 GB required)'
+        : 'Current: 8.4 GB available in /var/tmp (requires ≥ 25 GB)';
+      spaceMeta.className = `prereq-item-meta ${this.prerequisites.space ? 'met' : 'unmet'}`;
+    }
+
+    if (loopMeta) {
+      loopMeta.innerText = this.prerequisites.loop
+        ? 'Verified: SELinux permissive & /dev/loop0 free'
+        : 'Current: SELinux enforcing / no free loop device';
+      loopMeta.className = `prereq-item-meta ${this.prerequisites.loop ? 'met' : 'unmet'}`;
+    }
+
+    const allMet = this.prerequisites.root && this.prerequisites.space && this.prerequisites.loop;
+
+    if (statusLabel) {
+      statusLabel.innerText = allMet ? 'Verified' : 'Action Required';
+      statusLabel.className = `prereq-status-label ${allMet ? 'verified' : 'unverified'}`;
+    }
+
+    if (toggleBtn) {
+      toggleBtn.innerText = allMet ? 'Uncheck All' : 'Fulfill All';
+    }
+  }
+
+  validatePrerequisites() {
+    const missing = [];
+    const errors = [];
+
+    if (!this.prerequisites.root) {
+      missing.push('Root privileges (sudo / UID 0)');
+      errors.push('Permission denied (EACCES): chroot and livemedia-creator require root privileges (UID 0 / sudo).');
+    }
+
+    if (!this.prerequisites.space) {
+      missing.push('≥ 25 GB free disk space in /var/tmp (only 8.4 GB available)');
+      errors.push('Insufficient storage (ENOSPC): /var/tmp has 8.4 GB free; at least 25.0 GB is required for SquashFS staging.');
+    }
+
+    if (!this.prerequisites.loop) {
+      missing.push('Loopback device (/dev/loop0) & permissive SELinux');
+      errors.push('Loop mount blocked (EPERM): SELinux must be permissive (setenforce 0) with a free /dev/loop* device.');
+    }
+
+    return {
+      valid: missing.length === 0,
+      missing,
+      errors
+    };
   }
 
   updateFlavorAvailability() {
@@ -370,7 +505,8 @@ class ApexConfigurator {
         idle: 'Ready',
         running: 'Building ISO',
         completed: 'Completed',
-        aborted: 'Stopped'
+        aborted: 'Stopped',
+        failed: 'Pre-Flight Failed'
       };
       labelEl.innerText = stateMap[this.buildState] || 'Ready';
     }
@@ -384,9 +520,10 @@ class ApexConfigurator {
     }
 
     if (fillEl) {
-      fillEl.classList.remove('completed', 'aborted');
+      fillEl.classList.remove('completed', 'aborted', 'failed');
       if (this.buildState === 'completed') fillEl.classList.add('completed');
       if (this.buildState === 'aborted') fillEl.classList.add('aborted');
+      if (this.buildState === 'failed') fillEl.classList.add('failed');
       const scaleVal = Math.max(0, Math.min(1, this.buildProgress / 100));
       fillEl.style.transform = `scaleX(${scaleVal})`;
     }
@@ -476,7 +613,7 @@ class ApexConfigurator {
       phaseText: `Build stopped at Stage ${this.currentStage} / ${this.totalStages}`
     });
     if (window.showToast) {
-      window.showToast('ISO build simulation stopped.');
+      window.showToast('ISO build simulation stopped.', 'warning');
     }
   }
 
@@ -583,6 +720,49 @@ class ApexConfigurator {
 
   startBuildSimulation() {
     this.clearBuildTimers();
+
+    // Validate host prerequisites before starting the ISO build
+    const check = this.validatePrerequisites();
+    if (!check.valid) {
+      this.buildStartTime = 0;
+      this.logEntries = [];
+
+      const logWin = document.getElementById('build-log-window');
+      if (logWin) logWin.innerHTML = '';
+
+      this.updateTrackerUI({
+        state: 'failed',
+        stage: 0,
+        progress: 8,
+        phaseText: `Pre-flight check failed: ${check.missing.length} prerequisite(s) unmet`
+      });
+
+      check.errors.forEach(errMsg => {
+        this.appendLog('ERROR', 'tag-error', errMsg);
+      });
+      this.appendLog(
+        'WARN',
+        'tag-warn',
+        'ISO build aborted. Verify Host Pre-Flight Prerequisites above and retry.'
+      );
+
+      if (window.showToast) {
+        window.showToast(
+          `Cannot build ISO — missing prerequisites: ${check.missing.join('; ')}.`,
+          'error',
+          {
+            title: 'Pre-Flight Prerequisite Alert',
+            actionLabel: 'Fulfill & Build',
+            onAction: () => {
+              this.setAllPrerequisites(true);
+              this.startBuildSimulation();
+            }
+          }
+        );
+      }
+      return;
+    }
+
     this.logEntries = [];
 
     const logWin = document.getElementById('build-log-window');
@@ -626,7 +806,7 @@ class ApexConfigurator {
             elapsedEl.innerText = this.formatElapsed(performance.now() - this.buildStartTime);
           }
           if (window.showToast) {
-            window.showToast(`ISO build complete: ${this.currentMeta.isoName}`);
+            window.showToast(`ISO build complete: ${this.currentMeta.isoName}`, 'success');
           }
         }
       }, step.delay);

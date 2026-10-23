@@ -551,6 +551,40 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
               </p>
             </div>
 
+            <!-- Host Pre-Flight Prerequisites Verification -->
+            <div class="prereq-panel" id="prereq-panel">
+              <div class="prereq-header">
+                <div class="prereq-title-wrap">
+                  <span class="prereq-title">Host Pre-Flight Prerequisites</span>
+                  <span class="prereq-status-label unverified" id="prereq-status-label">Action Required</span>
+                </div>
+                <button type="button" class="build-log-action-btn" id="prereq-toggle-all-btn">Fulfill All</button>
+              </div>
+              <div class="prereq-grid">
+                <label class="prereq-item" for="chk-prereq-root">
+                  <input type="checkbox" id="chk-prereq-root">
+                  <span class="prereq-item-text">
+                    <span class="prereq-item-name">Root Privileges (<code>sudo</code> / UID 0)</span>
+                    <span class="prereq-item-meta" id="prereq-root-meta">Current: unprivileged user (UID 1000)</span>
+                  </span>
+                </label>
+                <label class="prereq-item" for="chk-prereq-space">
+                  <input type="checkbox" id="chk-prereq-space">
+                  <span class="prereq-item-text">
+                    <span class="prereq-item-name">Free Disk Space (<code>≥ 25 GB</code> in <code>/var/tmp</code>)</span>
+                    <span class="prereq-item-meta" id="prereq-space-meta">Current: 8.4 GB available (insufficient)</span>
+                  </span>
+                </label>
+                <label class="prereq-item" for="chk-prereq-loop">
+                  <input type="checkbox" id="chk-prereq-loop" checked>
+                  <span class="prereq-item-text">
+                    <span class="prereq-item-name">Loopback &amp; SELinux Permissive (<code>/dev/loop0</code>)</span>
+                    <span class="prereq-item-meta" id="prereq-loop-meta">Current: permissive mode &amp; loop0 free</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
             <!-- Dynamic Build Status Tracker Component -->
             <div class="build-tracker" id="build-tracker" aria-live="polite">
               <div class="build-tracker-header">

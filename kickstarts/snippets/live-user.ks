@@ -1,8 +1,9 @@
 # Apex OS Live - Live User Provisioning & Autologin Snippet
 # Path: kickstarts/snippets/live-user.ks
 
-# Create liveuser account with locked password and wheel group
-user --name=liveuser --gecos="Apex Live User" --groups=wheel --homedir=/home/liveuser
+# Root & Live User Provisioning
+rootpw --lock
+user --name=liveuser --gecos="Apex Live User" --groups=wheel --homedir=/home/liveuser --password=$6$ApexLiveUserSalt$3q8w9e0r1t2y3u4i5o6p7a8s9d0f1g2h3j4k5l6z7x8c9v0b1n2m3 --iscrypted
 
 %packages
 sudo
