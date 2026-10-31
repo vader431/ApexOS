@@ -107,6 +107,18 @@ Modern, hardened, and container-ready Live Workstations and Production Server IS
 ISO image creation requires a Linux build host matching your target distribution family with `sudo` privileges:
 
 ### 1. Fedora / Enterprise Linux (RPM Targets)
+First, install the RPM Fusion Free and Nonfree release packages on the host to enable multimedia and hardware driver repositories during ISO chroot builds:
+```bash
+# Fedora Build Host (Fedora 43 / 44):
+sudo dnf install -y \
+  https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
+  https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
+# Enterprise Linux 9 Build Host (Rocky Linux 9 / AlmaLinux 9):
+# sudo dnf install -y epel-release https://mirrors.rpmfusion.org/free/el/rpmfusion-free-release-9.noarch.rpm https://mirrors.rpmfusion.org/nonfree/el/rpmfusion-nonfree-release-9.noarch.rpm
+```
+
+Next, install Lorax, repo creation utilities, and QEMU smoke-testing tools:
 ```bash
 sudo dnf install -y \
   lorax \

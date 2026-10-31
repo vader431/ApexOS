@@ -45,7 +45,9 @@
           <li><a href="#terminal-section" class="nav-link">Terminal Simulator</a></li>
           <li><a href="#configurator" class="nav-link">ISO Builder</a></li>
           <li><a href="#architecture" class="nav-link">Architecture</a></li>
+          <li><a href="#hardware" class="nav-link">Hardware</a></li>
           <li><a href="#quickstart" class="nav-link">Quickstart</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
         </ul>
       </nav>
 
@@ -1168,6 +1170,244 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
       </div>
     </section>
 
+    <!-- Hardware Support Matrix Section -->
+    <section id="hardware" class="hardware-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Device Compatibility</div>
+          <h2 class="section-title">Hardware Support Matrix</h2>
+          <p class="section-subtitle">
+            Comparative CPU architecture targets (x86_64, aarch64, riscv64), memory footprints, and GPU acceleration capabilities across all six Apex OS editions.
+          </p>
+        </div>
+
+        <!-- Comparative Hardware Table Wrapper -->
+        <div class="hw-table-container">
+          <table class="hw-table">
+            <thead>
+              <tr>
+                <th scope="col" style="min-width: 190px;">Edition &amp; Baseline</th>
+                <th scope="col" style="min-width: 140px;">x86_64 (64-bit PC)</th>
+                <th scope="col" style="min-width: 140px;">aarch64 (ARM64)</th>
+                <th scope="col" style="min-width: 140px;">riscv64 (RISC-V)</th>
+                <th scope="col" style="min-width: 170px;">Min / Rec RAM</th>
+                <th scope="col" style="min-width: 250px;">GPU &amp; Display Acceleration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Row 1: Apex Edge Workstation -->
+              <tr>
+                <td>
+                  <div class="hw-edition-title">Apex Edge Workstation</div>
+                  <div class="hw-edition-meta">Fedora 44 • GNOME 48 / Plasma 6</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">Live ISO &amp; Anaconda</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">Apple Silicon, Pi 5, Ampere</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-2">Tier 2 Preview</span>
+                  <div class="tier-subtext">VisionFive 2, Milk-V, QEMU</div>
+                </td>
+                <td>
+                  <div class="hw-ram-val">4 GB <span class="hw-ram-sep">/</span> 8 GB</div>
+                  <div class="hw-ram-note">100% ZRAM zstd active</div>
+                </td>
+                <td>
+                  <div class="hw-gpu-desc">
+                    OpenGL 3.3+ / Vulkan 1.3 capable (Intel Xe/UHD, AMD RDNA2/3, NVIDIA Nouveau or proprietary). Wayland native session.
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2: Apex Edge AI Studio -->
+              <tr>
+                <td>
+                  <div class="hw-edition-title">Apex Edge AI Studio</div>
+                  <div class="hw-edition-meta">Fedora 44 • ComfyUI + PyTorch 2.6</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">CUDA 12.4 &amp; ROCm 6.2</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">Jetson AGX Orin, Ampere</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-3">Tier 3 Experimental</span>
+                  <div class="tier-subtext">CPU PyTorch fallback</div>
+                </td>
+                <td>
+                  <div class="hw-ram-val">8 GB <span class="hw-ram-sep">/</span> 16–32 GB</div>
+                  <div class="hw-ram-note">ZRAM zstd + 16GB scratch</div>
+                </td>
+                <td>
+                  <div class="hw-gpu-desc">
+                    <strong>NVIDIA RTX</strong> (20/30/40/50 series, &ge;6GB VRAM) or <strong>AMD Radeon RX</strong> with ROCm. Automated fallback to AVX2/AVX-512 CPU execution.
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3: Apex Velocity -->
+              <tr>
+                <td>
+                  <div class="hw-edition-title">Apex Velocity</div>
+                  <div class="hw-edition-meta">Arch Linux Rolling • Calamares</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">mkarchiso Rolling Tree</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-2">Tier 2 Community</span>
+                  <div class="tier-subtext">ALARM Kernel / RK3588</div>
+                </td>
+                <td>
+                  <span class="tier-3 tier-badge">Tier 3 Experimental</span>
+                  <div class="tier-subtext">archriscv SIG Port</div>
+                </td>
+                <td>
+                  <div class="hw-ram-val">4 GB <span class="hw-ram-sep">/</span> 8 GB</div>
+                  <div class="hw-ram-note">Snapper Btrfs integration</div>
+                </td>
+                <td>
+                  <div class="hw-gpu-desc">
+                    Direct rendering (Mesa 24.3+, DRI3, AMDGPU, Intel Arc, NVIDIA Open Kernel). Optimized for high-refresh Wayland displays.
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 4: Apex Pulse -->
+              <tr>
+                <td>
+                  <div class="hw-edition-title">Apex Pulse</div>
+                  <div class="hw-edition-meta">Ubuntu LTS • Flatpak-First &amp; Debs</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">HWE Kernel + Casper</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">Certified OEM ARM Laptops</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-2">Tier 2 Preview</span>
+                  <div class="tier-subtext">SiFive HiFive, StarFive</div>
+                </td>
+                <td>
+                  <div class="hw-ram-val">4 GB <span class="hw-ram-sep">/</span> 8 GB</div>
+                  <div class="hw-ram-note">Casper ZRAM live overlay</div>
+                </td>
+                <td>
+                  <div class="hw-gpu-desc">
+                    Intel Media Driver (VA-API), AMD Radeon, and broad NVIDIA proprietary driver legacy coverage (470.x through 570.x series).
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 5: Apex Horizon -->
+              <tr>
+                <td>
+                  <div class="hw-edition-title">Apex Horizon</div>
+                  <div class="hw-edition-meta">Debian 13 (Trixie) • Calamares</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">live-build Hybrid ISO</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">Rockchip, Pi, Server ARM</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">Official Debian 13 Arch</div>
+                </td>
+                <td>
+                  <div class="hw-ram-val">2 GB <span class="hw-ram-sep">/</span> 4 GB</div>
+                  <div class="hw-ram-note">Ultra-lean base memory</div>
+                </td>
+                <td>
+                  <div class="hw-gpu-desc">
+                    Standard KMS/DRM driver stack, legacy VESA/VirtIO fallback, Intel HD Graphics, AMD legacy, non-free firmware pre-packaged.
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 6: Apex Iron & Core -->
+              <tr>
+                <td>
+                  <div class="hw-edition-title">Apex Iron &amp; Core</div>
+                  <div class="hw-edition-meta">Rocky 9 / AlmaLinux 9 • Enterprise</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">Enterprise LVM on XFS</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-1">Tier 1 Verified</span>
+                  <div class="tier-subtext">Neoverse, Ampere Altra</div>
+                </td>
+                <td>
+                  <span class="tier-badge tier-3">Tier 3 Experimental</span>
+                  <div class="tier-subtext">ELRepo &amp; SIG Preview</div>
+                </td>
+                <td>
+                  <div class="hw-ram-val">2 GB <span class="hw-ram-sep">/</span> 8–16 GB</div>
+                  <div class="hw-ram-note">2GB headless / 16GB KVM</div>
+                </td>
+                <td>
+                  <div class="hw-gpu-desc">
+                    Headless servers require <strong>no GPU</strong> (serial console &amp; Cockpit port 9090). Workstations support basic 2D KMS, VirtIO-GPU, or Matrox G200.
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Hardware Highlights Grid -->
+        <div class="hw-highlights-grid">
+          <div class="hw-highlight-card">
+            <div class="hw-highlight-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <h4 class="hw-highlight-title">Universal ZRAM Optimization</h4>
+            <p class="hw-highlight-desc">
+              Every edition allocates 100% of physical RAM as a compressed ZRAM swap device using <code>zstd</code>. This 3.1&times; memory compression prevents OOM kernel freezes even on 2GB and 4GB constrained test systems.
+            </p>
+          </div>
+
+          <div class="hw-highlight-card">
+            <div class="hw-highlight-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5a2.5 2.5 0 0 1-5 0v-5a2.5 2.5 0 0 1 5 0z"/><circle cx="12" cy="7" r="1"/></svg>
+            </div>
+            <h4 class="hw-highlight-title">Intelligent Hardware Routing</h4>
+            <p class="hw-highlight-desc">
+              The ComfyUI generative AI stack dynamically queries available compute providers on launch. Workflows route natively to NVIDIA CUDA, AMD ROCm, or fallback cleanly to multi-threaded CPU SIMD execution.
+            </p>
+          </div>
+
+          <div class="hw-highlight-card">
+            <div class="hw-highlight-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+            </div>
+            <h4 class="hw-highlight-title">Architecture Tier Definitions</h4>
+            <p class="hw-highlight-desc">
+              <strong>Tier 1</strong> builds undergo automated QEMU BIOS/UEFI smoke tests. <strong>Tier 2</strong> targets are validated on reference developer boards. <strong>Tier 3</strong> tracks upstream community and SIG development.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- Quickstart & Build Host Guide -->
     <section id="quickstart" style="background: rgba(13, 18, 28, 0.4);">
       <div class="container">
@@ -1192,13 +1432,21 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
             <div class="qs-step">
               <div class="qs-step-title">
                 <span class="qs-step-num">1</span>
-                <span>Install Build Dependencies</span>
+                <span>Install Host Build Dependencies &amp; RPM Fusion</span>
               </div>
-              <p style="font-size:0.85rem; color:var(--text-secondary);">Install Lorax, createrepo, and QEMU testing utilities:</p>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">First, install RPM Fusion Free &amp; Nonfree release packages on the build host to support multimedia and driver resolution during ISO chroot builds:</p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm</code>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin-top: 0.65rem;">Next, install Lorax livemedia-creator, repository tools, and QEMU smoke-testing utilities:</p>
               <div class="qs-code-box">
                 <button class="qs-copy-btn">Copy</button>
                 <code>sudo dnf install -y lorax lorax-lmc-novirt createrepo_c appstream-builder qemu-system-x86 pykickstart</code>
               </div>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-top: 0.4rem;">
+                <em>Note for EL9 (Rocky 9 / AlmaLinux 9) hosts:</em> Use <code>sudo dnf install -y epel-release https://mirrors.rpmfusion.org/free/el/rpmfusion-free-release-9.noarch.rpm https://mirrors.rpmfusion.org/nonfree/el/rpmfusion-nonfree-release-9.noarch.rpm</code>
+              </p>
             </div>
 
             <div class="qs-step">
@@ -1287,6 +1535,266 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
           </div>
 
         </div>
+
+        <!-- Common Build Errors & Troubleshooting Panel -->
+        <div class="build-errors-panel">
+          <div class="build-errors-header">
+            <div class="build-errors-title-wrap">
+              <span class="error-badge-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+              <div>
+                <h3 class="build-errors-title">Common Build Errors &amp; Recovery</h3>
+                <p class="build-errors-subtitle">Diagnostic procedures and recovery commands for frequent build environment and chroot blockers.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="build-errors-grid">
+            <!-- Card 1: Loop Device Pool Exhaustion -->
+            <div class="error-card">
+              <div class="error-card-header">
+                <span class="error-pill">Loopback Device Error</span>
+                <span class="error-code">losetup: cannot find unused loop device</span>
+              </div>
+              <h4 class="error-headline">Loop Device Availability &amp; Stale Mounts</h4>
+              <p class="error-desc">
+                When <code>livemedia-creator</code> or <code>mkarchiso</code> builds abort unexpectedly or exit without proper cleanup, allocated virtual loop devices (<code>/dev/loop*</code>) remain active, exhausting the host kernel's loop device pool.
+              </p>
+
+              <div class="error-solution">
+                <div class="error-action-label">1. Inspect currently allocated loop devices:</div>
+                <div class="qs-code-box">
+                  <button class="qs-copy-btn">Copy</button>
+                  <code>sudo losetup -a</code>
+                </div>
+
+                <div class="error-action-label" style="margin-top:0.75rem;">2. Detach all unused stale loop devices:</div>
+                <div class="qs-code-box">
+                  <button class="qs-copy-btn">Copy</button>
+                  <code>sudo losetup -D</code>
+                </div>
+
+                <div class="error-action-label" style="margin-top:0.75rem;">3. Detach a specific hung loopback device:</div>
+                <div class="qs-code-box">
+                  <button class="qs-copy-btn">Copy</button>
+                  <code>sudo losetup -d /dev/loop0</code>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Disk Space Exhaustion & Chroot Cleanup -->
+            <div class="error-card">
+              <div class="error-card-header">
+                <span class="error-pill error-pill-warn">Storage Exhaustion</span>
+                <span class="error-code">No space left on device (/var/tmp)</span>
+              </div>
+              <h4 class="error-headline">Disk Space Cleanup &amp; Scratch Removal</h4>
+              <p class="error-desc">
+                Creating Live ISOs requires at least <strong>25 GB</strong> of uncompressed scratch space. Interrupted builds leave unmounted rootfs images and squashfs staging trees in <code>/var/tmp</code>.
+              </p>
+
+              <div class="error-solution">
+                <div class="error-action-label">1. Check available disk space in scratch targets:</div>
+                <div class="qs-code-box">
+                  <button class="qs-copy-btn">Copy</button>
+                  <code>df -h /var/tmp ~/ISO</code>
+                </div>
+
+                <div class="error-action-label" style="margin-top:0.75rem;">2. Purge stale Lorax &amp; chroot scratch directories:</div>
+                <div class="qs-code-box">
+                  <button class="qs-copy-btn">Copy</button>
+                  <code>sudo rm -rf /var/tmp/lmc-* /var/tmp/lorax* /var/tmp/archiso*</code>
+                </div>
+
+                <div class="error-action-label" style="margin-top:0.75rem;">3. Flush DNF package cache on the build host:</div>
+                <div class="qs-code-box">
+                  <button class="qs-copy-btn">Copy</button>
+                  <code>sudo dnf clean all &amp;&amp; sudo rm -rf /var/cache/dnf/*</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions Section -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Help &amp; Knowledge Base</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Essential guidance on ISO cryptographic verification, official GPG signing keys, and selecting the optimal distribution baseline for your hardware.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <!-- Question 1: ISO Verification -->
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>How do I verify the integrity and checksum of an Apex OS ISO image?</span>
+              <span class="faq-icon-toggle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Every generated Apex OS ISO image is published with an accompanying SHA-256 manifest (<code>.sha256</code>). Always verify the image before flashing to prevent boot failures or corrupted installations caused by incomplete downloads.
+              </p>
+              <p>To automatically check the ISO against its published checksum file in your terminal:</p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sha256sum -c Apex-Edge-AI-Workstation-44-*.iso.sha256</code>
+              </div>
+              <p style="margin-top:0.75rem;">
+                Alternatively, generate the SHA-256 hash manually and compare it with the official release manifest:
+              </p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sha256sum Apex-Edge-Workstation-Live-44-*.iso</code>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">
+                A matching output (e.g., <code>Apex-Edge-44-WS.iso: OK</code>) confirms that the filesystem bits are intact and uncorrupted.
+              </p>
+            </div>
+          </details>
+
+          <!-- Question 2: GPG Key Imports & Signing -->
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Where do I obtain the official GPG release key and how do I verify signed packages?</span>
+              <span class="faq-icon-toggle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Apex OS packages, custom branding RPMs, and repository metadata are cryptographically signed with the official release key <strong><code>RPM-GPG-KEY-apex-release</code></strong>.
+              </p>
+              <p><strong>1. Import the GPG key into the host RPM database:</strong></p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-apex-release</code>
+              </div>
+              <p style="margin-top:0.75rem;"><strong>2. Verify individual RPM signatures:</strong></p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>rpm -K rpmbuild/RPMS/noarch/apex-release-*.rpm</code>
+              </div>
+              <p style="margin-top:0.75rem;"><strong>3. Verify detached ISO checksum signature with GnuPG:</strong></p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</code>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">
+                The signature validation will display <code>Good signature from "Apex OS Release Signing Authority &lt;security@apex-os.org&gt;"</code>.
+              </p>
+            </div>
+          </details>
+
+          <!-- Question 3: Choosing Between Distros for Specific Hardware Profiles -->
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How do I choose between Apex distributions for my specific hardware profile?</span>
+              <span class="faq-icon-toggle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Apex OS provides multiple upstream baselines engineered for different hardware generations and performance priorities:
+              </p>
+
+              <div class="faq-hw-grid">
+                <div class="faq-hw-card">
+                  <div class="faq-hw-title">
+                    <span style="color:#51a2da;">●</span> Apex Edge (Fedora 44)
+                  </div>
+                  <div class="faq-hw-desc">
+                    <strong>Best for:</strong> Modern laptops &amp; desktops (Intel Core Ultra, AMD Ryzen 7000/8000/9000). Features latest 6.14+ kernel, PipeWire audio, GNOME 48/50 Wayland, and Btrfs subvolumes with transparent zstd compression.
+                  </div>
+                </div>
+
+                <div class="faq-hw-card">
+                  <div class="faq-hw-title">
+                    <span style="color:var(--apex-violet);">●</span> Apex Edge AI Studio
+                  </div>
+                  <div class="faq-hw-desc">
+                    <strong>Best for:</strong> Generative AI workstations with discrete GPUs (NVIDIA RTX 30/40/50 series or AMD ROCm). Turnkey ComfyUI systemd service, CUDA 12.4, PyTorch 2.6, and <code>apex-fetch-model</code> CLI.
+                  </div>
+                </div>
+
+                <div class="faq-hw-card">
+                  <div class="faq-hw-title">
+                    <span style="color:#10b981;">●</span> Apex Iron &amp; Core (EL9)
+                  </div>
+                  <div class="faq-hw-desc">
+                    <strong>Best for:</strong> Production servers, homelabs &amp; enterprise workstations (Rocky 9 / AlmaLinux 9). 10-year enterprise lifecycle, KVM virtualization, LVM on XFS, and socket-activated Cockpit console on port 9090.
+                  </div>
+                </div>
+
+                <div class="faq-hw-card">
+                  <div class="faq-hw-title">
+                    <span style="color:#1793d1;">●</span> Apex Velocity (Arch)
+                  </div>
+                  <div class="faq-hw-desc">
+                    <strong>Best for:</strong> Power users wanting a bleeding-edge rolling release. Uses <code>mkarchiso</code>, Calamares graphical installer, Pacman package manager, and automated Btrfs Snapper rollback integration.
+                  </div>
+                </div>
+
+                <div class="faq-hw-card">
+                  <div class="faq-hw-title">
+                    <span style="color:#e95420;">●</span> Apex Pulse (Ubuntu LTS)
+                  </div>
+                  <div class="faq-hw-desc">
+                    <strong>Best for:</strong> Commercial hardware compatibility and native deb software. Delivers native <code>.deb</code> Firefox (no Snap lag), pre-seeded Flathub catalog, and Calamares installer on GNOME or KDE Plasma 6.
+                  </div>
+                </div>
+
+                <div class="faq-hw-card">
+                  <div class="faq-hw-title">
+                    <span style="color:#d70a53;">●</span> Apex Horizon (Debian 13)
+                  </div>
+                  <div class="faq-hw-desc">
+                    <strong>Best for:</strong> Universal hardware architectures and maximum long-term stability. Debian 13 Trixie baseline with non-free firmware, PipeWire, GNOME 48, and hybrid live-build ISO packaging.
+                  </div>
+                </div>
+              </div>
+
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.75rem;">
+                <strong>Summary Rule:</strong> Choose <em>Apex Edge</em> for modern developer laptops, <em>Apex AI Studio</em> for local model inference, <em>Apex Iron/Core</em> for servers, and <em>Apex Pulse/Horizon</em> for deb ecosystem workflows.
+              </p>
+            </div>
+          </details>
+
+          <!-- Question 4: USB Writing & Persistence -->
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What is the recommended method to write an Apex OS ISO to USB media?</span>
+              <span class="faq-icon-toggle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                All Apex OS ISO images are generated as hybrid ISO9660 images compatible with both modern UEFI (with Secure Boot) and legacy BIOS systems.
+              </p>
+              <p><strong>Option A: Ventoy (Recommended for Multi-Boot):</strong></p>
+              <p>Simply copy the <code>.iso</code> file onto a Ventoy-formatted USB drive without extracting or re-flashing.</p>
+              
+              <p style="margin-top:0.75rem;"><strong>Option B: Native UNIX <code>dd</code> Command:</strong></p>
+              <div class="qs-code-box">
+                <button class="qs-copy-btn">Copy</button>
+                <code>sudo dd if=Apex-Edge-AI-Workstation-44-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code>
+              </div>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.35rem;">
+                <em>Warning:</em> Replace <code>/dev/sdX</code> with your target flash drive identifier. Do not write to a partition (e.g. <code>sdX1</code>).
+              </p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
   </main>
@@ -1323,6 +1831,7 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
         <div>
           <div class="footer-column-title">Architecture</div>
           <ul class="footer-links">
+            <li><a href="#hardware" class="footer-link">Hardware Support Matrix</a></li>
             <li><a href="#architecture" class="footer-link">ComfyUI AI Stack</a></li>
             <li><a href="#architecture" class="footer-link">ZRAM zstd Acceleration</a></li>
             <li><a href="#architecture" class="footer-link">Btrfs Subvolumes Layout</a></li>
@@ -1334,6 +1843,7 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
         <div>
           <div class="footer-column-title">Resources</div>
           <ul class="footer-links">
+            <li><a href="#faq" class="footer-link">FAQ &amp; Verification</a></li>
             <li><a href="#configurator" class="footer-link">ISO Command Builder</a></li>
             <li><a href="#terminal-section" class="footer-link">MOTD Terminal Simulator</a></li>
             <li><a href="#quickstart" class="footer-link">Build Host Requirements</a></li>

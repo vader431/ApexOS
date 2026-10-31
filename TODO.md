@@ -225,7 +225,7 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [x] Headless smoke testing flag for CI / server verification (`--serial`, `--nographic`).
   - [x] Graphical live desktop smoke testing (`--gui`, `--vga virtio`).
 - [ ] **ISO & Filesystem Integrity Verification**
-  - [ ] Generate SHA-256 checksums (`sha256sum <iso> > <iso>.sha256`) and verification instructions.
+  - [x] Generate SHA-256 checksums (`sha256sum <iso> > <iso>.sha256`) and verification instructions.
   - [ ] Script commands for mounting and inspecting nested `squashfs.img` and `rootfs.img` without booting.
 
 ---
@@ -259,8 +259,8 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 - [ ] **Storage & USB Persistence**
   - [ ] Validate boot compatibility with **Ventoy** (UEFI with Secure Boot and Legacy BIOS).
   - [ ] Document and verify persistent overlay scripts (`livecd-iso-to-disk --overlay-size-mb 4096 --home-size-mb 4096`).
-- [ ] **ZRAM & Memory Optimization**
-  - [ ] Configure `zram-generator` defaults (100% RAM allocation with `zstd` compression) to prevent OOM errors during live usage on low-memory test hardware.
+- [x] **ZRAM & Memory Optimization**
+  - [x] Configure `zram-generator` defaults (100% RAM allocation with `zstd` compression) to prevent OOM errors during live usage on low-memory test hardware (via `kickstarts/snippets/zram-swap.ks`, Archiso, and Live-Build overlays).
 
 ---
 
@@ -269,9 +269,9 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 - [x] **Third-Party Repository Ecosystem**
   - [x] Create `kickstarts/snippets/repos-rpmfusion.ks` (Free & Nonfree repos for Apex Edge).
   - [ ] Automate Flathub repository injection (`flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo`).
-  - [ ] Automate EPEL 9 and CRB (CodeReady Builder) enablement in `kickstarts/snippets/repos-rocky9.ks` and `repos-alma9.ks`.
-- [ ] **Hardware & Multimedia Codec Stack**
-  - [ ] Add comprehensive media codec packages: `gstreamer1-plugins-ugly`, `gstreamer1-vaapi`, `ffmpeg`, `pipewire-codec-aptx`.
+  - [x] Automate EPEL 9 and CRB (CodeReady Builder) enablement in `kickstarts/snippets/repos-rocky9.ks` and `repos-alma9.ks`.
+- [x] **Hardware & Multimedia Codec Stack**
+  - [x] Add comprehensive media codec packages: `gstreamer1-plugins-ugly`, `gstreamer1-vaapi`, `ffmpeg`, `pipewire-codec-aptx` (in `kickstarts/snippets/multimedia-codecs.ks`).
   - [ ] Ensure broad wireless chip firmware coverage (`broadcom-wl`, `linux-firmware` optimization).
   - [ ] Post-install helper script or notification for proprietary NVIDIA graphics drivers.
 
@@ -316,7 +316,7 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [ ] Add `ksflatten` modular include one-liners.
   - [ ] Add `ksvalidator` commands per release.
   - [ ] Add password hash generation one-liners (OpenSSL 3 and Python).
-  - [ ] Add loop device diagnostics (`losetup -a`, `losetup -D`) and cleanup recipes (`/var/tmp/lmc-*`).
+  - [x] Add loop device diagnostics (`losetup -a`, `losetup -D`) and cleanup recipes (`/var/tmp/lmc-*`).
   - [ ] Add `livecd-iso-to-disk` USB persistence recipes.
 - [ ] **RHEL / Enterprise Linux Spin Guide**
   - [ ] Create `docs/rhel-el9-live-guide.md` covering mirror selection, EPEL dependencies, and Lorax idiosyncrasies.

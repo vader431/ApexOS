@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for updating the Build Dependencies section in the quickstart guide (README.md and website/index.html) to include host RPM Fusion installation and configuration commands using direct dnf release package URLs with EL9 notes.",
+  "updatedAt":  "2026-10-26T21:22:24.911959474Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

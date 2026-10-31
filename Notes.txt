@@ -488,3 +488,43 @@ sudo livemedia-creator \
 - KDE Utilities: `falkon`, `krusader`
 - Background packages: `f30-backgrounds-base`, `f31-backgrounds-base`, `f31-backgrounds-gnome`
 
+---
+
+## 6. Build Host Troubleshooting & Diagnostics
+
+### 6.1 Loop Device Diagnostics & Recovery
+```bash
+# Check next available loop device
+losetup -f
+
+# List all currently allocated loop devices with backing files
+sudo losetup -a
+
+# Detach a specific stale loopback device
+sudo losetup -d /dev/loop0
+
+# Detach ALL unused loop devices (clean recovery after crashed livemedia-creator)
+sudo losetup -D
+
+# Reload loop module with increased device limit (if pool exhausted)
+sudo modprobe -r loop 2>/dev/null || true
+sudo modprobe loop max_loop=64
+```
+
+### 6.2 Disk Space & Scratch Directory Cleanup
+```bash
+# Check available free space in scratch directories (minimum 25 GB recommended)
+df -h /var/tmp ~/ISO
+
+# Remove orphaned Lorax / livemedia-creator scratch files
+sudo rm -rf /var/tmp/lmc-* /var/tmp/lorax* /var/tmp/archiso*
+
+# Clean DNF package and repodata cache
+sudo dnf clean all
+sudo rm -rf /var/cache/dnf/*
+
+# Clean mock chroot build trees (EL9 testing)
+mock -r rockylinux-9-x86_64 --clean
+```
+
+
