@@ -1,0 +1,4 @@
+#!/bin/bash
+# Apex OS Activation Launcher
+exec python3 -m apex_licensing.cli.apex_activate "$@"
+

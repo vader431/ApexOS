@@ -1,0 +1,8 @@
+# Calamares module description for Apex OS Product Key step
+---
+type: "viewmodule"
+name: "productkey"
+interface: "pythonqt"
+script: "main.py"
+noconfig: false
+

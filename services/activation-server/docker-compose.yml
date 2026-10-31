@@ -1,0 +1,18 @@
+services:
+  apex-activation-server:
+    build:
+      context: ../..
+      dockerfile: services/activation-server/Dockerfile
+    container_name: apex-activation-server
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - APEX_DB_PATH=/data/apex_licenses.db
+    volumes:
+      - apex_license_data:/data
+
+volumes:
+  apex_license_data:
+    driver: local
+

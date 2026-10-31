@@ -289,7 +289,34 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 
 ---
 
-## 🐳 Containerized Build Appliance & CI/CD Pipeline
+## 🔑 Licensing, Product Keys & Activation System
+
+- [x] **Core Cryptographic & Licensing Engine (`packages/apex-licensing/core/`)**
+  - [x] Implemented Crockford Base32 product key generator and Luhn-mod-32 checksum validator (`APEX-<TIER>-<XXXX>-<XXXX>-<XXX>`).
+  - [x] Implemented deterministic, non-invasive hardware fingerprinting (`hw_<16_hex_chars>`) combining `/sys/class/dmi/id/product_uuid` and `/etc/machine-id`.
+  - [x] Built pure-Python zero-dependency RFC 8032 Ed25519 digital signature signing and verification engine.
+  - [x] Automated unit test suite with 100% pass rate (`packages/apex-licensing/tests/test_licensing_core.py`).
+- [x] **Self-Hostable Activation Server (`services/activation-server/`)**
+  - [x] Built high-performance async FastAPI activation authority with SQLite (WAL mode) and PostgreSQL support.
+  - [x] Implemented REST endpoints: `/api/v1/activate`, `/api/v1/verify`, `/api/v1/deactivate`, `/api/v1/offline-challenge`, and `/api/v1/public-key`.
+  - [x] Implemented device seat limits (default 3 seats per key) and duplicate machine re-activation handling.
+  - [x] Built responsive, dark-mode Web Admin Dashboard (`services/activation-server/admin/index.html`) with live KPI metrics, batch key generator, search table, 1-click revocation, and offline challenge resolver.
+  - [x] Containerized deployment with multi-stage `Dockerfile` and `docker-compose.yml`.
+  - [x] Automated API integration test suite with 100% pass rate (`services/activation-server/tests/test_api.py`).
+- [x] **Client CLI & Control Center Integration (`packages/apex-licensing/cli/`)**
+  - [x] Built `/usr/bin/apex-activate` CLI supporting online activation, offline air-gapped challenge generation, unlock code application, and seat deactivation.
+  - [x] Built `/usr/bin/apex-license-status` status viewer with human-readable and `--json` scriptable output formats.
+  - [x] Integrated product key activation and license status into `/usr/bin/apex-admin` master Control Center.
+- [x] **Installer Integration (Calamares & Kickstart)**
+  - [x] Built Calamares `productkey` view module (`usr/share/calamares/modules/productkey/`) supporting Community Edition, Product Key entry, and Offline Challenge options.
+  - [x] Built Calamares `applylicense` job module writing validated license tokens to `/etc/apex/license.json` on the target root filesystem.
+  - [x] Configured `settings.conf` across `apex-pulse`, `apex-pulse-kde`, `apex-horizon`, and `apex-velocity`.
+  - [x] Built Anaconda kickstart snippet `kickstarts/snippets/license-support.ks` with automated kernel cmdline key injection (`inst.apex_key=...`) across all Workstation and Server profiles.
+- [x] **Distribution Packaging**
+  - [x] Built RPM package specification: `rpmbuild/SPECS/apex-licensing.spec`.
+  - [x] Built Debian `.deb` automated builder: `scripts/build-licensing-deb.sh`.
+  - [x] Built Arch Linux PKGBUILD: `packages/arch/apex-licensing/PKGBUILD`.
+
 
 - [ ] **Containerized Build Appliance (`Containerfile.builder`)**
   - [ ] Multi-stage Podman/Docker container with `lorax`, `createrepo_c`, `appstream-builder`, `mock`, and `dosfstools` pre-installed.

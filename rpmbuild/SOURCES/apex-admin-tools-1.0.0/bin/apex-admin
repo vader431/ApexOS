@@ -54,6 +54,7 @@ Commands:
   desktop,  --desktop        Install desktop environments (GNOME, KDE, XFCE...)
   gitlab,   --gitlab         Enterprise GitLab Omnibus deployment
   harden,   --harden         Run post-installation setup & baseline hardening
+  license,  --license        Product key activation and licensing status
 
 Options:
   -h, --help                 Show this help message
@@ -61,7 +62,8 @@ Options:
 
 Individual CLI shortcuts:
   apex-firewall, apex-network, apex-clean-storage, apex-update-os,
-  apex-upgrade-os, apex-create-user, apex-install-desktop, apex-install-gitlab
+  apex-upgrade-os, apex-create-user, apex-install-desktop, apex-install-gitlab,
+  apex-activate, apex-license-status
 EOF
 }
 
@@ -141,6 +143,29 @@ if [ $# -gt 0 ]; then
             ensure_root "$@"
             exec "${LIBEXEC_DIR}/Post-Install-Setup.sh" "$@"
             ;;
+        license|--license|activate|--activate)
+            shift
+            ensure_root "$@"
+            if command -v apex-activate >/dev/null 2>&1; then
+                exec apex-activate "$@"
+            elif [ -f "/usr/libexec/apex-licensing/apex-activate" ]; then
+                exec /usr/libexec/apex-licensing/apex-activate "$@"
+            else
+                echo "Apex Licensing utility not installed." >&2
+                exit 1
+            fi
+            ;;
+        status|--status)
+            shift
+            if command -v apex-license-status >/dev/null 2>&1; then
+                exec apex-license-status "$@"
+            elif [ -f "/usr/libexec/apex-licensing/apex-license-status" ]; then
+                exec /usr/libexec/apex-licensing/apex-license-status "$@"
+            else
+                echo "Apex Licensing status utility not installed." >&2
+                exit 1
+            fi
+            ;;
         -h|--help)
             show_help
             exit 0
@@ -183,9 +208,10 @@ run_text_menu() {
         echo "  7) Desktop Environment Installer   (GNOME, KDE, XFCE...)"
         echo "  8) GitLab Server Setup             (Omnibus CE/EE)"
         echo "  9) Post-Install Hardening          (Baseline provisioning)"
+        echo " 10) Product Key & Activation        (Activate Pro / Check Status)"
         echo "  0) Exit"
         echo "=================================================================="
-        read -r -p "Select an option [0-9]: " choice
+        read -r -p "Select an option [0-10]: " choice
         case "$choice" in
             1) "${LIBEXEC_DIR}/Configure-Firewall-TUI.sh" ;;
             2) "${LIBEXEC_DIR}/Configure-Static-Network-TUI.sh" ;;
@@ -196,6 +222,15 @@ run_text_menu() {
             7) "${LIBEXEC_DIR}/Install-Desktop-Environment-TUI.sh" ;;
             8) "${LIBEXEC_DIR}/Install-GitLab-TUI.sh" ;;
             9) "${LIBEXEC_DIR}/Post-Install-Setup.sh" ;;
+            10)
+                if command -v apex-activate >/dev/null 2>&1; then
+                    apex-activate
+                elif command -v apex-license-status >/dev/null 2>&1; then
+                    apex-license-status
+                fi
+                echo "Press Enter to continue..."
+                read -r
+                ;;
             0|q|Q) echo "Goodbye."; exit 0 ;;
             *) echo "Invalid option. Press Enter to continue..."; read -r ;;
         esac
@@ -215,6 +250,7 @@ run_dialog_menu() {
             "DESKTOP"  "Deploy desktop environments (GNOME, KDE, XFCE...)" \
             "GITLAB"   "Enterprise GitLab Omnibus deployment" \
             "HARDEN"   "Run baseline security hardening & post-install setup" \
+            "LICENSE"  "Activate Apex OS / View licensing status" \
             "EXIT"     "Exit Apex Control Center" \
             3>&1 1>&2 2>&3) || break
 
@@ -228,6 +264,15 @@ run_dialog_menu() {
             DESKTOP)  "${LIBEXEC_DIR}/Install-Desktop-Environment-TUI.sh" ;;
             GITLAB)   "${LIBEXEC_DIR}/Install-GitLab-TUI.sh" ;;
             HARDEN)   "${LIBEXEC_DIR}/Post-Install-Setup.sh" ;;
+            LICENSE)
+                if command -v apex-activate >/dev/null 2>&1; then
+                    apex-activate || true
+                elif command -v apex-license-status >/dev/null 2>&1; then
+                    apex-license-status || true
+                fi
+                echo "Press Enter to continue..."
+                read -r
+                ;;
             EXIT|"")  clear; break ;;
         esac
     done

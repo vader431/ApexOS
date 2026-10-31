@@ -14,6 +14,9 @@ rpmbuild/SRPMS/
 __pycache__/
 *.py[cod]
 *$py.class
+*.db
+*.db-wal
+*.db-shm
 
 # Live image / Lorax / Live-build scratch & logs
 *.log

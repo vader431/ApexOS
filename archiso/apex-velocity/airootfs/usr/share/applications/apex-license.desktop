@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Apex OS Activation
+Comment=Manage product key and licensing status
+Exec=apex-activate
+Icon=dialog-password
+Terminal=true
+Type=Application
+Categories=System;Settings;
+StartupNotify=true

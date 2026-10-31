@@ -28,6 +28,7 @@ firewall --enabled --service=mdns
 
 # Anaconda Live Installer Customization & Storage Presets
 %include snippets/installer-anaconda.ks
+%include snippets/license-support.ks
 
 # System Optimization & Footprint Minimization
 %include snippets/zram-swap.ks

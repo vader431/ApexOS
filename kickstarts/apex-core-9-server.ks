@@ -48,6 +48,7 @@ services --enabled=sshd,NetworkManager,chronyd,cockpit.socket,apex-issue-generat
 
 # Dynamic Pre-Login Issue Banner & Interactive MOTD
 %include snippets/server-console-branding.ks
+%include snippets/license-support.ks
 
 %packages
 @server-product-environment

@@ -1,0 +1,37 @@
+# Maintainer: Apex OS Team <support@apexos.org>
+pkgname=apex-licensing
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Apex OS Cryptographic Licensing & Device Activation Engine"
+arch=('any')
+url="https://github.com/vader431/ApexOS"
+license=('GPL3')
+depends=('python>=3.8' 'bash>=4.0' 'coreutils')
+source=("apex-licensing-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+    cd "${srcdir}/apex-licensing-${pkgver}"
+
+    # 1. CLI Launchers (/usr/bin)
+    install -d "${pkgdir}/usr/bin"
+    install -m 755 bin/apex-activate "${pkgdir}/usr/bin/"
+    install -m 755 bin/apex-license-status "${pkgdir}/usr/bin/"
+
+    # 2. Python module (/usr/lib/python3.X/site-packages/apex_licensing)
+    PYTHON_SITELIB=$(python -c "import site; print(site.getsitepackages()[0])" 2>/dev/null || echo "/usr/lib/python3.12/site-packages")
+    install -d "${pkgdir}${PYTHON_SITELIB}/apex_licensing/core"
+    install -d "${pkgdir}${PYTHON_SITELIB}/apex_licensing/cli"
+
+    install -m 644 apex_licensing/__init__.py "${pkgdir}${PYTHON_SITELIB}/apex_licensing/"
+    install -m 644 apex_licensing/core/*.py "${pkgdir}${PYTHON_SITELIB}/apex_licensing/core/"
+    install -m 644 apex_licensing/cli/*.py "${pkgdir}${PYTHON_SITELIB}/apex_licensing/cli/"
+
+    # 3. System Configuration (/etc/apex)
+    install -d "${pkgdir}/etc/apex/keys"
+    install -m 644 config/activation-server.url "${pkgdir}/etc/apex/"
+
+    # 4. Desktop Application Launcher
+    install -D -m 644 desktop/apex-license.desktop "${pkgdir}/usr/share/applications/apex-license.desktop"
+}
+

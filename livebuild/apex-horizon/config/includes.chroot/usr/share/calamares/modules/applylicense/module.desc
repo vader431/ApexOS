@@ -1,0 +1,6 @@
+# Calamares Job Module for writing Apex license to installed target
+---
+type: "job"
+name: "applylicense"
+interface: "python"
+script: "main.py"

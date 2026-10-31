@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex OS Activation Server - Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(18, 24, 38, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #00d2ff;
+      --primary-glow: rgba(0, 210, 255, 0.25);
+      --accent: #3a7bd5;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image: radial-gradient(circle at 15% 20%, rgba(0, 210, 255, 0.07) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(58, 123, 213, 0.07) 0%, transparent 40%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(12px);
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #0b0f19;
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(0, 210, 255, 0.15);
+      color: var(--primary);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      margin-left: 0.5rem;
+      border: 1px solid rgba(0, 210, 255, 0.3);
+    }
+
+    .actions { display: flex; gap: 0.75rem; }
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #0b0f19;
+      font-weight: 700;
+      box-shadow: 0 4px 15px var(--primary-glow);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 210, 255, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+    }
+    .kpi-title {
+      font-size: 0.825rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--emerald);
+      margin-top: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Tabs & Content */
+    .nav-tabs {
+      display: flex;
+      gap: 1rem;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 1.5rem;
+    }
+    .nav-tab {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      margin-bottom: 2rem;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    th {
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--card-border);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: middle;
+    }
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .key-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      user-select: all;
+    }
+    .key-badge:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .badge-tier {
+      font-size: 0.725rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .badge-pro { background: rgba(0, 210, 255, 0.15); color: var(--primary); border: 1px solid rgba(0, 210, 255, 0.3); }
+    .badge-creator { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+    .badge-enterprise { background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-community { background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    .seat-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+    }
+    .progress-track {
+      width: 70px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #111827;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    label {
+      display: block;
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .notification {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #1e293b;
+      border: 1px solid var(--card-border);
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transform: translateY(150%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 200;
+    }
+    .notification.show { transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div>
+        <span class="brand-title">Apex Activation Authority</span>
+        <span class="brand-tag">v1.0.0</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="loadStats(); loadKeys();">↻ Refresh</button>
+      <button class="btn btn-primary" onclick="openGenerateModal()">+ Generate Keys</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI Row -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Active Licenses</div>
+        <div class="kpi-value" id="kpi-active-keys">0</div>
+        <div class="kpi-sub">Total issued keys: <span id="kpi-total-keys">0</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Activated Devices</div>
+        <div class="kpi-value" id="kpi-total-activations">0</div>
+        <div class="kpi-sub">Across all registered spins</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Pro Tier Count</div>
+        <div class="kpi-value" id="kpi-pro-count" style="color: var(--primary);">0</div>
+        <div class="kpi-sub">Enterprise: <span id="kpi-ent-count">0</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Security Engine</div>
+        <div class="kpi-value" style="font-size: 1.25rem; color: var(--emerald);">Ed25519</div>
+        <div class="kpi-sub">Air-gapped verification active</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <div class="nav-tab active" onclick="switchTab('keys', this)">Registered Licenses</div>
+      <div class="nav-tab" onclick="switchTab('offline', this)">Offline Activation Solver</div>
+    </div>
+
+    <!-- Tab 1: Licenses -->
+    <div id="tab-keys" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <h2 style="font-size: 1.15rem; font-weight: 700;">Managed Product Keys</h2>
+        <input type="text" id="search-input" placeholder="Search keys, notes or tier..." style="max-width: 320px;" oninput="debounceSearch()">
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Product Key</th>
+              <th>Tier</th>
+              <th>Seats Used</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="keys-table-body">
+            <tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading licenses...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Offline Solver -->
+    <div id="tab-offline" class="card" style="display: none;">
+      <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Air-Gapped / Offline Activation Resolver</h2>
+      <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        When a user installs Apex OS on an air-gapped machine without an internet connection, the installer generates a <code>REQ-...</code> challenge. Enter it below along with their product key to compute the <code>ACT-...</code> unlock code.
+      </p>
+
+      <div style="max-width: 600px;">
+        <div class="form-group">
+          <label>Product Key</label>
+          <input type="text" id="offline-key" placeholder="APEX-PRO-XXXX-XXXX-XXX">
+        </div>
+        <div class="form-group">
+          <label>Hardware Challenge Request String</label>
+          <input type="text" id="offline-challenge" placeholder="REQ-XXXX-XXXXXXXX-XXXXXXXX">
+        </div>
+        <button class="btn btn-primary" onclick="solveOfflineChallenge()">Generate Unlock Code</button>
+
+        <div id="offline-result" style="margin-top: 1.5rem; display: none; padding: 1.25rem; background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.3); border-radius: 10px;">
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">OFFLINE ACTIVATION UNLOCK CODE:</div>
+          <div id="offline-code-display" style="font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 800; letter-spacing: 0.05em; color: #fff; user-select: all;"></div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Provide this unlock code to the user to enter into Calamares or the apex-activate CLI tool.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Key Generation Modal -->
+  <div class="modal-overlay" id="generate-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 1.2rem; font-weight: 700;">Generate License Keys</h3>
+        <button style="background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer;" onclick="closeGenerateModal()">×</button>
+      </div>
+      <div class="form-group">
+        <label>Edition / Tier</label>
+        <select id="modal-tier">
+          <option value="PRO">Apex Pro</option>
+          <option value="CREATOR">Apex Creator (AI / ComfyUI / Multimedia)</option>
+          <option value="ENTERPRISE">Apex Enterprise (Rocky / AlmaLinux)</option>
+          <option value="COMMUNITY">Apex Community</option>
+          <option value="OEM">Apex OEM Partner</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Number of Keys to Generate</label>
+        <input type="number" id="modal-count" value="5" min="1" max="100">
+      </div>
+      <div class="form-group">
+        <label>Max Seats per Key (Simultaneous Devices)</label>
+        <input type="number" id="modal-seats" value="3" min="1" max="1000">
+      </div>
+      <div class="form-group">
+        <label>Notes / Customer Reference (Optional)</label>
+        <input type="text" id="modal-notes" placeholder="e.g. Batch #44 Early Access Founders">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button class="btn btn-secondary" onclick="closeGenerateModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitGenerateKeys()">Generate Batch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="notification" id="toast">
+    <span id="toast-msg">Action completed</span>
+  </div>
+
+  <script>
+    let searchTimeout = null;
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/v1/admin/stats');
+        const data = await res.json();
+        document.getElementById('kpi-total-keys').innerText = data.total_keys || 0;
+        document.getElementById('kpi-active-keys').innerText = data.active_keys || 0;
+        document.getElementById('kpi-total-activations').innerText = data.total_activations || 0;
+        document.getElementById('kpi-pro-count').innerText = (data.tier_counts && data.tier_counts.PRO) || 0;
+        document.getElementById('kpi-ent-count').innerText = (data.tier_counts && data.tier_counts.ENTERPRISE) || 0;
+      } catch (err) {
+        console.error('Failed to load stats:', err);
+      }
+    }
+
+    async function loadKeys(search = '') {
+      try {
+        const url = search ? `/api/v1/admin/keys?search=${encodeURIComponent(search)}` : '/api/v1/admin/keys';
+        const res = await fetch(url);
+        const data = await res.json();
+        const tbody = document.getElementById('keys-table-body');
+        tbody.innerHTML = '';
+
+        if (!data.keys || data.keys.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">No keys found. Click "+ Generate Keys" to create one.</td></tr>';
+          return;
+        }
+
+        data.keys.forEach(k => {
+          const tr = document.createElement('tr');
+          const tierClass = `badge-${k.tier.toLowerCase()}`;
+          const pct = Math.min(100, Math.round((k.used_seats / k.max_activations) * 100));
+          const dateStr = new Date(k.created_at * 1000).toLocaleDateString();
+
+          tr.innerHTML = `
+            <td>
+              <span class="key-badge" onclick="copyKey('${k.key}')" title="Click to copy">${k.key}</span>
+            </td>
+            <td><span class="badge-tier ${tierClass}">${k.tier}</span></td>
+            <td>
+              <div class="seat-bar">
+                <div class="progress-track"><div class="progress-fill" style="width: ${pct}%"></div></div>
+                <span>${k.used_seats}/${k.max_activations}</span>
+              </div>
+            </td>
+            <td>
+              <span style="font-size: 0.8rem; font-weight: 700; color: ${k.is_active ? 'var(--emerald)' : 'var(--rose)'};">
+                ${k.is_active ? '● ACTIVE' : '○ REVOKED'}
+              </span>
+            </td>
+            <td style="color: var(--text-muted);">${k.notes || '—'}</td>
+            <td style="color: var(--text-muted); font-size: 0.8rem;">${dateStr}</td>
+            <td>
+              ${k.is_active ? `<button class="btn btn-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; color: var(--rose);" onclick="revokeKey('${k.key}')">Revoke</button>` : '<span style="color: var(--text-muted); font-size: 0.75rem;">None</span>'}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error('Failed to load keys:', err);
+      }
+    }
+
+    function debounceSearch() {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        const query = document.getElementById('search-input').value;
+        loadKeys(query);
+      }, 300);
+    }
+
+    function switchTab(tab, el) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('tab-keys').style.display = tab === 'keys' ? 'block' : 'none';
+      document.getElementById('tab-offline').style.display = tab === 'offline' ? 'block' : 'none';
+    }
+
+    function openGenerateModal() {
+      document.getElementById('generate-modal').classList.add('open');
+    }
+    function closeGenerateModal() {
+      document.getElementById('generate-modal').classList.remove('open');
+    }
+
+    async function submitGenerateKeys() {
+      const tier = document.getElementById('modal-tier').value;
+      const count = parseInt(document.getElementById('modal-count').value, 10);
+      const seats = parseInt(document.getElementById('modal-seats').value, 10);
+      const notes = document.getElementById('modal-notes').value;
+
+      try {
+        const res = await fetch('/api/v1/admin/keys/generate', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ tier, count, max_activations: seats, notes })
+        });
+        const data = await res.json();
+        closeGenerateModal();
+        showToast(`Generated ${data.count} new ${tier} keys!`);
+        loadStats();
+        loadKeys();
+      } catch (err) {
+        showToast('Error generating keys');
+      }
+    }
+
+    async function revokeKey(key) {
+      if (!confirm(`Are you sure you want to revoke key ${key}? This will immediately disable all activated machines using it.`)) return;
+      try {
+        await fetch('/api/v1/admin/keys/revoke', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ key })
+        });
+        showToast(`Key ${key} revoked`);
+        loadStats();
+        loadKeys();
+      } catch (err) {
+        showToast('Error revoking key');
+      }
+    }
+
+    async function solveOfflineChallenge() {
+      const key = document.getElementById('offline-key').value.trim();
+      const challenge = document.getElementById('offline-challenge').value.trim();
+      if (!key || !challenge) {
+        showToast('Please provide both product key and challenge code');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/v1/offline-challenge', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ key, challenge })
+        });
+        const data = await res.json();
+        if (data.unlock_code) {
+          document.getElementById('offline-result').style.display = 'block';
+          document.getElementById('offline-code-display').innerText = data.unlock_code;
+          showToast('Unlock code generated successfully!');
+        } else {
+          showToast(data.detail || 'Failed to solve challenge');
+        }
+      } catch (err) {
+        showToast('Error solving challenge');
+      }
+    }
+
+    function copyKey(key) {
+      navigator.clipboard.writeText(key);
+      showToast(`Copied ${key} to clipboard`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Initialize on load
+    loadStats();
+    loadKeys();
+  </script>
+</body>
+</html>
+
