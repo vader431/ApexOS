@@ -14,6 +14,7 @@ NetworkManager
 NetworkManager-tui
 firewalld
 tuned
+newt
 zram-generator
 
 # Administration, Monitoring & Performance Diagnostics

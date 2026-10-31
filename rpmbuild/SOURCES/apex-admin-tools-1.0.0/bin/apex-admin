@@ -1,0 +1,242 @@
+#!/bin/bash
+# ==============================================================================
+# Apex Control Center - Master System Administration Launcher
+# ==============================================================================
+set -e
+
+if [ -z "${BASH_VERSION:-}" ]; then
+    exec bash "$0" "$@"
+fi
+
+VERSION="1.0.0"
+LIBEXEC_DIR="/usr/libexec/apex-admin"
+
+# Fallback to local script dir if running in source tree or testing
+if [ ! -d "$LIBEXEC_DIR" ]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    if [ -d "${SCRIPT_DIR}/../scripts" ]; then
+        LIBEXEC_DIR="${SCRIPT_DIR}/../scripts"
+    elif [ -d "${SCRIPT_DIR}/../libexec/apex-admin" ]; then
+        LIBEXEC_DIR="${SCRIPT_DIR}/../libexec/apex-admin"
+    fi
+fi
+
+# Root Privilege Enforcement
+ensure_root() {
+    if [ "${EUID:-$(id -u)}" -ne 0 ]; then
+        if command -v sudo >/dev/null 2>&1; then
+            exec sudo "$0" "$@"
+        elif command -v pkexec >/dev/null 2>&1; then
+            exec pkexec "$0" "$@"
+        else
+            echo "Error: Apex Control Center requires root privileges. Please run with sudo." >&2
+            exit 1
+        fi
+    fi
+}
+
+show_help() {
+    cat << EOF
+Apex Control Center - Version ${VERSION}
+Unified Multi-Distribution System Administration & Maintenance Suite
+
+Usage:
+  apex-admin [command] [options...]
+  apex-admin                 (Launches interactive TUI Control Center)
+
+Commands:
+  firewall, --firewall       Manage firewall (profiles, rules, rate-limits)
+  network,  --network        Configure static networking, DNS, and gateways
+  storage,  --storage        Reclaim disk space (journal, caches, containers)
+  update,   --update         Safe multi-distribution system updates
+  upgrade,  --upgrade        Major distribution release upgrade engine
+  user,     --user           User account provisioning and SSH key injection
+  desktop,  --desktop        Install desktop environments (GNOME, KDE, XFCE...)
+  gitlab,   --gitlab         Enterprise GitLab Omnibus deployment
+  harden,   --harden         Run post-installation setup & baseline hardening
+
+Options:
+  -h, --help                 Show this help message
+  -v, --version              Display version information
+
+Individual CLI shortcuts:
+  apex-firewall, apex-network, apex-clean-storage, apex-update-os,
+  apex-upgrade-os, apex-create-user, apex-install-desktop, apex-install-gitlab
+EOF
+}
+
+# Subcommand Dispatcher
+if [ $# -gt 0 ]; then
+    case "$1" in
+        firewall|--firewall)
+            shift
+            ensure_root "$@"
+            if [ $# -gt 0 ]; then
+                exec "${LIBEXEC_DIR}/Configure-Firewall.sh" "$@"
+            else
+                exec "${LIBEXEC_DIR}/Configure-Firewall-TUI.sh"
+            fi
+            ;;
+        network|--network)
+            shift
+            ensure_root "$@"
+            if [ $# -gt 0 ]; then
+                exec "${LIBEXEC_DIR}/Configure-Static-Network.sh" "$@"
+            else
+                exec "${LIBEXEC_DIR}/Configure-Static-Network-TUI.sh"
+            fi
+            ;;
+        storage|--storage|clean|--clean)
+            shift
+            ensure_root "$@"
+            exec "${LIBEXEC_DIR}/Clean-System-Storage.sh" "$@"
+            ;;
+        update|--update)
+            shift
+            ensure_root "$@"
+            if [ $# -gt 0 ]; then
+                exec "${LIBEXEC_DIR}/Update-Linux-OS.sh" "$@"
+            else
+                exec "${LIBEXEC_DIR}/Update-Linux-OS-TUI.sh"
+            fi
+            ;;
+        upgrade|--upgrade)
+            shift
+            ensure_root "$@"
+            if [ $# -gt 0 ]; then
+                exec "${LIBEXEC_DIR}/Upgrade-Linux-Distribution.sh" "$@"
+            else
+                exec "${LIBEXEC_DIR}/Upgrade-Linux-Distribution-TUI.sh"
+            fi
+            ;;
+        user|--user)
+            shift
+            ensure_root "$@"
+            if [ $# -gt 0 ]; then
+                exec "${LIBEXEC_DIR}/Create-User.sh" "$@"
+            else
+                exec "${LIBEXEC_DIR}/Create-User-TUI.sh"
+            fi
+            ;;
+        desktop|--desktop)
+            shift
+            ensure_root "$@"
+            if [ $# -gt 0 ]; then
+                exec "${LIBEXEC_DIR}/Install-Desktop-Environment.sh" "$@"
+            else
+                exec "${LIBEXEC_DIR}/Install-Desktop-Environment-TUI.sh"
+            fi
+            ;;
+        gitlab|--gitlab)
+            shift
+            ensure_root "$@"
+            if [ $# -gt 0 ]; then
+                exec "${LIBEXEC_DIR}/Install-GitLab.sh" "$@"
+            else
+                exec "${LIBEXEC_DIR}/Install-GitLab-TUI.sh"
+            fi
+            ;;
+        harden|--harden|setup|--setup)
+            shift
+            ensure_root "$@"
+            exec "${LIBEXEC_DIR}/Post-Install-Setup.sh" "$@"
+            ;;
+        -h|--help)
+            show_help
+            exit 0
+            ;;
+        -v|--version)
+            echo "Apex Control Center version ${VERSION}"
+            exit 0
+            ;;
+        *)
+            echo "Unknown command: $1" >&2
+            echo "Run 'apex-admin --help' for usage." >&2
+            exit 1
+            ;;
+    esac
+fi
+
+# Ensure root privileges for interactive mode
+ensure_root
+
+# Detect TUI Engine
+TUI_ENGINE=""
+if command -v whiptail >/dev/null 2>&1; then
+    TUI_ENGINE="whiptail"
+elif command -v dialog >/dev/null 2>&1; then
+    TUI_ENGINE="dialog"
+fi
+
+run_text_menu() {
+    while true; do
+        clear
+        echo "=================================================================="
+        echo "                Apex OS: Control Center (v${VERSION})             "
+        echo "=================================================================="
+        echo "  1) Firewall Configuration          (ufw / firewalld / nftables)"
+        echo "  2) Static Network Configuration    (IP, Subnet, Gateway, DNS)"
+        echo "  3) Clean System Storage            (Journal, Caches, Containers)"
+        echo "  4) Update Linux System             (Safe OS Updates)"
+        echo "  5) Upgrade Distribution Release    (Debian dist-upgrade / DNF)"
+        echo "  6) User Account Management         (Create user, SSH keys)"
+        echo "  7) Desktop Environment Installer   (GNOME, KDE, XFCE...)"
+        echo "  8) GitLab Server Setup             (Omnibus CE/EE)"
+        echo "  9) Post-Install Hardening          (Baseline provisioning)"
+        echo "  0) Exit"
+        echo "=================================================================="
+        read -r -p "Select an option [0-9]: " choice
+        case "$choice" in
+            1) "${LIBEXEC_DIR}/Configure-Firewall-TUI.sh" ;;
+            2) "${LIBEXEC_DIR}/Configure-Static-Network-TUI.sh" ;;
+            3) "${LIBEXEC_DIR}/Clean-System-Storage.sh" ;;
+            4) "${LIBEXEC_DIR}/Update-Linux-OS-TUI.sh" ;;
+            5) "${LIBEXEC_DIR}/Upgrade-Linux-Distribution-TUI.sh" ;;
+            6) "${LIBEXEC_DIR}/Create-User-TUI.sh" ;;
+            7) "${LIBEXEC_DIR}/Install-Desktop-Environment-TUI.sh" ;;
+            8) "${LIBEXEC_DIR}/Install-GitLab-TUI.sh" ;;
+            9) "${LIBEXEC_DIR}/Post-Install-Setup.sh" ;;
+            0|q|Q) echo "Goodbye."; exit 0 ;;
+            *) echo "Invalid option. Press Enter to continue..."; read -r ;;
+        esac
+    done
+}
+
+run_dialog_menu() {
+    while true; do
+        CHOICE=$("$TUI_ENGINE" --clear --title "Apex OS: Control Center (v${VERSION})" \
+            --menu "Select an administrative task:" 20 74 10 \
+            "FIREWALL" "Configure firewall rules, profiles & rate-limits" \
+            "NETWORK"  "Configure static IP, subnet, gateway & DNS" \
+            "STORAGE"  "Reclaim storage (journals, package caches, Podman)" \
+            "UPDATE"   "Safe multi-distribution system updates" \
+            "UPGRADE"  "Major distribution release upgrade engine" \
+            "USER"     "User account provisioning & SSH keys" \
+            "DESKTOP"  "Deploy desktop environments (GNOME, KDE, XFCE...)" \
+            "GITLAB"   "Enterprise GitLab Omnibus deployment" \
+            "HARDEN"   "Run baseline security hardening & post-install setup" \
+            "EXIT"     "Exit Apex Control Center" \
+            3>&1 1>&2 2>&3) || break
+
+        case "$CHOICE" in
+            FIREWALL) "${LIBEXEC_DIR}/Configure-Firewall-TUI.sh" ;;
+            NETWORK)  "${LIBEXEC_DIR}/Configure-Static-Network-TUI.sh" ;;
+            STORAGE)  "${LIBEXEC_DIR}/Clean-System-Storage.sh" ;;
+            UPDATE)   "${LIBEXEC_DIR}/Update-Linux-OS-TUI.sh" ;;
+            UPGRADE)  "${LIBEXEC_DIR}/Upgrade-Linux-Distribution-TUI.sh" ;;
+            USER)     "${LIBEXEC_DIR}/Create-User-TUI.sh" ;;
+            DESKTOP)  "${LIBEXEC_DIR}/Install-Desktop-Environment-TUI.sh" ;;
+            GITLAB)   "${LIBEXEC_DIR}/Install-GitLab-TUI.sh" ;;
+            HARDEN)   "${LIBEXEC_DIR}/Post-Install-Setup.sh" ;;
+            EXIT|"")  clear; break ;;
+        esac
+    done
+    clear
+}
+
+if [ -n "$TUI_ENGINE" ]; then
+    run_dialog_menu
+else
+    run_text_menu
+fi
+

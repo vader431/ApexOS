@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Apex Control Center
+GenericName=System Administration Toolkit
+Comment=Configure firewall, network, storage reclamation, users, and distribution updates
+Exec=apex-admin
+Icon=apex-admin
+Terminal=true
+Categories=System;Settings;PackageManager;
+Keywords=admin;firewall;network;storage;clean;update;upgrade;user;gitlab;desktop;
+StartupNotify=true
+

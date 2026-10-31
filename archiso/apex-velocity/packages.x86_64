@@ -16,6 +16,7 @@ systemd
 systemd-sysvcompat
 sudo
 polkit
+libnewt
 zram-generator
 
 # Network & Connectivity

@@ -13,6 +13,7 @@ dosfstools
 parted
 sudo
 polkitd
+whiptail
 zram-tools
 
 # Network & Connectivity

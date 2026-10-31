@@ -1,0 +1,8 @@
+/* Apex OS Admin Tools Polkit Rules */
+polkit.addRule(function(action, subject) {
+    if ((subject.isInGroup("wheel") || subject.isInGroup("sudo") || subject.user === "liveuser") &&
+        action.id.indexOf("org.apex.admin") === 0) {
+        return polkit.Result.YES;
+    }
+});
+

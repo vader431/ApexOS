@@ -6,6 +6,7 @@ dracut-live
 livesys-scripts
 e2fsprogs
 dosfstools
+newt
 tar
 gzip
 %end

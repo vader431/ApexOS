@@ -1,0 +1,33 @@
+# Maintainer: Casey Norhman <vader431@gmail.com>
+pkgname=apex-admin-tools
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Apex OS System Administration Toolkit & Control Center"
+arch=('any')
+url="https://github.com/vader431/Shell-Scripts"
+license=('GPL3')
+depends=('bash>=4.0' 'coreutils' 'util-linux' 'systemd' 'libnewt')
+optdepends=(
+    'dialog: alternative interactive TUI engine'
+    'firewalld: firewall management backend'
+    'nftables: firewall management backend'
+    'polkit: privilege elevation support'
+)
+source=("apex-admin-tools-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+    cd "${srcdir}/apex-admin-tools-${pkgver}"
+
+    install -d "${pkgdir}/usr/libexec/apex-admin"
+    install -m 755 scripts/*.sh "${pkgdir}/usr/libexec/apex-admin/"
+
+    install -d "${pkgdir}/usr/bin"
+    install -m 755 bin/* "${pkgdir}/usr/bin/"
+
+    install -D -m 644 desktop/apex-admin.desktop "${pkgdir}/usr/share/applications/apex-admin.desktop"
+    install -D -m 644 desktop/apex-admin.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/apex-admin.svg"
+    install -D -m 644 desktop/apex-admin.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/apex-admin.png"
+    install -D -m 644 polkit/49-apex-admin.rules "${pkgdir}/usr/share/polkit-1/rules.d/49-apex-admin.rules"
+    install -D -m 644 systemd/apex-web-console.service "${pkgdir}/usr/lib/systemd/system/apex-web-console.service"
+}
