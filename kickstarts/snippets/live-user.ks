@@ -58,5 +58,30 @@ autologin-user=liveuser
 autologin-user-timeout=0
 EOF
 
+# 6. Default User Avatar & AccountsService Profile Picture
+mkdir -p /var/lib/AccountsService/icons
+mkdir -p /var/lib/AccountsService/users
+if [ -f /usr/share/pixmaps/faces/default.png ]; then
+    cp -p /usr/share/pixmaps/faces/default.png /var/lib/AccountsService/icons/liveuser
+    chmod 644 /var/lib/AccountsService/icons/liveuser
+fi
+
+cat > /var/lib/AccountsService/users/liveuser << 'EOF'
+[User]
+Icon=/var/lib/AccountsService/icons/liveuser
+Session=gnome
+XSession=gnome
+SystemAccount=false
+EOF
+chmod 644 /var/lib/AccountsService/users/liveuser
+
+# Pre-populate ~/.face in live user home and skeleton
+mkdir -p /home/liveuser
+if [ -f /usr/share/pixmaps/faces/default.png ]; then
+    cp -p /usr/share/pixmaps/faces/default.png /home/liveuser/.face
+    cp -p /usr/share/pixmaps/faces/default.png /home/liveuser/.face.icon
+    chown -R liveuser:liveuser /home/liveuser/.face* 2>/dev/null || true
+fi
+
 echo "Live user setup completed."
 %end

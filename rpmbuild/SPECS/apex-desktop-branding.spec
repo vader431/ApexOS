@@ -5,6 +5,7 @@ Summary:        Desktop Wallpapers, Themes, and GSettings Overrides for Apex OS
 
 License:        CC-BY-SA-4.0 and GPLv3+
 URL:            https://github.com/apex-os
+Source0:        apex-branding-1.0.tar.gz
 BuildArch:      noarch
 
 Requires:       glib2
@@ -26,6 +27,21 @@ rm -rf %{buildroot}
 mkdir -p %{buildroot}%{_datadir}/backgrounds/apex
 mkdir -p %{buildroot}%{_datadir}/gnome-background-properties
 mkdir -p %{buildroot}%{_datadir}/glib-2.0/schemas
+mkdir -p %{buildroot}%{_datadir}/pixmaps/faces
+mkdir -p %{buildroot}%{_sysconfdir}/skel
+
+# Copy Wallpapers
+if [ -d "%{_sourcedir}/apex-branding-1.0/wallpapers" ]; then
+    install -p -m 0644 %{_sourcedir}/apex-branding-1.0/wallpapers/*.png %{buildroot}%{_datadir}/backgrounds/apex/
+fi
+
+# Copy User Profile Faces
+if [ -d "%{_sourcedir}/apex-branding-1.0/faces" ]; then
+    install -p -m 0644 %{_sourcedir}/apex-branding-1.0/faces/*.png %{buildroot}%{_datadir}/pixmaps/faces/
+    install -p -m 0644 %{_sourcedir}/apex-branding-1.0/faces/*.svg %{buildroot}%{_datadir}/pixmaps/faces/
+    install -p -m 0644 %{_sourcedir}/apex-branding-1.0/faces/default.png %{buildroot}%{_sysconfdir}/skel/.face
+    install -p -m 0644 %{_sourcedir}/apex-branding-1.0/faces/default.png %{buildroot}%{_sysconfdir}/skel/.face.icon
+fi
 
 # 1. Backgrounds XML Catalog
 cat > %{buildroot}%{_datadir}/gnome-background-properties/apex-wallpapers.xml << 'EOF'
@@ -90,6 +106,10 @@ fi
 
 %files
 %dir %{_datadir}/backgrounds/apex
+%{_datadir}/backgrounds/apex/*.png
+%{_datadir}/pixmaps/faces/
+%{_sysconfdir}/skel/.face
+%{_sysconfdir}/skel/.face.icon
 %{_datadir}/gnome-background-properties/apex-wallpapers.xml
 %{_datadir}/glib-2.0/schemas/10_org.gnome.desktop.background.apex.gschema.override
 %{_datadir}/glib-2.0/schemas/10_org.gnome.desktop.interface.apex.gschema.override
