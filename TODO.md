@@ -165,6 +165,15 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [x] Inject compressed metadata using `modifyrepo_c`.
   - [x] Created `scripts/build-rpms.sh` to automate source archive packing and RPM package building.
   - [ ] Support isolated repository roots for Fedora (`/var/www/html/Extras/fedora/`) and EL9 (`/var/www/html/Extras/el9/`).
+- [x] **Integrated Administration Tools Suite (`apex-admin-tools` / `vader431/Shell-Scripts`)**
+  - [x] Submodule integration: linked `https://github.com/vader431/Shell-Scripts` at `packages/shell-scripts/`.
+  - [x] RPM package specification: created `rpmbuild/SPECS/apex-admin-tools.spec` and source archive generator `apex-admin-tools-1.0.0.tar.gz`.
+  - [x] Debian package pipeline: created `scripts/build-deb.sh` generating `apex-admin-tools_1.0.0-1_all.deb` and deploying to `livebuild/*/config/packages.chroot/`.
+  - [x] Arch Linux package definition: created `packages/arch/apex-admin-tools/PKGBUILD`.
+  - [x] Master interactive Control Center launcher: created `/usr/bin/apex-admin` with auto-elevation, Whiptail/Dialog TUI, and terminal text fallback.
+  - [x] Individual CLI wrapper commands: `apex-firewall`, `apex-network`, `apex-clean-storage`, `apex-update-os`, `apex-upgrade-os`, `apex-create-user`, `apex-install-desktop`, `apex-install-gitlab`, `apex-post-install`.
+  - [x] Desktop & Polkit integration: `apex-admin.desktop`, scalable SVG/PNG icons, and `49-apex-admin.rules`.
+  - [x] Multi-distribution build orchestrator: created `scripts/build-admin-tools.sh`.
 
 ---
 
@@ -180,6 +189,12 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 - [x] **Multi-Desktop Schema Organization**
   - [x] Reorganized theme overlays under `Schemas/Apex/` (`interface`, `background`, and `wm.preferences`).
   - [x] Created `scripts/generate-branding-assets.py` producing vector SVGs, PNG icons, and 4K UHD Light & Dark wallpapers.
+- [x] **Default User Avatars & Profile Pictures System**
+  - [x] Created `scripts/generate-avatars.py` generating 8 curated circular 256x256 anti-aliased avatars in PNG and vector SVG formats.
+  - [x] Package integration: updated `apex-desktop-branding.spec` installing avatars to `/usr/share/pixmaps/faces/` and `/etc/skel/.face`.
+  - [x] Live session & AccountsService integration: updated `kickstarts/snippets/live-user.ks` configuring `/var/lib/AccountsService/icons/liveuser` and `/home/liveuser/.face`.
+  - [x] Automated asset manager: created `scripts/manage-branding-assets.py` and `scripts/manage-assets.sh` for one-command adding and syncing of custom avatars and wallpapers (`add-avatar`, `add-wallpaper`, `list`, `sync`).
+  - [x] Website showcase: integrated interactive 8-avatar showcase gallery in `website/index.html`.
 
 ---
 
@@ -319,4 +334,6 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [x] Implemented **Universal ISO Command Configurator** calculating valid VolIDs (`<=32` characters) and producing one-click copyable build runner commands.
   - [x] Built 4K UHD **Wallpaper Showcase** with dynamic Light and Dark mode desktop identity toggles.
   - [x] Built tabbed developer **Quickstart Guide** with host preparation recipes for RPM, Arch, and Debian/Ubuntu systems.
+  - [x] Integrated **Apex Control Center Showcase** featuring the unified administration suite, web management console, package formats (.rpm, .deb, Arch PKGBUILD), and interactive terminal simulator commands (`apex-admin`, `apex-firewall`, `apex-clean-storage`).
+  - [x] Built in-browser **Branding & Asset Studio** (`website/js/asset-studio.js`) with drag-and-drop image uploads, client-side circular avatar renderer, real-time Desktop and GDM/SDDM Login Screen simulation, turnkey `.zip` package export with pre-generated RPM specs & XML catalogs, and one-click import command generator.
 

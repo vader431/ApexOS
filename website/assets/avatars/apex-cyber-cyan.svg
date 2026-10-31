@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#090d16" />
+    </radialGradient>
+    <linearGradient id="facetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5d4" />
+      <stop offset="100%" stop-color="#9bf6ff" />
+    </linearGradient>
+    <clipPath id="circleClip">
+      <circle cx="128" cy="128" r="120" />
+    </clipPath>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="url(#bgGrad)" stroke="#00f5d4" stroke-width="4" />
+  <g clip-path="url(#circleClip)">
+    <!-- Ambient Horizon -->
+    <circle cx="128" cy="140" r="70" fill="#00f5d4" opacity="0.15" />
+    <!-- Outer Delta Facets -->
+    <polygon points="128,58 63,188 100,188 128,120" fill="#00f5d4" opacity="0.8" />
+    <polygon points="128,58 193,188 156,188 128,120" fill="url(#facetGrad)" />
+    <!-- Inner Floating Apex Core -->
+    <polygon points="128,138 105,176 151,176" fill="#9bf6ff" />
+  </g>
+</svg>

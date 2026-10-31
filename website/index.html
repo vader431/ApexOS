@@ -40,6 +40,8 @@
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#editions" class="nav-link">Editions</a></li>
+          <li><a href="#admin-tools" class="nav-link">Control Center</a></li>
+          <li><a href="#asset-studio" class="nav-link">Asset Studio</a></li>
           <li><a href="#terminal-section" class="nav-link">Terminal Simulator</a></li>
           <li><a href="#configurator" class="nav-link">ISO Builder</a></li>
           <li><a href="#architecture" class="nav-link">Architecture</a></li>
@@ -130,6 +132,60 @@
             <div class="showcase-overlay-info">
               <span class="showcase-badge">THEME OVERLAY</span>
               <span class="showcase-caption" id="showcase-caption">Apex Cybernetic Dark UHD (GNOME 48 / Plasma 6 default)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Default Profile Pictures & Avatar Gallery Showcase -->
+        <div style="margin-top: 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.25rem 1.75rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.95rem; color: #ffffff;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Curated System Avatars &amp; Profile Pictures (/usr/share/pixmaps/faces/)</span>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--apex-cyan); background: rgba(0, 180, 216, 0.1); border: 1px solid rgba(0, 180, 216, 0.3); padding: 0.2rem 0.6rem; border-radius: 9999px;">8 Curated Themes • /etc/skel/.face Included</span>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1rem; text-align: center;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
+              <img src="assets/avatars/apex-default.png" alt="Apex Flagship Avatar" style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--apex-cyan); box-shadow: 0 0 12px rgba(0, 180, 216, 0.3);">
+              <span style="font-size: 0.75rem; font-weight: 600; color: #ffffff;">Apex Flagship</span>
+              <span style="font-size: 0.65rem; color: var(--apex-cyan); font-family: var(--font-mono);">[Default]</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
+              <img src="assets/avatars/apex-cyber-cyan.png" alt="Cyber Cyan Avatar" style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid #00f5d4;">
+              <span style="font-size: 0.75rem; font-weight: 600; color: #ffffff;">Cyber Cyan</span>
+              <span style="font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono);">Turquoise</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
+              <img src="assets/avatars/apex-neon-violet.png" alt="Neon Violet Avatar" style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--apex-violet);">
+              <span style="font-size: 0.75rem; font-weight: 600; color: #ffffff;">Neon Violet</span>
+              <span style="font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono);">Synthwave</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
+              <img src="assets/avatars/apex-matrix-emerald.png" alt="Matrix Emerald Avatar" style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid #10b981;">
+              <span style="font-size: 0.75rem; font-weight: 600; color: #ffffff;">Matrix Emerald</span>
+              <span style="font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono);">Terminal</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
+              <img src="assets/avatars/apex-solar-amber.png" alt="Solar Amber Avatar" style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid #f59e0b;">
+              <span style="font-size: 0.75rem; font-weight: 600; color: #ffffff;">Solar Amber</span>
+              <span style="font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono);">Warm Core</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
+              <img src="assets/avatars/apex-crimson-red.png" alt="Sentinel Crimson Avatar" style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid #ef4444;">
+              <span style="font-size: 0.75rem; font-weight: 600; color: #ffffff;">Sentinel Red</span>
+              <span style="font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono);">Crimson</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
+              <img src="assets/avatars/apex-quantum-blue.png" alt="Quantum Blue Avatar" style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid #3b82f6;">
+              <span style="font-size: 0.75rem; font-weight: 600; color: #ffffff;">Quantum Blue</span>
+              <span style="font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono);">Electric</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
+              <img src="assets/avatars/apex-stealth-slate.png" alt="Stealth Slate Avatar" style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid #64748b;">
+              <span style="font-size: 0.75rem; font-weight: 600; color: #ffffff;">Stealth Slate</span>
+              <span style="font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono);">Graphite</span>
             </div>
           </div>
         </div>
@@ -345,6 +401,372 @@
       </div>
     </section>
 
+    <!-- Apex Control Center & Administration Tools Showcase -->
+    <section id="admin-tools" style="background: rgba(13, 18, 28, 0.25); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Integrated Administration</div>
+          <h2 class="section-title">Apex Control Center &amp; Management Suite</h2>
+          <p class="section-subtitle">
+            A production-grade, multi-distribution system administration engine and management console. Packaged natively as <code>.rpm</code>, <code>.deb</code>, and Arch <code>PKGBUILD</code> across all Apex OS spins.
+          </p>
+        </div>
+
+        <!-- Suite Package Formats Pill Row -->
+        <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+          <span class="badge" style="background: rgba(0, 180, 216, 0.15); border: 1px solid var(--apex-cyan); color: var(--apex-cyan); font-family: var(--font-mono); font-size: 0.8rem; padding: 0.35rem 0.85rem;">RPM: apex-admin-tools (Fedora 44 / EL9)</span>
+          <span class="badge" style="background: rgba(224, 86, 36, 0.15); border: 1px solid #e05624; color: #ff8c5a; font-family: var(--font-mono); font-size: 0.8rem; padding: 0.35rem 0.85rem;">DEB: apex-admin-tools (Debian 13 / Ubuntu LTS)</span>
+          <span class="badge" style="background: rgba(23, 147, 209, 0.15); border: 1px solid #1793d1; color: #4dc2f7; font-family: var(--font-mono); font-size: 0.8rem; padding: 0.35rem 0.85rem;">Arch: apex-admin-tools (Apex Velocity)</span>
+          <span class="badge" style="background: rgba(114, 9, 183, 0.15); border: 1px solid var(--apex-violet); color: var(--apex-violet); font-family: var(--font-mono); font-size: 0.8rem; padding: 0.35rem 0.85rem;">Interactive TUI &amp; Web Console</span>
+        </div>
+
+        <!-- Modules Grid -->
+        <div class="architecture-grid">
+          
+          <!-- Card 1: Firewall -->
+          <article class="architecture-card">
+            <div class="architecture-header">
+              <div class="architecture-icon" style="background: rgba(0, 180, 216, 0.1); color: var(--apex-cyan);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h3 class="architecture-title">Universal Firewall Engine</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--apex-cyan);">apex-firewall • Configure-Firewall.sh</span>
+              </div>
+            </div>
+            <p class="architecture-desc">
+              Multi-backend firewall abstraction across <code>firewalld</code>, <code>ufw</code>, and <code>nftables</code>. Features turnkey application profiles (Web, DB, WireGuard, AI Studio), port/protocol/CIDR rules, brute-force SSH rate limiting, and automated 30s rollback safeguards.
+            </p>
+            <div style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.8rem; background: rgba(0,0,0,0.4); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); color: var(--text-normal);">
+              <code>sudo apex-firewall --profile web-server</code>
+            </div>
+          </article>
+
+          <!-- Card 2: Network -->
+          <article class="architecture-card">
+            <div class="architecture-header">
+              <div class="architecture-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div>
+                <h3 class="architecture-title">Static Network Abstraction</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #10b981;">apex-network • Configure-Static-Network.sh</span>
+              </div>
+            </div>
+            <p class="architecture-desc">
+              Unified networking layer supporting NetworkManager, <code>systemd-networkd</code>, Netplan, and <code>ifupdown</code>. Configures static IPv4/IPv6, CIDR masks, default gateways, and DNS resolvers with pre-flight connectivity verification and rollback.
+            </p>
+            <div style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.8rem; background: rgba(0,0,0,0.4); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); color: var(--text-normal);">
+              <code>sudo apex-network --tui</code>
+            </div>
+          </article>
+
+          <!-- Card 3: Storage Clean -->
+          <article class="architecture-card">
+            <div class="architecture-header">
+              <div class="architecture-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
+              </div>
+              <div>
+                <h3 class="architecture-title">Deep Storage Reclamation</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #f59e0b;">apex-clean-storage • Clean-System-Storage.sh</span>
+              </div>
+            </div>
+            <p class="architecture-desc">
+              Aggressive disk space reclamation: systemd journal vacuuming, package manager cache purges (<code>dnf clean</code>, <code>apt clean</code>, <code>pacman -Sc</code>), Podman/Docker image &amp; layer pruning, and obsolete Flatpak runtimes.
+            </p>
+            <div style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.8rem; background: rgba(0,0,0,0.4); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); color: var(--text-normal);">
+              <code>sudo apex-clean-storage --aggressive</code>
+            </div>
+          </article>
+
+          <!-- Card 4: Safe Updates & Upgrades -->
+          <article class="architecture-card">
+            <div class="architecture-header">
+              <div class="architecture-icon" style="background: rgba(114, 9, 183, 0.1); color: var(--apex-violet);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+              </div>
+              <div>
+                <h3 class="architecture-title">Safe Updates &amp; Upgrades</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--apex-violet);">apex-update-os • apex-upgrade-os</span>
+              </div>
+            </div>
+            <p class="architecture-desc">
+              Multi-distribution safe update stream with real-time progress parsing, selective updates, and major release upgrades (two-stage Debian dist-upgrade, Fedora offline DNF upgrade) with pre-flight safety checks and rollback.
+            </p>
+            <div style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.8rem; background: rgba(0,0,0,0.4); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); color: var(--text-normal);">
+              <code>sudo apex-update-os --non-interactive</code>
+            </div>
+          </article>
+
+          <!-- Card 5: User & Desktop Provisioning -->
+          <article class="architecture-card">
+            <div class="architecture-header">
+              <div class="architecture-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              </div>
+              <div>
+                <h3 class="architecture-title">Identity &amp; Desktop Provisioning</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #3b82f6;">apex-create-user • apex-install-desktop</span>
+              </div>
+            </div>
+            <p class="architecture-desc">
+              Multi-distro user creation with automatic <code>wheel</code> / <code>sudo</code> grouping, password expiration policies, and SSH public key injection. Modular desktop installer deploying GNOME, KDE Plasma 6, XFCE, Cinnamon, or Sway.
+            </p>
+            <div style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.8rem; background: rgba(0,0,0,0.4); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); color: var(--text-normal);">
+              <code>sudo apex-create-user --username devops</code>
+            </div>
+          </article>
+
+          <!-- Card 6: Web Management Console -->
+          <article class="architecture-card">
+            <div class="architecture-header">
+              <div class="architecture-icon" style="background: rgba(236, 72, 153, 0.1); color: #ec4899;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div>
+                <h3 class="architecture-title">Web Management Console</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #ec4899;">apex-web-console • React 18 &amp; Vite</span>
+              </div>
+            </div>
+            <p class="architecture-desc">
+              Integrated browser management console with dynamic form argument generation, real-time CPU, RAM, and network telemetry charts (Recharts), live <code>journalctl</code> log stream, and one-click execution.
+            </p>
+            <div style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.8rem; background: rgba(0,0,0,0.4); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); color: var(--text-normal);">
+              <code>sudo systemctl enable --now apex-web-console</code>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Master Launcher Banner -->
+        <div style="margin-top: 2.5rem; background: var(--bg-surface); border: 1px solid var(--border-glow); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+          <div>
+            <div style="font-weight: 700; font-size: 1.15rem; color: #ffffff; margin-bottom: 0.35rem;">Launch the Master Control Center</div>
+            <div style="color: var(--text-muted); font-size: 0.875rem;">Run the interactive full-screen TUI on any terminal or click the application icon on your desktop.</div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <code style="background: rgba(0,0,0,0.6); padding: 0.6rem 1.1rem; border-radius: var(--radius-sm); color: var(--apex-cyan); font-family: var(--font-mono); font-weight: 600; border: 1px solid var(--border-subtle);">sudo apex-admin</code>
+            <button class="btn btn-primary btn-sm" onclick="window.runTermCommand('apex-admin'); document.getElementById('terminal-section').scrollIntoView({behavior: 'smooth'});">
+              <span>Test in Terminal</span>
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- In-Browser Branding & Asset Studio -->
+    <section id="asset-studio" style="background: rgba(9, 13, 22, 0.7); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Visual Identity Studio</div>
+          <h2 class="section-title">In-Browser Branding &amp; Asset Studio</h2>
+          <p class="section-subtitle">
+            Upload custom profile pictures or wallpapers. Automatically generate anti-aliased circular avatars, GSettings background catalogs, and turnkey packages (.ZIP / .rpm / .deb / PKGBUILD) with zero packaging experience required.
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Left Column: Controls & Upload -->
+          <div class="studio-panel">
+            
+            <!-- Upload Dropzone -->
+            <div class="studio-dropzone" id="studio-dropzone">
+              <input type="file" id="studio-file-input" multiple accept="image/png, image/jpeg, image/webp" style="display:none;">
+              <svg class="studio-drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              <div style="font-weight: 600; color: #ffffff; margin-bottom: 0.25rem;">Drop images here or click to browse</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Supports PNG, JPG, or WebP • Multiple files supported</div>
+            </div>
+
+            <!-- Staged Assets List -->
+            <div>
+              <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-normal); margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                <span>Staged Assets</span>
+                <span style="font-size: 0.7rem; color: var(--apex-cyan);">Click to edit &amp; preview</span>
+              </div>
+              <div class="studio-assets-list" id="studio-assets-list">
+                <!-- Injected by asset-studio.js -->
+              </div>
+            </div>
+
+            <!-- Configuration Form -->
+            <div style="display: flex; flex-direction: column; gap: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
+              
+              <!-- Asset Type Selector -->
+              <div>
+                <label style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; display: block;">Asset Category</label>
+                <div style="display: flex; gap: 0.75rem;">
+                  <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #ffffff; cursor: pointer;">
+                    <input type="radio" name="studio-asset-type" value="avatar" checked> User Avatar (Circle)
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #ffffff; cursor: pointer;">
+                    <input type="radio" name="studio-asset-type" value="wallpaper"> Desktop Wallpaper
+                  </label>
+                </div>
+              </div>
+
+              <!-- Display Name -->
+              <div>
+                <label for="studio-asset-name" style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; display: block;">Display Name / Title</label>
+                <input type="text" id="studio-asset-name" class="config-input" style="width: 100%; padding: 0.5rem 0.75rem; background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #ffffff; font-size: 0.85rem;" placeholder="e.g. Cyber Punk 2026">
+              </div>
+
+              <!-- Avatar-Specific Controls -->
+              <div id="studio-avatar-controls">
+                <label style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; display: block;">Accent Ring Glow Color</label>
+                <div class="studio-color-swatches" id="studio-color-swatches">
+                  <!-- Swatches Injected by JS -->
+                </div>
+                <div style="margin-top: 0.85rem;">
+                  <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-normal); cursor: pointer;">
+                    <input type="checkbox" id="studio-avatar-default" checked>
+                    <span>Set as System Default Avatar (<code>/etc/skel/.face</code> &amp; liveuser)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Wallpaper-Specific Controls -->
+              <div id="studio-wallpaper-controls" style="display: none;">
+                <label for="studio-wallpaper-mode" style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; display: block;">Theme Preference</label>
+                <select id="studio-wallpaper-mode" class="config-select" style="width: 100%; padding: 0.5rem 0.75rem; background: #0c101a; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #ffffff; font-size: 0.85rem;">
+                  <option value="dark" selected>Dark Mode (Default)</option>
+                  <option value="light">Light Mode</option>
+                </select>
+              </div>
+
+              <!-- Target Desktop & Packaging Target -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <div>
+                  <label for="studio-target-de" style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; display: block;">Target Desktop</label>
+                  <select id="studio-target-de" class="config-select" style="width: 100%; padding: 0.5rem 0.6rem; background: #0c101a; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #ffffff; font-size: 0.8rem;">
+                    <option value="universal" selected>Universal (All DEs)</option>
+                    <option value="gnome">GNOME 48/50</option>
+                    <option value="kde">KDE Plasma 6</option>
+                    <option value="xfce">XFCE 4.20</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="studio-target-distro" style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; display: block;">Target Distro</label>
+                  <select id="studio-target-distro" class="config-select" style="width: 100%; padding: 0.5rem 0.6rem; background: #0c101a; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #ffffff; font-size: 0.8rem;">
+                    <option value="all" selected>All Distributions</option>
+                    <option value="fedora">Fedora 44 (RPM)</option>
+                    <option value="el9">Rocky/Alma 9 (RPM)</option>
+                    <option value="debian">Debian 13 (DEB)</option>
+                    <option value="ubuntu">Ubuntu LTS (DEB)</option>
+                    <option value="arch">Arch Linux (PKGBUILD)</option>
+                  </select>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
+              <button class="btn btn-primary" id="studio-export-zip-btn" style="width: 100%; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                <span>Export Branding Package (.ZIP)</span>
+              </button>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
+                <button class="btn btn-secondary btn-sm" id="studio-download-img-btn" style="justify-content: center;">
+                  <span>Download Image</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" id="studio-copy-cmd-btn" style="justify-content: center;">
+                  <span>Copy Import CLI</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Interactive Live Mockup -->
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            
+            <!-- Mockup Header Controls -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+              <div style="font-size: 0.85rem; font-weight: 600; color: #ffffff; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="pulse-dot"></span>
+                <span>Live Desktop &amp; Greeter Simulation</span>
+              </div>
+              <div class="showcase-controls">
+                <button class="theme-toggle-btn active" data-studio-preview="desktop">Desktop View</button>
+                <button class="theme-toggle-btn" data-studio-preview="login">Login Screen View</button>
+              </div>
+            </div>
+
+            <!-- Mock Screen Frame -->
+            <div class="studio-mock-screen" id="studio-mock-screen">
+              
+              <!-- Mock Top Bar -->
+              <div class="studio-mock-topbar">
+                <div style="font-weight: 600; display: flex; align-items: center; gap: 0.4rem;">
+                  <img src="assets/icons/apex-mark.svg" alt="Apex" style="width: 14px; height: 14px;">
+                  <span>Activities</span>
+                </div>
+                <div style="color: rgba(255, 255, 255, 0.85);">Oct 31  09:42</div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <img src="assets/avatars/apex-default.png" alt="User" id="studio-mock-top-avatar" style="width: 18px; height: 18px; border-radius: 50%;">
+                </div>
+              </div>
+
+              <!-- Desktop View State -->
+              <div class="studio-mock-desktop-view" id="studio-mock-desktop-view">
+                <!-- Desktop Icons -->
+                <div style="display: flex; flex-direction: column; gap: 1rem; width: 64px;">
+                  <div style="text-align: center; cursor: pointer;">
+                    <div style="background: rgba(0,0,0,0.5); width: 44px; height: 44px; border-radius: 10px; margin: 0 auto 0.25rem; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.15);">
+                      <img src="assets/icons/apex-mark.svg" alt="Apex" style="width: 24px; height: 24px;">
+                    </div>
+                    <span style="font-size: 0.65rem; color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.9);">Install OS</span>
+                  </div>
+                  <div style="text-align: center; cursor: pointer;">
+                    <div style="background: rgba(0,0,0,0.5); width: 44px; height: 44px; border-radius: 10px; margin: 0 auto 0.25rem; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.15);">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--apex-cyan)" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    </div>
+                    <span style="font-size: 0.65rem; color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.9);">Terminal</span>
+                  </div>
+                </div>
+
+                <!-- Floating User Settings Pill -->
+                <div style="align-self: flex-end; background: rgba(13, 18, 28, 0.7); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-md); padding: 0.6rem 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                  <span style="font-size: 0.75rem; color: var(--text-normal);">Signed in as:</span>
+                  <span style="font-size: 0.75rem; font-weight: 600; color: #ffffff;">liveuser</span>
+                  <span class="badge" style="background: rgba(0, 180, 216, 0.15); border: 1px solid var(--apex-cyan); color: var(--apex-cyan); font-size: 0.65rem; padding: 0.1rem 0.4rem;">wheel</span>
+                </div>
+              </div>
+
+              <!-- Login Screen View State -->
+              <div class="studio-mock-login-view" id="studio-mock-login-view">
+                <div class="studio-mock-login-card">
+                  <img src="assets/avatars/apex-default.png" alt="Avatar" class="studio-mock-avatar-img" id="studio-mock-avatar">
+                  <div style="text-align: center;">
+                    <div style="font-size: 1.1rem; font-weight: 700; color: #ffffff;" id="studio-mock-username">Apex Flagship</div>
+                    <div style="font-size: 0.75rem; color: var(--apex-cyan); font-family: var(--font-mono);">Apex OS Live Session</div>
+                  </div>
+                  <input type="password" class="studio-mock-input" value="••••••••••••" readonly>
+                  <div style="font-size: 0.7rem; color: var(--text-muted);">Press Enter or click to sign in</div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Generated File Paths Card -->
+            <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem 1.25rem;">
+              <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;">Target Destination Paths</div>
+              <div id="studio-generated-paths" style="font-size: 0.8rem; line-height: 1.7; color: var(--text-normal);">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- In-Browser Terminal & MOTD Simulator -->
     <section id="terminal-section" style="background: rgba(13, 18, 28, 0.4);">
       <div class="container">
@@ -389,6 +811,10 @@
         <div class="quick-commands">
           <span style="font-size:0.75rem; color:var(--text-muted); margin-right: 0.25rem;">Try quick commands:</span>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('motd')">motd</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-admin')">apex-admin</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-firewall')">apex-firewall</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-clean-storage')">apex-clean-storage</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('manage-assets')">manage-assets</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('editions')">editions</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('build-iso')">build-iso</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-fetch-model --list')">apex-fetch-model</button>
@@ -929,8 +1355,10 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
   </footer>
 
   <!-- Scripts -->
+  <script src="js/jszip.min.js"></script>
   <script src="js/terminal.js"></script>
   <script src="js/configurator.js"></script>
+  <script src="js/asset-studio.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

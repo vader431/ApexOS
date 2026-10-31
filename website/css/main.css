@@ -1921,3 +1921,234 @@ h1, h2, h3, h4 {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==============================================================================
+ * Apex OS Branding & Asset Studio Styles
+ * ============================================================================== */
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.studio-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.studio-dropzone {
+  border: 2px dashed var(--border-glow);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  background: rgba(0, 180, 216, 0.03);
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.studio-dropzone:hover,
+.studio-dropzone.drag-active {
+  border-color: var(--apex-cyan);
+  background: rgba(0, 180, 216, 0.08);
+  box-shadow: 0 0 20px rgba(0, 180, 216, 0.2);
+  transform: translateY(-2px);
+}
+
+.studio-drop-icon {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 0.5rem;
+  color: var(--apex-cyan);
+  opacity: 0.85;
+}
+
+.studio-assets-list {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+}
+
+.studio-asset-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.studio-asset-item:hover {
+  border-color: var(--apex-cyan);
+}
+
+.studio-asset-item.active {
+  border-color: var(--apex-cyan);
+  background: rgba(0, 180, 216, 0.12);
+  box-shadow: 0 0 12px rgba(0, 180, 216, 0.2);
+}
+
+.studio-thumb-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-glow);
+}
+
+.studio-thumb-rect {
+  width: 48px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid var(--border-glow);
+}
+
+.studio-item-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+  max-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.studio-item-meta {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  color: var(--apex-cyan);
+}
+
+.studio-color-swatches {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.studio-color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.studio-color-swatch:hover {
+  transform: scale(1.15);
+}
+
+.studio-color-swatch.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  transform: scale(1.18);
+}
+
+.studio-mock-screen {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.studio-mock-screen.login-mode-active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 13, 22, 0.65);
+  backdrop-filter: blur(16px);
+  z-index: 1;
+}
+
+.studio-mock-topbar {
+  position: relative;
+  z-index: 2;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  font-size: 0.75rem;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.studio-mock-desktop-view {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+
+.studio-mock-login-view {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.studio-mock-login-card {
+  background: rgba(13, 18, 28, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  min-width: 240px;
+}
+
+.studio-mock-avatar-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 20px rgba(0, 180, 216, 0.4);
+}
+
+.studio-mock-input {
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 992px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+}

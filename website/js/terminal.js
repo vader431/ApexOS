@@ -108,6 +108,10 @@ Type <span class="term-cyan term-bold">'help'</span> to inspect simulated comman
 <pre><span class="term-bold">Available Interactive Commands:</span>
   <span class="term-cyan">motd</span>              Print the dynamic pre-login issue banner and telemetry
   <span class="term-cyan">editions</span>          Display the 6 distribution baselines and VolIDs
+  <span class="term-cyan">apex-admin</span>        Launch the interactive Apex Control Center menu
+  <span class="term-cyan">apex-firewall</span>     Inspect universal firewall status & active profiles
+  <span class="term-cyan">apex-clean-storage</span> Simulate deep system storage reclamation
+  <span class="term-cyan">manage-assets</span>      Inspect branding assets and custom drop-in folder
   <span class="term-cyan">build-iso</span>         Simulate the universal Live ISO generator script
   <span class="term-cyan">apex-fetch-model</span>  Simulate the AI model downloader utility
   <span class="term-cyan">podman ps</span>         Inspect active container Quadlets and services
@@ -135,6 +139,73 @@ Type <span class="term-cyan term-bold">'help'</span> to inspect simulated comman
 │ <span class="term-green">Apex Iron</span>           │ Rocky Linux 9    │ GNOME 40 / Server │ APEX-IRON-9-SRV     │
 │ <span class="term-blue">Apex Core</span>           │ AlmaLinux 9      │ GNOME 40 / Server │ APEX-CORE-9-SRV     │
 └─────────────────────┴──────────────────┴───────────────────┴─────────────────────┘</pre>`);
+        break;
+
+      case 'apex-admin':
+        this.appendOutput(`
+<pre><span class="term-bold term-cyan">==================================================================</span>
+<span class="term-bold">                Apex OS: Control Center (v1.0.0)             </span>
+<span class="term-bold term-cyan">==================================================================</span>
+  [1] <span class="term-cyan">Firewall Configuration</span>          (ufw / firewalld / nftables)
+  [2] <span class="term-cyan">Static Network Configuration</span>    (IP, Subnet, Gateway, DNS)
+  [3] <span class="term-cyan">Clean System Storage</span>            (Journal, Caches, Containers)
+  [4] <span class="term-cyan">Update Linux System</span>             (Safe OS Updates)
+  [5] <span class="term-cyan">Upgrade Distribution Release</span>    (Debian dist-upgrade / DNF)
+  [6] <span class="term-cyan">User Account Management</span>         (Create user, SSH keys)
+  [7] <span class="term-cyan">Desktop Environment Installer</span>   (GNOME, KDE, XFCE...)
+  [8] <span class="term-cyan">GitLab Server Setup</span>             (Omnibus CE/EE)
+  [9] <span class="term-cyan">Post-Install Hardening</span>          (Baseline provisioning)
+  [W] <span class="term-yellow">Web Management Console</span>          (http://127.0.0.1:3000)
+<span class="term-bold term-cyan">==================================================================</span>
+Active Backend: <span class="term-green">firewalld + NetworkManager (Fedora 44 Baseline)</span>
+Packaging: <span class="term-blue">apex-admin-tools (RPM / DEB / Arch PKGBUILD)</span></pre>`);
+        break;
+
+      case 'apex-firewall':
+        this.appendOutput(`
+<pre><span class="term-bold">[+] Apex Firewall Manager (Configure-Firewall.sh)</span>
+Backend Detected: <span class="term-green">firewalld</span> (Default Zone: <span class="term-cyan">FedoraWorkstation</span>)
+Active Status:    <span class="term-green">RUNNING</span>
+Rollback Safe:    <span class="term-yellow">Enabled (30-second automated timeout)</span>
+
+<span class="term-bold">Active Rules:</span>
+  • Port 22/tcp     -> <span class="term-green">ACCEPT</span> (Rate-limited: 6 attempts / 30s)
+  • Port 80/tcp     -> <span class="term-green">ACCEPT</span> (Profile: Web Server)
+  • Port 443/tcp    -> <span class="term-green">ACCEPT</span> (Profile: Web Server)
+  • Port 8188/tcp   -> <span class="term-cyan">ACCEPT</span> (Profile: ComfyUI AI Studio)
+  • Port 9090/tcp   -> <span class="term-cyan">ACCEPT</span> (Profile: Cockpit Console)
+
+Backup snapshot saved: <span class="term-gray">/var/backups/firewall-config/firewalld-preflight.bak</span></pre>`);
+        break;
+
+      case 'apex-clean-storage':
+        this.appendOutput(`
+<pre><span class="term-bold">[+] Apex Storage Reclamation (Clean-System-Storage.sh)</span>
+[1/5] Vacuuming systemd journal logs (--vacuum-size=128M)...  <span class="term-green">Freed 482 MB</span>
+[2/5] Purging DNF / APT package manager cache...               <span class="term-green">Freed 1.14 GB</span>
+[3/5] Cleaning Podman unused container layers & build cache... <span class="term-green">Freed 2.38 GB</span>
+[4/5] Pruning unreferenced Flatpak / Snap runtimes...         <span class="term-green">Freed 620 MB</span>
+[5/5] Flushing /var/tmp and /tmp scratch files...              <span class="term-green">Freed 185 MB</span>
+<span class="term-bold term-green">[✓] Total Storage Reclaimed: 4.80 GB</span></pre>`);
+        break;
+
+      case 'manage-assets':
+        this.appendOutput(`
+<pre><span class="term-bold">[+] Apex Visual Asset Manager (scripts/manage-assets.sh)</span>
+Usage: manage-assets [list | add-avatar &lt;file&gt; | add-wallpaper &lt;file&gt; | auto-import | sync]
+
+<span class="term-bold">Installed Profile Avatars (8):</span>
+  • <span class="term-cyan">apex-default.png</span>         (Flagship Cyan) [DEFAULT -&gt; /etc/skel/.face]
+  • <span class="term-green">apex-matrix-emerald.png</span>  (Hacker Terminal)
+  • <span class="term-magenta">apex-neon-violet.png</span>     (Synthwave Violet)
+  • <span class="term-yellow">apex-solar-amber.png</span>     (Solar Core)
+  • <span class="term-blue">apex-quantum-blue.png</span>    (Electric Blue)
+  • <span class="term-cyan">apex-cyber-cyan.png</span>      (Turquoise)
+  • <span class="term-red">apex-crimson-red.png</span>     (Sentinel Red)
+  • <span class="term-gray">apex-stealth-slate.png</span>   (Monochrome Titanium)
+
+<span class="term-bold">Drop-in Folder:</span> <span class="term-cyan">custom-assets/</span>
+One-click import: <span class="term-yellow">.\\scripts\\import-assets.ps1</span></pre>`);
         break;
 
       case 'build-iso':
