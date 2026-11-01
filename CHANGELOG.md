@@ -10,6 +10,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Implemented **Apex OS Cryptographic Licensing & Activation System**:
+  - Pure-Python zero-dependency RFC 8032 **Ed25519 digital signature** signing and verification engine (`packages/apex-licensing/core/crypto.py`).
+  - Crockford Base32 product key generator and Luhn-mod-32 polynomial checksum validator (`packages/apex-licensing/core/keys.py`).
+  - Deterministic, non-invasive hardware fingerprinting (`hw_<16_hex_chars>`) hashing system DMI UUID and machine ID (`packages/apex-licensing/core/fingerprint.py`).
+  - Air-gapped offline activation challenge resolver (`REQ-...` $\rightarrow$ `ACT-...`).
+  - Self-hostable **FastAPI Activation Authority** (`services/activation-server/`) with SQLite WAL database, Dockerfile, and `docker-compose.yml`.
+  - Responsive dark-mode **Web Admin Dashboard** (`http://localhost:8000/admin`) with live KPI metrics, batch key generator, seat quota monitor, 1-click key revocation, and challenge resolver.
+  - OS client utilities: `/usr/bin/apex-activate` and `/usr/bin/apex-license-status` with human-readable and `--json` scriptable output formats.
+  - Calamares installer integration: `productkey` view module and `applylicense` job module writing validated tokens directly to target disk partitions across Debian, Ubuntu, and Arch.
+  - Anaconda kickstart integration: `kickstarts/snippets/license-support.ks` with automated kernel cmdline key injection (`inst.apex_key=...`).
+  - Multi-distribution packaging: `rpmbuild/SPECS/apex-licensing.spec`, `scripts/build-licensing-deb.sh`, and Arch `packages/arch/apex-licensing/PKGBUILD`.
+- Integrated **Apex Control Center Administration Suite (`apex-admin-tools`)**:
+  - Submodule integration of `vader431/Shell-Scripts` at `packages/shell-scripts/`.
+  - Master `/usr/bin/apex-admin` launcher with auto-elevation, Whiptail/Dialog TUI, and text fallback.
+  - 9 standalone CLI shortcuts: `apex-firewall`, `apex-network`, `apex-clean-storage`, `apex-update-os`, `apex-upgrade-os`, `apex-create-user`, `apex-install-desktop`, `apex-install-gitlab`, `apex-web-console`.
+  - Systemd background web console unit (`apex-web-console.service`) and launcher script.
+  - Multi-distribution packaging: `rpmbuild/SPECS/apex-admin-tools.spec`, `scripts/build-deb.sh`, and Arch `packages/arch/apex-admin-tools/PKGBUILD`.
+  - Integrated product key activation and licensing status into the Control Center interactive menu.
+- Implemented **Default Profile Avatars & Zero-Packaging Asset Pipeline**:
+  - 8 high-resolution circular vector SVG and PNG profile avatars (`apex-default`, `apex-cyber-cyan`, `apex-matrix-emerald`, `apex-neon-violet`, `apex-solar-amber`, `apex-crimson-red`, `apex-quantum-blue`, `apex-stealth-slate`).
+  - AccountsService integration (`/var/lib/AccountsService/icons/liveuser` and `/etc/skel/.face`).
+  - Created `custom-assets/` directory supporting loose images, nested pack folders, and `.zip` archives.
+  - Cross-platform 1-click import automation: `scripts/import-assets.ps1` (PowerShell) and `scripts/manage-assets.sh` (Bash).
+  - Built in-browser **Branding & Asset Studio** on `website/` featuring client-side circular cropping, glowing accent rings, live GNOME and SDDM desktop/login mockups, and turnkey JSZip pack export.
 - Implemented official **Apex OS Web Portal & Interactive Spin Hub** in [`website/`](./website/):
   - Modern, responsive dark-mode showcase featuring cybernetic aesthetics, glassmorphism, and radiant glowing accents.
   - Interactive **Distribution Matrix** with category filtering across 6 ecosystems (Fedora 44, Arch, Debian 13, Ubuntu LTS, Rocky 9, AlmaLinux 9).

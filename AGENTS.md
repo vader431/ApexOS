@@ -31,12 +31,24 @@ The live and server images are constructed using `livemedia-creator` (part of Lo
   - `SOURCES/`, `BUILD/`, `RPMS/`, `SRPMS/`: Standard RPM build trees.
 - **Desktop Schema Overrides (`Schemas/`)**:
   - GLib/dconf `.gschema.override` files for desktop background, screensaver, terminal profile, and GDM login branding.
+- **Custom Asset Pipeline (`custom-assets/`)**:
+  - `avatars/` & `wallpapers/`: Drop-in locations supporting loose images, nested subdirectories (packs), and `.zip` archives.
+- **Packages Subsystem (`packages/`)**:
+  - `apex-licensing/`: Ed25519 cryptographic licensing core, CLI tools (`apex-activate`, `apex-license-status`), and test suites.
+  - `arch/`: Arch Linux PKGBUILD packaging definitions.
+  - `shell-scripts/`: Git submodule providing the Apex Control Center (`apex-admin`) administration suite.
+- **Services (`services/`)**:
+  - `activation-server/`: Self-hostable FastAPI activation authority, SQLite WAL database, Web Admin Dashboard, and Docker Compose deployment.
+- **Website Showcase Portal (`website/`)**:
+  - Web portal featuring the Distribution Matrix, ANSI Terminal/MOTD Simulator, ISO Command Configurator, Wallpaper Showcase, Control Center showcase, and In-Browser Branding & Asset Studio.
 - **Build Scripts (`scripts/`)**:
   - `build-iso.sh`: Universal Fedora/EL image builder.
   - `build-arch-iso.sh`: Arch Linux / Apex Velocity image builder (`mkarchiso`).
   - `build-debian-iso.sh`: Debian / Apex Horizon image builder (`live-build`).
   - `build-ubuntu-iso.sh`: Ubuntu LTS / Apex Pulse image builder (`live-build`).
   - `build-rpms.sh` & `update-repo.sh`: RPM asset packaging and AppStream repo maintenance.
+  - `build-deb.sh` & `build-licensing-deb.sh`: Native Debian `.deb` package builders.
+  - `import-assets.ps1` & `manage-assets.sh`: 1-click cross-platform asset ingestion tools.
 
 ---
 
@@ -132,3 +144,24 @@ sudo livemedia-creator \
   - All files must be saved with UTF-8 encoding without BOM.
 - **Pathing**:
   - Always use POSIX forward slashes (`/`) in scripts, kickstarts, and spec files.
+
+---
+
+## 8. Licensing, Product Keys & Activation System
+
+1. **Cryptographic Standards**:
+   - Asymmetric digital signatures MUST strictly use RFC 8032 **Ed25519**.
+   - Public keys destined for target client systems are stored under `/etc/apex/keys/license_pubkey.pem`.
+   - Private signing keys must never be committed to client ISO images or packages. They reside exclusively on the activation server or in secure deployment environment variables.
+2. **Product Key Formatting**:
+   - Product keys must adhere to `APEX-<TIER>-<CHUNK1>-<CHUNK2>-<CHECKSUM>`.
+   - Allowed tiers: `COMMUNITY`, `CREATOR`, `PRO`, `ENTERPRISE`, `OEM`.
+   - Chunks use Crockford Base32 characters (`0123456789ABCDEFGHJKMNPQRSTVWXYZ`), omitting lookalikes `I`, `L`, `O`, `U`.
+3. **Hardware Fingerprinting**:
+   - Fingerprints must be deterministic, non-invasive hashes (`hw_<16_hex_chars>`) computed from `/sys/class/dmi/id/product_uuid` and `/etc/machine-id`.
+   - Personal user data, MAC addresses, and raw serials must never be transmitted in plain text.
+4. **Installer Modules**:
+   - Calamares view and job modules reside under `usr/share/calamares/modules/productkey/` and `usr/share/calamares/modules/applylicense/`.
+   - Kickstart deployments read optional bootloader keys via kernel argument `inst.apex_key=...` in `kickstarts/snippets/license-support.ks`.
+   - Installations must remain non-blocking by default (allowing installation of the Free Community Edition when no key is entered).
+

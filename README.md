@@ -22,6 +22,9 @@ Modern, hardened, and container-ready Live Workstations and Production Server IS
 ## 🚀 Key Features
 
 - **Multi-Distribution Unified Architecture**: Consistent user experience, shell tooling, console branding, and dark-mode aesthetics across Fedora, Enterprise Linux, Arch, Debian, and Ubuntu.
+- **Apex Control Center (`apex-admin`)**: Master system administration suite featuring an interactive terminal GUI (Whiptail/Dialog) and 9 individual CLI shortcuts (`apex-firewall`, `apex-network`, `apex-clean-storage`, `apex-update-os`, `apex-upgrade-os`, `apex-create-user`, `apex-install-desktop`, `apex-install-gitlab`, `apex-web-console`) packaged as native RPM, DEB, and Arch PKGBUILD.
+- **Cryptographic Licensing & Activation Server**: Self-hostable, high-performance FastAPI activation authority (`services/activation-server/`) powered by pure-Python Ed25519 digital signatures (RFC 8032), Crockford Base32 keys with Luhn-mod-32 checksums (`APEX-PRO-XXXX-XXXX-XXX`), deterministic hardware fingerprinting (`hw_<16_hex_chars>`), and native Calamares & Anaconda installer integration with air-gapped offline challenge support.
+- **Default Profile Avatars & Asset Management**: 8 custom circular vector/PNG profile avatars synced to AccountsService and `/etc/skel/.face`, supported by a `custom-assets/` pack pipeline with 1-click import scripts (`import-assets.ps1` on Windows, `manage-assets.sh` on Linux) and an in-browser Asset Studio.
 - **Turnkey Generative AI Studio**: Out-of-the-box **ComfyUI** workstation profiles with automated hardware detection (NVIDIA CUDA 12.4, AMD ROCm 6.2, or CPU fallback), PyTorch acceleration, model download CLI (`apex-fetch-model`), and native systemd/Quadlet execution.
 - **Flatpak-First & Native Debs on Ubuntu**: Bypasses slow Snap startup overhead on Apex Pulse with pre-configured Flathub catalog and official Mozilla APT repository for native `.deb` Firefox.
 - **Dynamic Terminal Experience**: Smart pre-login banners (`/etc/issue`, `/etc/issue.net`) displaying live DHCP IP addresses and management URLs, alongside an interactive ANSI shell MOTD (`apex-motd.sh`) showing real-time CPU/memory utilization, storage health, and container stats.
@@ -45,6 +48,9 @@ Modern, hardened, and container-ready Live Workstations and Production Server IS
 │       ├── packages.x86_64             # Curated rolling package manifest
 │       ├── pacman.conf                 # Core, Extra, and Multilib configuration
 │       └── airootfs/                   # Overlays (MOTD, issue, GDM, Calamares, ZRAM)
+├── custom-assets/
+│   ├── avatars/                        # Drop-in custom avatars (nested packs & zips supported)
+│   └── wallpapers/                     # Drop-in custom wallpapers (nested packs & zips supported)
 ├── livebuild/
 │   ├── apex-horizon/                   # Debian 13 (Trixie) live-build profile
 │   ├── apex-pulse/                     # Ubuntu LTS GNOME live-build profile
@@ -69,6 +75,7 @@ Modern, hardened, and container-ready Live Workstations and Production Server IS
 │   │   ├── desktop-gnome.ks            # GNOME 48/50 environment & GSettings triggers
 │   │   ├── desktop-kde.ks              # KDE Plasma 6 Wayland & BreezeDark defaults
 │   │   ├── desktop-xfce.ks             # XFCE environment & LightDM setup
+│   │   ├── license-support.ks          # Automated product key injection & activation hook
 │   │   ├── server-base-packages.ks     # Headless utilities & performance diagnostics
 │   │   ├── server-cockpit.ks           # Cockpit web console & socket activation
 │   │   ├── server-containers.ks        # Podman 5, registries & container tooling
@@ -82,8 +89,18 @@ Modern, hardened, and container-ready Live Workstations and Production Server IS
 │   ├── apex-edge-44-ai-workstation.ks  # Master Kickstart: Apex Edge AI Studio (ComfyUI)
 │   ├── apex-iron-9-server.ks           # Master Kickstart: Apex Iron Server (Rocky 9)
 │   └── apex-core-9-server.ks           # Master Kickstart: Apex Core Server (Alma 9)
+├── packages/
+│   ├── apex-licensing/                 # Ed25519 licensing core, CLI tools & test suites
+│   ├── arch/                           # Arch Linux PKGBUILD definitions
+│   └── shell-scripts/                  # Apex Control Center administration suite submodule
+├── services/
+│   └── activation-server/              # Self-hostable FastAPI activation authority & web console
+│       ├── Dockerfile                  # Lightweight container build (~60MB)
+│       ├── docker-compose.yml          # Production 1-command deployment
+│       └── admin/index.html            # Dark-mode Web Admin Dashboard
+├── website/                            # Showcase web portal, matrix, terminal & Asset Studio
 ├── rpmbuild/
-│   ├── SPECS/                          # Custom RPM specs (wallpapers, fonts, launchers)
+│   ├── SPECS/                          # Custom RPM specs (branding, control center, licensing)
 │   └── SOURCES/                        # Source archives, icons, and configuration assets
 ├── Schemas/                            # GLib/dconf GSettings schema overrides
 ├── scripts/
@@ -92,7 +109,12 @@ Modern, hardened, and container-ready Live Workstations and Production Server IS
 │   ├── build-debian-iso.sh             # Debian / Apex Horizon runner (live-build)
 │   ├── build-ubuntu-iso.sh             # Ubuntu LTS / Apex Pulse runner (live-build)
 │   ├── build-rpms.sh                   # RPM packaging automation
+│   ├── build-deb.sh                    # Debian (.deb) builder for apex-admin-tools
+│   ├── build-licensing-deb.sh          # Debian (.deb) builder for apex-licensing
+│   ├── generate-avatars.py             # Circular vector & PNG avatar generator
 │   ├── generate-branding-assets.py     # 4K SVG/PNG wallpapers and icon generator
+│   ├── import-assets.ps1               # 1-click asset pack importer (Windows)
+│   ├── manage-assets.sh                # 1-click asset pack importer (Linux)
 │   └── update-repo.sh                  # AppStream & repository metadata updater
 ├── docs/                               # Architecture blueprints and migration guides
 ├── AGENTS.md                           # Strict project guidelines, conventions & rules
@@ -265,10 +287,109 @@ qemu-system-x86_64 \
 
 ---
 
+## 🛡️ Apex Control Center (`apex-admin`)
+
+Apex OS comes with a pre-installed, unified administration suite providing both an interactive terminal interface (Whiptail/Dialog TUI) and direct CLI commands across all supported distributions:
+
+```bash
+# Launch interactive graphical terminal Control Center
+sudo apex-admin
+```
+
+### Dedicated CLI Command Shortcuts
+| Command | Functionality |
+| :--- | :--- |
+| `apex-firewall` | Manage firewall profiles, open ports, rate-limiting (`ufw` / `firewalld` / `nftables`) |
+| `apex-network` | Configure static IP assignments, subnet masks, gateways, and DNS |
+| `apex-clean-storage` | Deep system cleanup: volatile journal logs, package manager caches, and Podman containers |
+| `apex-update-os` | Safe, unified OS package upgrades across DNF, APT, and Pacman |
+| `apex-upgrade-os` | Major distribution release upgrade orchestrator |
+| `apex-create-user` | User account provisioning with automated sudo privilege and SSH key injection |
+| `apex-install-desktop`| Automated deployment of alternate desktop environments (GNOME, KDE Plasma, XFCE) |
+| `apex-install-gitlab` | Turnkey enterprise GitLab Omnibus deployment |
+| `apex-activate` | Product key activation wizard and offline challenge resolver |
+| `apex-license-status` | Inspect local machine license tier, hardware fingerprint, and validity |
+
+---
+
+## 🔑 Cryptographic Licensing & Activation Authority
+
+Apex OS features an optional, enterprise-grade cryptographic licensing subsystem. It combines pure-Python Ed25519 digital signatures (RFC 8032) with a self-hostable FastAPI activation authority and seamless installer integration.
+
+```mermaid
+flowchart LR
+    A[Apex Installer / OS] -->|1. Key + HWID| B(Apex Activation Server)
+    B -->|2. Ed25519 Signed Token| A
+    A -->|3. Store| C["/etc/apex/license.json"]
+    C -->|4. Offline Verification| D[Desktop & Pro Features]
+```
+
+### 1. Key Specification & Hardware Fingerprinting
+- **Product Key Format**: Crockford Base32 with Luhn-mod-32 polynomial checksum: `APEX-<TIER>-<XXXX>-<XXXX>-<XXX>` (e.g. `APEX-PRO-7F2J-172B-F67`).
+- **Tiers**: `COMMUNITY`, `CREATOR`, `PRO`, `ENTERPRISE`, `OEM`.
+- **Machine Identification**: Privacy-respecting SHA-256 hash (`hw_<16_hex_chars>`) derived from system DMI UUID (`/sys/class/dmi/id/product_uuid` or `/etc/machine-id`).
+- **Air-Gapped Offline Activation**: For installations without an internet connection, the system generates a `REQ-...` challenge code that can be entered into the web console on any smartphone or PC to generate an instant `ACT-...` unlock response code.
+
+### 2. Self-Hostable Activation Server (`services/activation-server/`)
+The activation authority can be deployed via Docker in seconds:
+```bash
+cd services/activation-server
+docker compose up -d
+```
+- **Web Admin Dashboard**: Access `http://localhost:8000/admin` to monitor active machines, generate key batches, set seat limits (e.g., 3 devices per key), revoke compromised keys, and resolve offline challenge codes.
+- **REST API Endpoints**: `/api/v1/activate`, `/api/v1/verify`, `/api/v1/deactivate`, `/api/v1/offline-challenge`, and `/api/v1/public-key`.
+
+### 3. OS Client Commands
+```bash
+# Activate online
+sudo apex-activate --key APEX-PRO-XXXX-XXXX-XXX
+
+# Air-gapped offline activation request
+sudo apex-activate --offline --key APEX-PRO-XXXX-XXXX-XXX
+
+# Apply offline unlock code
+sudo apex-activate --apply-unlock ACT-XXXX-XXXX-XXXX-XXXX --key APEX-PRO-XXXX-XXXX-XXX
+
+# Check licensing status
+apex-license-status
+apex-license-status --json
+```
+
+---
+
+## 🎨 Branding & Custom Asset Management
+
+Apex OS allows customization of wallpapers, color palettes, and default user profile avatars without requiring any RPM or DEB packaging experience.
+
+### 1. Zero-Packaging Asset Drop-in (`custom-assets/`)
+Drop raw image files, nested folders (packs), or `.zip` archives directly into `custom-assets/`:
+- `custom-assets/avatars/`: Drop PNG, SVG, or JPG profile pictures (e.g., `avatars/Pack1/avatar.png`).
+- `custom-assets/wallpapers/`: Drop 4K or 1080p desktop wallpapers (e.g., `wallpapers/Cyberpunk/neon.jpg`).
+
+Then run the one-click importer to format, rename, and deploy them across all packaging trees and distro overlays:
+```powershell
+# On Windows:
+.\scripts\import-assets.ps1
+
+# On Linux:
+./scripts/manage-assets.sh auto-import
+```
+
+### 2. In-Browser Asset Studio
+Open [`website/index.html`](./website/index.html) in any web browser and navigate to the **Asset Studio** tab:
+- Drag and drop images to auto-crop circular profile avatars with customizable glowing accent rings.
+- Live desktop and login screen simulations (GNOME & SDDM).
+- One-click export to ready-to-import `.zip` packages with generated RPM spec files and AppStream XML catalogs.
+
+---
+
 ## 📖 Documentation & References
 
 - [TODO.md](./TODO.md): Project roadmap, open tasks, and milestones.
 - [CHANGELOG.md](./CHANGELOG.md): Detailed release and modification log.
 - [AGENTS.md](./AGENTS.md): Strict development standards, naming rules, and packaging guidelines.
 - [Notes.txt](./Notes.txt): Technical cheatsheets and reference commands.
+- [docs/licensing-and-activation.md](./docs/licensing-and-activation.md): Comprehensive licensing architecture and deployment guide.
+- [docs/branding-and-asset-studio.md](./docs/branding-and-asset-studio.md): Branding customization and asset management guide.
+- [docs/modernization-guide.md](./docs/modernization-guide.md): Fedora and Enterprise Linux modernization guidelines.
 - [docs/modernization-guide.md](./docs/modernization-guide.md): In-depth Fedora modernization reference.
