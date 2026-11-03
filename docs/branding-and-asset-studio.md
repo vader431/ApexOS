@@ -87,3 +87,4 @@ For non-developers and visual designers, the project provides a client-side **As
    - Powered by bundled `jszip.min.js`.
    - Packages cropped 256×256 PNGs, vector SVGs, wallpaper manifests, and a pre-generated RPM spec file.
    - Simply drop the exported `.zip` into `custom-assets/` and run the importer!
+

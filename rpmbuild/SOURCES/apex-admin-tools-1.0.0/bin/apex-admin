@@ -55,6 +55,7 @@ Commands:
   gitlab,   --gitlab         Enterprise GitLab Omnibus deployment
   harden,   --harden         Run post-installation setup & baseline hardening
   license,  --license        Product key activation and licensing status
+  self-update, --self-update Check and install latest upstream tool updates
 
 Options:
   -h, --help                 Show this help message
@@ -166,6 +167,16 @@ if [ $# -gt 0 ]; then
                 exit 1
             fi
             ;;
+        self-update|--self-update|update-tools|--update-tools)
+            shift
+            ensure_root "$@"
+            if [ -f "${LIBEXEC_DIR}/Self-Update.sh" ]; then
+                exec "${LIBEXEC_DIR}/Self-Update.sh" "$@"
+            else
+                echo "Self-update script not found at ${LIBEXEC_DIR}/Self-Update.sh" >&2
+                exit 1
+            fi
+            ;;
         -h|--help)
             show_help
             exit 0
@@ -209,9 +220,10 @@ run_text_menu() {
         echo "  8) GitLab Server Setup             (Omnibus CE/EE)"
         echo "  9) Post-Install Hardening          (Baseline provisioning)"
         echo " 10) Product Key & Activation        (Activate Pro / Check Status)"
+        echo " 11) Check for Tool Updates         (Self-update from GitHub)"
         echo "  0) Exit"
         echo "=================================================================="
-        read -r -p "Select an option [0-10]: " choice
+        read -r -p "Select an option [0-11]: " choice
         case "$choice" in
             1) "${LIBEXEC_DIR}/Configure-Firewall-TUI.sh" ;;
             2) "${LIBEXEC_DIR}/Configure-Static-Network-TUI.sh" ;;
@@ -227,6 +239,13 @@ run_text_menu() {
                     apex-activate
                 elif command -v apex-license-status >/dev/null 2>&1; then
                     apex-license-status
+                fi
+                echo "Press Enter to continue..."
+                read -r
+                ;;
+            11)
+                if [ -f "${LIBEXEC_DIR}/Self-Update.sh" ]; then
+                    "${LIBEXEC_DIR}/Self-Update.sh"
                 fi
                 echo "Press Enter to continue..."
                 read -r
@@ -251,6 +270,7 @@ run_dialog_menu() {
             "GITLAB"   "Enterprise GitLab Omnibus deployment" \
             "HARDEN"   "Run baseline security hardening & post-install setup" \
             "LICENSE"  "Activate Apex OS / View licensing status" \
+            "UPDATE-TOOLS" "Check for and install latest Apex Admin updates" \
             "EXIT"     "Exit Apex Control Center" \
             3>&1 1>&2 2>&3) || break
 
@@ -269,6 +289,14 @@ run_dialog_menu() {
                     apex-activate || true
                 elif command -v apex-license-status >/dev/null 2>&1; then
                     apex-license-status || true
+                fi
+                echo "Press Enter to continue..."
+                read -r
+                ;;
+            UPDATE-TOOLS)
+                clear
+                if [ -f "${LIBEXEC_DIR}/Self-Update.sh" ]; then
+                    "${LIBEXEC_DIR}/Self-Update.sh"
                 fi
                 echo "Press Enter to continue..."
                 read -r
