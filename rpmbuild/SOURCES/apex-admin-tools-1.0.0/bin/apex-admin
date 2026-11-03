@@ -55,6 +55,7 @@ Commands:
   gitlab,   --gitlab         Enterprise GitLab Omnibus deployment
   harden,   --harden         Run post-installation setup & baseline hardening
   license,  --license        Product key activation and licensing status
+  itc,      --itc            Launch or update ITC Desktop application
   self-update, --self-update Check and install latest upstream tool updates
 
 Options:
@@ -64,7 +65,7 @@ Options:
 Individual CLI shortcuts:
   apex-firewall, apex-network, apex-clean-storage, apex-update-os,
   apex-upgrade-os, apex-create-user, apex-install-desktop, apex-install-gitlab,
-  apex-activate, apex-license-status
+  apex-activate, apex-license-status, itc-desktop
 EOF
 }
 
@@ -174,6 +175,15 @@ if [ $# -gt 0 ]; then
                 exec "${LIBEXEC_DIR}/Self-Update.sh" "$@"
             else
                 echo "Self-update script not found at ${LIBEXEC_DIR}/Self-Update.sh" >&2
+                exit 1
+            fi
+            ;;
+        itc|--itc|itc-desktop|--itc-desktop)
+            shift
+            if command -v itc-desktop >/dev/null 2>&1; then
+                exec itc-desktop "$@"
+            else
+                echo "ITC Desktop is not installed." >&2
                 exit 1
             fi
             ;;

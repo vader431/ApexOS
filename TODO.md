@@ -174,6 +174,13 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [x] Individual CLI wrapper commands: `apex-firewall`, `apex-network`, `apex-clean-storage`, `apex-update-os`, `apex-upgrade-os`, `apex-create-user`, `apex-install-desktop`, `apex-install-gitlab`, `apex-post-install`.
   - [x] Desktop & Polkit integration: `apex-admin.desktop`, scalable SVG/PNG icons, and `49-apex-admin.rules`.
   - [x] Multi-distribution build orchestrator: created `scripts/build-admin-tools.sh`.
+- [x] **ITC Desktop Application Integration (`itc-desktop` / `vader431/ITC-Desktop`)**
+  - [x] Submodule integration: linked `https://github.com/vader431/ITC-Desktop` at `packages/itc-desktop/`.
+  - [x] RPM package specification: created `rpmbuild/SPECS/itc-desktop.spec` and source archive `rpmbuild/SOURCES/itc-desktop-0.1.0.tar.gz`.
+  - [x] Debian package pipeline: created `scripts/build-itc-desktop-deb.sh` generating `itc-desktop_0.1.0-1_all.deb` and deploying to `livebuild/*/config/packages.chroot/`.
+  - [x] Arch Linux package definition: created `packages/arch/itc-desktop/PKGBUILD`.
+  - [x] Universal launcher & Self-Updater: created `/usr/bin/itc-desktop` (native Tauri v2 + isolated app-mode fallback + `--build-native`) and `/usr/libexec/itc-desktop/Self-Update.sh` integrated with `apex-admin --self-update`.
+  - [x] Multi-distribution build orchestrator: created `scripts/build-itc-desktop.sh`.
 
 ---
 

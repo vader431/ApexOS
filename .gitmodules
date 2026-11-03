@@ -5,3 +5,7 @@
 	path = packages/shell-scripts
 	url = git@github.com:vader431/Shell-Scripts.git
 	ignore = dirty
+[submodule "packages/itc-desktop"]
+	path = packages/itc-desktop
+	url = git@github.com:vader431/ITC-Desktop.git
+	ignore = dirty

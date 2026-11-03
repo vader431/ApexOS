@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="itcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141622"/>
+      <stop offset="100%" stop-color="#0b0c12"/>
+    </linearGradient>
+    <linearGradient id="itcAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="48" fill="url(#itcBg)" stroke="url(#itcAccent)" stroke-width="8"/>
+  <rect x="36" y="44" width="184" height="24" rx="8" fill="#1f2437"/>
+  <circle cx="52" cy="56" r="5" fill="#f43f5e"/>
+  <circle cx="68" cy="56" r="5" fill="#fbbf24"/>
+  <circle cx="84" cy="56" r="5" fill="#10b981"/>
+  <text x="128" y="166" font-family="Inter, system-ui, sans-serif" font-size="68" font-weight="800" fill="#f8fafc" text-anchor="middle" letter-spacing="2">ITC</text>
+  <rect x="68" y="184" width="120" height="8" rx="4" fill="url(#itcAccent)"/>
+</svg>
+

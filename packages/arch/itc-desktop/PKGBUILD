@@ -1,0 +1,37 @@
+# Maintainer: Casey Norhman <vader431@gmail.com>
+pkgname=itc-desktop
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Native React + Tauri v2 Desktop Wrapper for inthecrack.com"
+arch=('any')
+url="https://github.com/vader431/ITC-Desktop"
+license=('MIT')
+depends=('bash>=4.0' 'coreutils' 'xdg-utils')
+optdepends=(
+    'webkit2gtk-4.1: native Tauri v2 WebView runtime'
+    'rust: compile native Tauri binary via itc-desktop --build-native'
+    'chromium: isolated app-mode WebView fallback'
+    'firefox: isolated profile fallback'
+    'git: self-update support'
+)
+source=("itc-desktop-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+    cd "${srcdir}/itc-desktop-${pkgver}"
+
+    install -D -m 755 bin/itc-desktop "${pkgdir}/usr/bin/itc-desktop"
+
+    install -d "${pkgdir}/usr/libexec/itc-desktop"
+    install -m 755 libexec/Self-Update.sh "${pkgdir}/usr/libexec/itc-desktop/Self-Update.sh"
+
+    install -d "${pkgdir}/usr/share/itc-desktop"
+    cp -rp app/* "${pkgdir}/usr/share/itc-desktop/"
+
+    install -D -m 644 desktop/itc-desktop.desktop "${pkgdir}/usr/share/applications/itc-desktop.desktop"
+    install -D -m 644 desktop/itc-desktop.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/itc-desktop.svg"
+    install -D -m 644 desktop/32x32.png "${pkgdir}/usr/share/icons/hicolor/32x32/apps/itc-desktop.png"
+    install -D -m 644 desktop/128x128.png "${pkgdir}/usr/share/icons/hicolor/128x128/apps/itc-desktop.png"
+    install -D -m 644 desktop/256x256.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/itc-desktop.png"
+}
+

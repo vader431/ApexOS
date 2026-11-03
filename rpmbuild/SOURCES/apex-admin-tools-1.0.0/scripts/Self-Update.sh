@@ -108,6 +108,12 @@ if [ "$LOCAL_SHA" = "$REMOTE_SHA" ]; then
     echo "[OK] Apex Control Center is already up to date!"
     echo "     Current Commit: ${SHORT_LOCAL}"
     echo "=================================================================="
+    if [ -x "/usr/libexec/itc-desktop/Self-Update.sh" ]; then
+        ITC_ARGS=()
+        [ "$CHECK_ONLY" -eq 1 ] && ITC_ARGS+=("--check")
+        [ "$ASSUME_YES" -eq 1 ] && ITC_ARGS+=("-y")
+        /usr/libexec/itc-desktop/Self-Update.sh "${ITC_ARGS[@]}" || true
+    fi
     exit 0
 fi
 
@@ -116,6 +122,9 @@ echo "     Installed: ${SHORT_LOCAL}"
 echo "     Available: ${SHORT_REMOTE} (via ${UPDATE_METHOD})"
 
 if [ "$CHECK_ONLY" -eq 1 ]; then
+    if [ -x "/usr/libexec/itc-desktop/Self-Update.sh" ]; then
+        /usr/libexec/itc-desktop/Self-Update.sh --check || true
+    fi
     exit 0
 fi
 
@@ -185,3 +194,9 @@ echo "     Scripts Updated: ${UPDATED_COUNT}"
 echo "     Active Commit:   ${SHORT_REMOTE}"
 echo "     Target Path:     ${TARGET_DIR}"
 echo "=================================================================="
+
+if [ -x "/usr/libexec/itc-desktop/Self-Update.sh" ]; then
+    ITC_ARGS=()
+    [ "$ASSUME_YES" -eq 1 ] && ITC_ARGS+=("-y")
+    /usr/libexec/itc-desktop/Self-Update.sh "${ITC_ARGS[@]}" || true
+fi

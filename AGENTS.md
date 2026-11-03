@@ -37,6 +37,7 @@ The live and server images are constructed using `livemedia-creator` (part of Lo
   - `apex-licensing/`: Ed25519 cryptographic licensing core, CLI tools (`apex-activate`, `apex-license-status`), and test suites.
   - `arch/`: Arch Linux PKGBUILD packaging definitions.
   - `shell-scripts/`: Git submodule providing the Apex Control Center (`apex-admin`) administration suite.
+  - `itc-desktop/`: Git submodule providing the ITC Desktop (`itc-desktop`) React + Tauri v2 application wrapper.
 - **Services (`services/`)**:
   - `activation-server/`: Self-hostable FastAPI activation authority, SQLite WAL database, Web Admin Dashboard, and Docker Compose deployment.
 - **Website Showcase Portal (`website/`)**:

@@ -1,0 +1,146 @@
+#!/bin/bash
+# ==============================================================================
+# ITC Desktop - Native Tauri v2 & Isolated WebView Application Launcher
+# ==============================================================================
+set -e
+
+if [ -z "${BASH_VERSION:-}" ]; then
+    exec bash "$0" "$@"
+fi
+
+VERSION="0.1.0"
+APP_URL="https://inthecrack.com/"
+LIBEXEC_DIR="/usr/libexec/itc-desktop"
+SHARE_DIR="/usr/share/itc-desktop"
+NATIVE_BIN="${LIBEXEC_DIR}/itc-desktop-bin"
+DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/itc-desktop/webview-data"
+
+# Fallback to local tree when running from source directory
+if [ ! -d "$LIBEXEC_DIR" ]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    if [ -d "${SCRIPT_DIR}/../libexec" ]; then
+        LIBEXEC_DIR="${SCRIPT_DIR}/../libexec"
+        NATIVE_BIN="${LIBEXEC_DIR}/itc-desktop-bin"
+    fi
+    if [ -d "${SCRIPT_DIR}/../app" ]; then
+        SHARE_DIR="${SCRIPT_DIR}/../app"
+    fi
+fi
+
+show_help() {
+    cat << EOF
+ITC Desktop - Version ${VERSION}
+Native React + Tauri v2 Desktop Wrapper for ${APP_URL}
+
+Usage:
+  itc-desktop [options]
+
+Options:
+  --self-update      Check for and install latest upstream ITC Desktop updates
+  --build-native     Compile the native Rust/Tauri v2 binary from ${SHARE_DIR}
+  -v, --version      Display version information
+  -h, --help         Show this help message
+
+Keyboard Shortcuts (Tauri Native Shell):
+  Alt + Left         Navigate Back
+  Alt + Right        Navigate Forward
+  F5 / Ctrl + R      Reload Current Page
+  Alt + Home         Navigate to Home (${APP_URL})
+  Alt + B            Trigger Boss Key Panic Mode (Blur, Mute & Minimize)
+  F11                Toggle Fullscreen
+EOF
+}
+
+build_native_binary() {
+    if [ "${EUID:-$(id -u)}" -ne 0 ]; then
+        if command -v sudo >/dev/null 2>&1; then
+            exec sudo "$0" --build-native
+        else
+            echo "[!] Error: Building and installing the native binary requires root privileges." >&2
+            exit 1
+        fi
+    fi
+
+    if ! command -v cargo >/dev/null 2>&1; then
+        echo "[!] Error: Rust toolchain (cargo) is not installed." >&2
+        echo "    Install rust/cargo and webkit2gtk4.1 development libraries first." >&2
+        exit 1
+    fi
+
+    if [ ! -d "${SHARE_DIR}/src-tauri" ]; then
+        echo "[!] Error: Source tree not found at ${SHARE_DIR}/src-tauri." >&2
+        exit 1
+    fi
+
+    echo "=== Building Native ITC Desktop Binary (Tauri v2) ==="
+    if [ -f "${SHARE_DIR}/package.json" ] && [ ! -d "${SHARE_DIR}/dist" ]; then
+        if command -v npm >/dev/null 2>&1; then
+            (cd "${SHARE_DIR}" && npm install && npm run build)
+        fi
+    fi
+
+    (cd "${SHARE_DIR}/src-tauri" && cargo build --release)
+    mkdir -p "${LIBEXEC_DIR}"
+    install -p -m 0755 "${SHARE_DIR}/src-tauri/target/release/itc-desktop" "${NATIVE_BIN}"
+    echo "[SUCCESS] Installed native Tauri v2 binary to ${NATIVE_BIN}"
+}
+
+if [ $# -gt 0 ]; then
+    case "$1" in
+        self-update|--self-update)
+            shift
+            if [ -x "${LIBEXEC_DIR}/Self-Update.sh" ]; then
+                exec "${LIBEXEC_DIR}/Self-Update.sh" "$@"
+            else
+                echo "[!] Error: Self-Update.sh not found in ${LIBEXEC_DIR}" >&2
+                exit 1
+            fi
+            ;;
+        build-native|--build-native)
+            build_native_binary
+            exit 0
+            ;;
+        -v|--version)
+            echo "ITC Desktop version ${VERSION}"
+            exit 0
+            ;;
+        -h|--help)
+            show_help
+            exit 0
+            ;;
+    esac
+fi
+
+mkdir -p "${DATA_DIR}"
+
+# 1. Preferred: Launch compiled native Tauri v2 multi-webview binary if present
+if [ -x "${NATIVE_BIN}" ]; then
+    exec "${NATIVE_BIN}" "$@"
+fi
+
+# 2. Fallback: Isolated Frameless Desktop App Mode via installed Chromium/WebKit/Gecko engine
+for browser in google-chrome-stable google-chrome chromium chromium-browser brave-browser microsoft-edge; do
+    if command -v "$browser" >/dev/null 2>&1; then
+        exec "$browser" \
+            --app="${APP_URL}" \
+            --user-data-dir="${DATA_DIR}" \
+            --class="itc-desktop" \
+            --no-first-run \
+            --no-default-browser-check \
+            "$@"
+    fi
+done
+
+if command -v firefox >/dev/null 2>&1; then
+    FF_PROFILE="${DATA_DIR}/firefox-profile"
+    mkdir -p "${FF_PROFILE}"
+    exec firefox --new-instance --profile "${FF_PROFILE}" --name "itc-desktop" "${APP_URL}" "$@"
+fi
+
+if command -v xdg-open >/dev/null 2>&1; then
+    exec xdg-open "${APP_URL}"
+fi
+
+echo "[!] Error: No supported WebView runtime or browser found to launch ITC Desktop." >&2
+exit 1
+

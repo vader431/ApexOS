@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=ITC Desktop
+GenericName=ITC Desktop Wrapper
+Comment=Distraction-free native React + Tauri v2 desktop wrapper for inthecrack.com
+Exec=/usr/bin/itc-desktop %U
+Icon=itc-desktop
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;AudioVideo;
+StartupWMClass=itc-desktop
+Keywords=ITC;InTheCrack;Browser;Media;Desktop;
+
