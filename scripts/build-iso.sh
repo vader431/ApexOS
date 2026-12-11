@@ -10,22 +10,29 @@ OUT_DIR="${REPO_ROOT}/out"
 DISTRO="fedora"
 SPIN="workstation"
 RELEASE=""
+USE_CACHE=true
+CACHE_DIR="${APEX_CACHE_DIR:-/var/cache/apex-build}"
+GPG_SIGN=true
 
 show_help() {
     echo "Apex OS Universal Image Builder"
     echo "Usage: sudo ./scripts/build-iso.sh [OPTIONS]"
     echo ""
     echo "Options:"
-    echo "  --distro  [fedora|rocky|alma]      Upstream distribution baseline (default: fedora)"
-    echo "  --spin    [workstation|kde|xfce|server|ai] Target edition/spin (default: workstation)"
-    echo "  --release [44|9]                   Release version (default: auto: 44 for fedora, 9 for rocky/alma)"
-    echo "  --outdir  <dir>                    ISO output directory (default: ./out)"
-    echo "  -h, --help                         Show this help message"
+    echo "  --distro     [fedora|rocky|alma]      Upstream distribution baseline (default: fedora)"
+    echo "  --spin       [workstation|kde|xfce|server|ai] Target edition/spin (default: workstation)"
+    echo "  --release    [44|9]                   Release version (default: auto: 44 for fedora, 9 for rocky/alma)"
+    echo "  --outdir     <dir>                    ISO output directory (default: ./out)"
+    echo "  --use-cache                           Enable persistent local package caching (default: enabled)"
+    echo "  --no-cache                            Disable package caching"
+    echo "  --cache-dir  <dir>                    Custom package cache root (default: /var/cache/apex-build)"
+    echo "  --gpg-sign                            Sign output ISO & SHA256 manifest with GPG (default: enabled)"
+    echo "  --no-sign                             Skip GPG signing"
+    echo "  -h, --help                            Show this help message"
     echo ""
     echo "Examples:"
+    echo "  sudo ./scripts/build-iso.sh --distro fedora --spin ai --use-cache --gpg-sign"
     echo "  sudo ./scripts/build-iso.sh --distro fedora --spin workstation"
-    echo "  sudo ./scripts/build-iso.sh --distro fedora --spin ai"
-    echo "  sudo ./scripts/build-iso.sh --distro fedora --spin kde"
     echo "  sudo ./scripts/build-iso.sh --distro rocky  --spin server"
     exit 0
 }
@@ -48,6 +55,26 @@ while [[ $# -gt 0 ]]; do
         --outdir)
             OUT_DIR="$2"
             shift 2
+            ;;
+        --use-cache)
+            USE_CACHE=true
+            shift
+            ;;
+        --no-cache)
+            USE_CACHE=false
+            shift
+            ;;
+        --cache-dir)
+            CACHE_DIR="$2"
+            shift 2
+            ;;
+        --gpg-sign)
+            GPG_SIGN=true
+            shift
+            ;;
+        --no-sign)
+            GPG_SIGN=false
+            shift
             ;;
         -h|--help)
             show_help
@@ -183,12 +210,23 @@ DATE_STR="$(date +'%Y.%m.%d')"
 ISO_NAME="Apex-${DISTRO^}-${SPIN^}-Live-${RELEASE}-${DATE_STR}_x86_64.iso"
 mkdir -p "${OUT_DIR}"
 
+# Setup Persistent Package Cache if requested
+if [ "${USE_CACHE}" = true ]; then
+    DNF_CACHE_PATH="${CACHE_DIR}/dnf/${RELEASE}-x86_64"
+    mkdir -p "${DNF_CACHE_PATH}"
+    chmod 1777 "${CACHE_DIR}" "${DNF_CACHE_PATH}" 2>/dev/null || true
+    export DNF_VAR_cachedir="${DNF_CACHE_PATH}"
+    echo "[Cache] Persistent DNF cache enabled: ${DNF_CACHE_PATH}"
+fi
+
 echo "=========================================================="
 echo " Starting Build: ${PROJECT} (${RELEASE})"
 echo " Kickstart:      ${KS_FILE}"
 echo " Volume ID:      ${VOLID}"
 echo " ISO Name:       ${ISO_NAME}"
 echo " Result Dir:     ${OUT_DIR}"
+echo " Package Cache:  $([ "${USE_CACHE}" = true ] && echo "Active (${CACHE_DIR}/dnf)" || echo "Disabled")"
+echo " GPG Signing:    $([ "${GPG_SIGN}" = true ] && echo "Enabled" || echo "Disabled")"
 echo "=========================================================="
 
 livemedia-creator \
@@ -203,11 +241,20 @@ livemedia-creator \
     --releasever "${RELEASE}" \
     --title "${PROJECT} ${RELEASE}"
 
-# Compute Checksum
+# Compute Checksum and Sign Artifacts
 if [ -f "${OUT_DIR}/${ISO_NAME}" ]; then
     echo "Generating SHA-256 checksum..."
     cd "${OUT_DIR}"
     sha256sum "${ISO_NAME}" > "${ISO_NAME}.sha256"
     echo "Build Complete: ${OUT_DIR}/${ISO_NAME}"
     echo "Checksum File:  ${OUT_DIR}/${ISO_NAME}.sha256"
+
+    if [ "${GPG_SIGN}" = true ]; then
+        if [ -f "${SCRIPT_DIR}/setup-gpg.sh" ]; then
+            echo "Invoking GPG release signer for ISO & SHA256SUMS manifest..."
+            "${SCRIPT_DIR}/setup-gpg.sh" --sign-iso "${OUT_DIR}/${ISO_NAME}"
+        else
+            echo "Notice: setup-gpg.sh not found, skipping GPG signature generation."
+        fi
+    fi
 fi

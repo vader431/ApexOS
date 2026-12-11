@@ -4,8 +4,40 @@ import os
 import sys
 import time
 from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel, Field
+
+try:
+    from fastapi import APIRouter, HTTPException, Request
+except ImportError:
+    class HTTPException(Exception):
+        def __init__(self, status_code: int, detail: str = ""):
+            super().__init__(detail)
+            self.status_code = status_code
+            self.detail = detail
+
+    class Request:
+        client: Any = None
+
+    class APIRouter:
+        def get(self, _path: str, **_kwargs: Any):
+            return lambda fn: fn
+
+        def post(self, _path: str, **_kwargs: Any):
+            return lambda fn: fn
+
+try:
+    from pydantic import BaseModel, Field
+except ImportError:
+    def Field(default: Any = None, **_kwargs: Any) -> Any:
+        return default
+
+    class BaseModel:
+        def __init__(self, **kwargs: Any):
+            for cls in reversed(self.__class__.__mro__):
+                for attr, val in cls.__dict__.items():
+                    if not attr.startswith("_") and not callable(val):
+                        setattr(self, attr, val)
+            for k, v in kwargs.items():
+                setattr(self, k, v)
 
 # Ensure packages/apex-licensing is on path
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

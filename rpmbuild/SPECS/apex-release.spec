@@ -6,6 +6,7 @@ Summary:        Apex OS Release Identity and System Information
 License:        GPLv3+
 URL:            https://github.com/apex-os
 BuildArch:      noarch
+Source0:        RPM-GPG-KEY-apex-release
 
 Provides:       system-release = %{version}-%{release}
 Provides:       base-release = %{version}-%{release}
@@ -37,6 +38,12 @@ mkdir -p %{buildroot}%{_prefix}/lib
 mkdir -p %{buildroot}%{_sbindir}
 mkdir -p %{buildroot}%{_unitdir}
 mkdir -p %{buildroot}%{_sysconfdir}/profile.d
+mkdir -p %{buildroot}%{_sysconfdir}/pki/rpm-gpg
+
+# Install GPG release signing public key
+if [ -f "%{_sourcedir}/RPM-GPG-KEY-apex-release" ]; then
+    install -D -p -m 0644 %{_sourcedir}/RPM-GPG-KEY-apex-release %{buildroot}%{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-apex-release
+fi
 
 # 2. Base /usr/lib/os-release
 cat > %{buildroot}%{_prefix}/lib/os-release << 'EOF'
@@ -158,6 +165,7 @@ chmod 0755 %{buildroot}%{_sysconfdir}/profile.d/apex-motd.sh
 %{_sbindir}/apex-generate-issue
 %{_unitdir}/apex-issue-generator.service
 %{_sysconfdir}/profile.d/apex-motd.sh
+%{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-apex-release
 
 %files -n apex-edge-release
 

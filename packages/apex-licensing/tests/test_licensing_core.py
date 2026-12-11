@@ -115,6 +115,26 @@ def test_license_payload_signing():
     print("  [OK] Structured license token signing and tamper protection passed.")
 
 
+import unittest
+
+
+class TestLicensingCore(unittest.TestCase):
+    def test_01_key_generation_and_validation(self):
+        test_key_generation_and_validation()
+
+    def test_02_invalid_keys(self):
+        test_invalid_keys()
+
+    def test_03_hardware_fingerprint(self):
+        test_hardware_fingerprint()
+
+    def test_04_ed25519_signatures(self):
+        test_ed25519_signatures()
+
+    def test_05_license_payload_signing(self):
+        test_license_payload_signing()
+
+
 if __name__ == "__main__":
     test_key_generation_and_validation()
     test_invalid_keys()

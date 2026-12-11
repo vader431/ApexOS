@@ -469,14 +469,24 @@ class ApexAssetStudio {
       cmd = `.\\scripts\\import-assets.ps1\n# Or Linux:\n./scripts/manage-assets.sh add-wallpaper custom-assets/wallpapers/${slug}.png --name "${item.name}" --mode ${item.mode}`;
     }
 
-    navigator.clipboard.writeText(cmd).then(() => {
-      const btn = document.getElementById('studio-copy-cmd-btn');
-      if (btn) {
-        const orig = btn.innerHTML;
-        btn.innerHTML = '<span>Copied to Clipboard!</span>';
-        setTimeout(() => { btn.innerHTML = orig; }, 2000);
-      }
-    });
+    const copyFn = window.copyTextToClipboard || ((t) => navigator.clipboard.writeText(t));
+    copyFn(cmd)
+      .then(() => {
+        const btn = document.getElementById('studio-copy-cmd-btn');
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.innerHTML = '<span>Copied to Clipboard!</span>';
+          setTimeout(() => { btn.innerHTML = orig; }, 2000);
+        }
+        if (window.showToast) {
+          window.showToast('Asset import command copied to clipboard!');
+        }
+      })
+      .catch(() => {
+        if (window.showToast) {
+          window.showToast('Unable to access clipboard. Copy command manually.', 'warning');
+        }
+      });
   }
 
   downloadCurrentAsset() {
@@ -494,7 +504,9 @@ class ApexAssetStudio {
 
   async exportZipPackage() {
     if (typeof JSZip === 'undefined') {
-      alert('JSZip library is still loading. Please try again in a moment.');
+      if (window.showToast) {
+        window.showToast('JSZip library is still loading. Please try again in a moment.', 'warning');
+      }
       return;
     }
 

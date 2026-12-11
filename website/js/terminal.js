@@ -99,8 +99,9 @@ Type <span class="term-cyan term-bold">'help'</span> to inspect simulated comman
       </div>
     `);
 
-    const parts = cmd.split(' ');
-    const root = parts[0].toLowerCase();
+    const normalized = cmd.trim().replace(/\s+/g, ' ').replace(/^sudo\s+/i, '');
+    const parts = normalized.split(' ');
+    const root = (parts[0] || '').toLowerCase();
 
     switch (root) {
       case 'help':
@@ -110,6 +111,9 @@ Type <span class="term-cyan term-bold">'help'</span> to inspect simulated comman
   <span class="term-cyan">editions</span>          Display the 6 distribution baselines and VolIDs
   <span class="term-cyan">apex-admin</span>        Launch the interactive Apex Control Center menu
   <span class="term-cyan">apex-firewall</span>     Inspect universal firewall status & active profiles
+  <span class="term-cyan">apex-gpg</span>          Display GPG release signing authority & fingerprints
+  <span class="term-cyan">apex-cache</span>        Inspect or prune /var/cache/apex-build (--prune dnf|apt|pacman|all)
+  <span class="term-cyan">run-container-build</span> Simulate containerized appliance ISO generation
   <span class="term-cyan">apex-clean-storage</span> Simulate deep system storage reclamation
   <span class="term-cyan">manage-assets</span>      Inspect branding assets and custom drop-in folder
   <span class="term-cyan">build-iso</span>         Simulate the universal Live ISO generator script
@@ -238,7 +242,7 @@ Use: <span class="term-yellow">apex-fetch-model --get &lt;model-name&gt;</span> 
         } else if (flag === '--get') {
           const modelName = parts[2] || 'sd-turbo';
           this.appendOutput(`
-<pre>[+] Fetching model: <span class="term-cyan">${modelName}</span>
+<pre>[+] Fetching model: <span class="term-cyan">${this.escapeHtml(modelName)}</span>
 [+] Target Directory: /var/lib/comfyui/models/checkpoints/
 [+] Downloading: 100% [==================================] 2.1 GB (78.4 MB/s)
 [+] Verifying SHA-256 checksum... <span class="term-green">OK</span>
@@ -258,6 +262,129 @@ a8f192b0c3d4  ghcr.io/comfyanonymous/comfyui:cu124  python main.py --...  2 hour
         } else {
           this.appendOutput(`<pre>Emulated podman. Try: <span class="term-cyan">podman ps</span></pre>`);
         }
+        break;
+
+      case 'apex-gpg':
+        this.appendOutput(`
+<pre><span class="term-bold term-cyan">==================================================================</span>
+<span class="term-bold">           Apex OS GPG Release Signing Authority (v1.0.0)         </span>
+<span class="term-bold term-cyan">==================================================================</span>
+  Key ID:       <span class="term-yellow">7B3D9656E9326201</span> [Ed25519 - No Expiration]
+  Fingerprint:  <span class="term-cyan">EFCB 642C 5A66 6DD9 5C60 01E7 7B3D 9656 E932 6201</span>
+  User ID:      <span class="term-green">Apex OS Release Signing Key &lt;security@apex-os.org&gt;</span>
+  Keyring:      /app/applet/.gnupg-apex/ (Permissions: 0700)
+  Public Key:   <span class="term-blue">/etc/pki/rpm-gpg/RPM-GPG-KEY-apex-release</span>
+  Status:       <span class="term-green">ACTIVE &amp; TRUSTED</span>
+
+  Signing Pipelines:
+    • RPM Packages:    <span class="term-cyan">rpmsign --addsign --key-id 7B3D9656E9326201</span>
+    • Repo Metadata:   <span class="term-cyan">gpg --detach-sign --armor repomd.xml</span>
+    • ISO Manifest:    <span class="term-cyan">gpg --clearsign SHA256SUMS.txt</span>
+<span class="term-bold term-cyan">==================================================================</span></pre>`);
+        break;
+
+      case 'apex-cache':
+      case './scripts/setup-cache.sh':
+      case 'scripts/setup-cache.sh': {
+        const subArg = parts[1] || '--status';
+        if (subArg === '--prune') {
+          const pruneTarget = (parts[2] || '').toLowerCase();
+          if (pruneTarget === 'dnf') {
+            this.appendOutput(`
+<pre><span class="term-bold">=== Pruning DNF Package Cache (/var/cache/apex-build/dnf) ===</span>
+[+] Running: <span class="term-cyan">dnf clean all --setopt=cachedir=/var/cache/apex-build/dnf</span>
+[+] Removing 4,821 cached RPM packages...
+[+] Rebuilding shared sticky directory (/var/cache/apex-build/dnf, mode 1777)
+<span class="term-bold term-green">[✓] DNF cache pruned successfully. Reclaimed: 18.4 GB</span></pre>`);
+          } else if (pruneTarget === 'apt') {
+            this.appendOutput(`
+<pre><span class="term-bold">=== Pruning APT Package Cache (/var/cache/apex-build/apt) ===</span>
+[+] Running: <span class="term-cyan">apt-get clean -o Dir::Cache::archives=/var/cache/apex-build/apt/archives</span>
+[+] Removing 3,150 cached DEB archives...
+[+] Restoring partial staging dir (/var/cache/apex-build/apt/archives/partial, mode 1777)
+<span class="term-bold term-green">[✓] APT cache pruned successfully. Reclaimed: 12.1 GB</span></pre>`);
+          } else if (pruneTarget === 'pacman') {
+            this.appendOutput(`
+<pre><span class="term-bold">=== Pruning Pacman Package Cache (/var/cache/apex-build/pacman) ===</span>
+[+] Running: <span class="term-cyan">paccache -rk0 -c /var/cache/apex-build/pacman</span>
+[+] Removing 1,280 cached .pkg.tar.zst archives...
+[+] Rebuilding shared sticky directory (/var/cache/apex-build/pacman, mode 1777)
+<span class="term-bold term-green">[✓] Pacman cache pruned successfully. Reclaimed: 9.7 GB</span></pre>`);
+          } else if (pruneTarget === 'all') {
+            this.appendOutput(`
+<pre><span class="term-bold">=== Cleaning All Apex OS Package Caches (/var/cache/apex-build) ===</span>
+[+] Purged /var/cache/apex-build/dnf    (4,821 RPMs -> <span class="term-green">18.4 GB freed</span>)
+[+] Purged /var/cache/apex-build/apt    (3,150 DEBs -> <span class="term-green">12.1 GB freed</span>)
+[+] Purged /var/cache/apex-build/pacman (1,280 PKGs -> <span class="term-green">9.7 GB freed</span>)
+[+] Reinitialized sticky 1777 directory layout under /var/cache/apex-build
+<span class="term-bold term-green">[✓] Total Cache Reclaimed: 40.2 GB</span></pre>`);
+          } else {
+            this.appendOutput(`<pre><span class="term-yellow">Usage: apex-cache --prune [dnf|apt|pacman|all]</span></pre>`);
+          }
+        } else if (subArg === '--clean') {
+          this.appendOutput(`
+<pre><span class="term-bold">=== Cleaning All Apex OS Package Caches (/var/cache/apex-build) ===</span>
+[+] Purged /var/cache/apex-build/dnf    (4,821 RPMs -> <span class="term-green">18.4 GB freed</span>)
+[+] Purged /var/cache/apex-build/apt    (3,150 DEBs -> <span class="term-green">12.1 GB freed</span>)
+[+] Purged /var/cache/apex-build/pacman (1,280 PKGs -> <span class="term-green">9.7 GB freed</span>)
+[+] Reinitialized sticky 1777 directory layout under /var/cache/apex-build
+<span class="term-bold term-green">[✓] Total Cache Reclaimed: 40.2 GB</span></pre>`);
+        } else {
+          this.appendOutput(`
+<pre><span class="term-bold term-cyan">==================================================================</span>
+<span class="term-bold">       Apex OS Multi-Distribution Package Cache (/var/cache)      </span>
+<span class="term-bold term-cyan">==================================================================</span>
+  Cache Root:   <span class="term-cyan">/var/cache/apex-build</span> (Mode: 1777 shared sticky)
+  
+  Ecosystem Storage Metrics:
+    [DNF / RPM]   Size: <span class="term-green">18.4 GB</span>  | Cached Packages: <span class="term-yellow">4,821 RPMs</span>
+    [APT / DEB]   Size: <span class="term-green">12.1 GB</span>  | Cached Packages: <span class="term-yellow">3,150 DEBs</span>
+    [Pacman/PKG]  Size: <span class="term-green">9.7 GB</span>   | Cached Packages: <span class="term-yellow">1,280 PKGs</span>
+    [Mock Root]   Size: <span class="term-green">4.2 GB</span>   | Active Chroots:   <span class="term-yellow">EL9 x86_64</span>
+  
+  Cache Efficiency:
+    • Repeat Build Acceleration: <span class="term-green">~3.2x faster</span> (22m -> 6m 45s)
+    • Network Bandwidth Saved:   <span class="term-cyan">44.4 GB per full matrix cycle</span>
+    • DNF keepcache=1 status:    <span class="term-green">ENABLED</span>
+<span class="term-bold term-cyan">==================================================================</span></pre>`);
+        }
+        break;
+      }
+
+      case 'dnf':
+        if (parts[1] === 'clean') {
+          this.appendOutput(`<pre>[+] Executed DNF clean targeting <span class="term-cyan">/var/cache/apex-build/dnf</span> -> <span class="term-green">18.4 GB freed</span></pre>`);
+        } else {
+          this.appendOutput(`<pre>Emulated dnf. Try: <span class="term-cyan">dnf clean all --setopt=cachedir=/var/cache/apex-build/dnf</span></pre>`);
+        }
+        break;
+
+      case 'apt-get':
+        if (parts[1] === 'clean') {
+          this.appendOutput(`<pre>[+] Executed APT archive clean targeting <span class="term-cyan">/var/cache/apex-build/apt/archives</span> -> <span class="term-green">12.1 GB freed</span></pre>`);
+        } else {
+          this.appendOutput(`<pre>Emulated apt-get. Try: <span class="term-cyan">apt-get clean -o Dir::Cache::archives=/var/cache/apex-build/apt/archives</span></pre>`);
+        }
+        break;
+
+      case 'paccache':
+        this.appendOutput(`<pre>[+] Executed paccache -rk0 targeting <span class="term-cyan">/var/cache/apex-build/pacman</span> -> <span class="term-green">9.7 GB freed</span></pre>`);
+        break;
+
+      case 'run-container-build':
+        this.appendOutput(`
+<pre><span class="term-bold">[+] Launching Apex OS Container Appliance (Podman)</span>
+[+] Containerfile: <span class="term-cyan">Containerfile.builder</span> (Fedora 44 Base)
+[+] Image:         <span class="term-yellow">apex-iso-builder:latest</span>
+[+] Engine:        podman 5.0.2 (rootless + privileged loop mounts)
+[+] Mounted Volumes:
+    • /dev:/dev (loop control active)
+    • /var/cache/apex-build:/var/cache/apex-build:z
+    • /workspace:/workspace:z
+    • /out:/out:z
+[+] Executing Container Command:
+    <span class="term-cyan">./scripts/build-iso.sh --distro fedora --release 44 --spin ai --use-cache --gpg-sign --outdir /out</span>
+[✓] Output Target: <span class="term-green">/out/Apex-Fedora-Ai-Live-44_x86_64.iso</span> (Signed SHA256SUMS.txt.asc generated)</pre>`);
         break;
 
       case 'zramctl':

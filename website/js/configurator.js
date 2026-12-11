@@ -13,7 +13,10 @@ class ApexConfigurator {
       cuda: true,
       zram: true,
       flatpak: true,
-      dev: true
+      dev: true,
+      cache: true,
+      gpg: true,
+      container: false
     };
 
     // Build tracker simulation state
@@ -85,11 +88,17 @@ class ApexConfigurator {
     const chkZram = document.getElementById('chk-zram');
     const chkFlatpak = document.getElementById('chk-flatpak');
     const chkDev = document.getElementById('chk-dev');
+    const chkCache = document.getElementById('chk-cache');
+    const chkGpg = document.getElementById('chk-gpg');
+    const chkContainer = document.getElementById('chk-container');
 
     if (chkCuda) chkCuda.addEventListener('change', (e) => { this.options.cuda = e.target.checked; this.render(); this.resetBuildTracker(true); });
     if (chkZram) chkZram.addEventListener('change', (e) => { this.options.zram = e.target.checked; this.render(); this.resetBuildTracker(true); });
     if (chkFlatpak) chkFlatpak.addEventListener('change', (e) => { this.options.flatpak = e.target.checked; this.render(); this.resetBuildTracker(true); });
     if (chkDev) chkDev.addEventListener('change', (e) => { this.options.dev = e.target.checked; this.render(); this.resetBuildTracker(true); });
+    if (chkCache) chkCache.addEventListener('change', (e) => { this.options.cache = e.target.checked; this.render(); this.resetBuildTracker(true); });
+    if (chkGpg) chkGpg.addEventListener('change', (e) => { this.options.gpg = e.target.checked; this.render(); this.resetBuildTracker(true); });
+    if (chkContainer) chkContainer.addEventListener('change', (e) => { this.options.container = e.target.checked; this.render(); this.resetBuildTracker(true); });
 
     // Bind Host Prerequisite Checkboxes
     const chkPrereqRoot = document.getElementById('chk-prereq-root');
@@ -141,11 +150,18 @@ class ApexConfigurator {
     if (copyBtn) {
       copyBtn.addEventListener('click', () => {
         const cmdText = document.getElementById('code-command-output').innerText;
-        navigator.clipboard.writeText(cmdText).then(() => {
-          if (window.showToast) {
-            window.showToast('Build command copied to clipboard!');
-          }
-        });
+        const copyFn = window.copyTextToClipboard || ((t) => navigator.clipboard.writeText(t));
+        copyFn(cmdText)
+          .then(() => {
+            if (window.showToast) {
+              window.showToast('Build command copied to clipboard!');
+            }
+          })
+          .catch(() => {
+            if (window.showToast) {
+              window.showToast('Unable to access clipboard. Copy command manually.', 'warning');
+            }
+          });
       });
     }
 
@@ -179,11 +195,18 @@ class ApexConfigurator {
         const plainLogs = this.logEntries
           .map(entry => `${entry.ts} [${entry.tag}] ${entry.msg}`)
           .join('\n');
-        navigator.clipboard.writeText(plainLogs || 'No build logs recorded.').then(() => {
-          if (window.showToast) {
-            window.showToast('Build pipeline log copied to clipboard!');
-          }
-        });
+        const copyFn = window.copyTextToClipboard || ((t) => navigator.clipboard.writeText(t));
+        copyFn(plainLogs || 'No build logs recorded.')
+          .then(() => {
+            if (window.showToast) {
+              window.showToast('Build pipeline log copied to clipboard!');
+            }
+          })
+          .catch(() => {
+            if (window.showToast) {
+              window.showToast('Unable to access clipboard. Copy log manually.', 'warning');
+            }
+          });
       });
     }
 
@@ -331,58 +354,67 @@ class ApexConfigurator {
     if (this.options.zram) flagArgs.push('--zram-zstd');
     if (this.options.flatpak) flagArgs.push('--flathub');
     if (this.options.dev) flagArgs.push('--dev-suite');
+    if (this.options.cache) flagArgs.push('--use-cache');
+    else flagArgs.push('--no-cache');
+    if (this.options.gpg) flagArgs.push('--gpg-sign');
+    else flagArgs.push('--no-sign');
     const extraFlagsStr = flagArgs.length ? ' ' + flagArgs.join(' ') : '';
+
+    const isContainer = this.options.container;
+    const runnerPrefix = isContainer
+      ? './scripts/run-container-build.sh'
+      : 'sudo setenforce 0\nsudo ./scripts/build-iso.sh';
 
     // Calculate details based on Distro + Flavor
     if (this.distro === 'fedora') {
-      installerTool = 'livemedia-creator (Lorax)';
+      installerTool = isContainer ? 'Podman Appliance (Containerfile.builder)' : 'livemedia-creator (Lorax)';
       if (this.flavor === 'ai') {
         volId = 'APEX-EDGE-44-AI';
         recipePath = 'kickstarts/apex-edge-44-ai-workstation.ks';
         isoName = 'Apex-Edge-AI-Workstation-Live-44_x86_64.iso';
         description = 'Fedora 44 Rawhide/Branch with GNOME 48/50, NVIDIA CUDA 12.4, ComfyUI Systemd Service & PyTorch 2.6.';
-        buildCommand = `sudo setenforce 0\nsudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai${extraFlagsStr}`;
+        buildCommand = `${runnerPrefix} --distro fedora --release 44 --spin ai${extraFlagsStr}`;
       } else if (this.flavor === 'workstation-kde') {
         volId = 'APEX-EDGE-44-KDE';
         recipePath = 'kickstarts/apex-edge-44-kde.ks';
         isoName = 'Apex-Edge-KDE-Live-44_x86_64.iso';
         description = 'Fedora 44 with KDE Plasma 6 (Wayland-native), SDDM autologin, and BreezeDark branding.';
-        buildCommand = `sudo setenforce 0\nsudo ./scripts/build-iso.sh --distro fedora --release 44 --spin kde${extraFlagsStr}`;
+        buildCommand = `${runnerPrefix} --distro fedora --release 44 --spin kde${extraFlagsStr}`;
       } else if (this.flavor === 'server') {
         volId = 'APEX-EDGE-44-SRV';
         recipePath = 'kickstarts/apex-edge-44-server.ks';
         isoName = 'Apex-Edge-Server-44_x86_64.iso';
         description = 'Fedora 44 Headless Server with Cockpit web console (:9090), Podman 5, and Btrfs subvolumes.';
-        buildCommand = `sudo setenforce 0\nsudo ./scripts/build-iso.sh --distro fedora --release 44 --spin server${extraFlagsStr}`;
+        buildCommand = `${runnerPrefix} --distro fedora --release 44 --spin server${extraFlagsStr}`;
       } else if (this.flavor === 'xfce') {
         volId = 'APEX-EDGE-44-XFCE';
         recipePath = 'kickstarts/apex-edge-44-xfce.ks';
         isoName = 'Apex-Edge-XFCE-Live-44_x86_64.iso';
         description = 'Fedora 44 lightweight desktop with XFCE, LightDM greeter, and low memory footprint.';
-        buildCommand = `sudo setenforce 0\nsudo ./scripts/build-iso.sh --distro fedora --release 44 --spin xfce${extraFlagsStr}`;
+        buildCommand = `${runnerPrefix} --distro fedora --release 44 --spin xfce${extraFlagsStr}`;
       } else {
         volId = 'APEX-EDGE-44-WS';
         recipePath = 'kickstarts/apex-edge-44-workstation.ks';
         isoName = 'Apex-Edge-Workstation-Live-44_x86_64.iso';
         description = 'Fedora 44 Flagship Workstation with GNOME 48, PipeWire, DNF 5, and developer productivity suite.';
-        buildCommand = `sudo setenforce 0\nsudo ./scripts/build-iso.sh --distro fedora --release 44 --spin workstation${extraFlagsStr}`;
+        buildCommand = `${runnerPrefix} --distro fedora --release 44 --spin workstation${extraFlagsStr}`;
       }
     } else if (this.distro === 'arch') {
-      installerTool = 'mkarchiso (Archiso)';
+      installerTool = isContainer ? 'Podman Appliance (mkarchiso)' : 'mkarchiso (Archiso)';
       volId = 'APEX_VELOCITY';
       recipePath = 'archiso/apex-velocity/profiledef.sh';
       isoName = 'Apex-Velocity-Rolling_x86_64.iso';
       description = 'Arch Linux rolling release, GNOME 48 Wayland, Calamares installer, Snapper/Btrfs, and PipeWire.';
       buildCommand = `sudo ./scripts/build-arch-iso.sh${extraFlagsStr}`;
     } else if (this.distro === 'debian') {
-      installerTool = 'live-build (Debian Trixie)';
+      installerTool = isContainer ? 'Podman Appliance (live-build)' : 'live-build (Debian Trixie)';
       volId = 'APEX_HORIZON_13';
       recipePath = 'livebuild/apex-horizon/auto/config';
       isoName = 'Apex-Horizon-13-Trixie_amd64.iso';
       description = 'Debian 13 (Trixie), non-free firmware, Calamares installer, GNOME 48, and hybrid live ISO.';
       buildCommand = `sudo ./scripts/build-debian-iso.sh${extraFlagsStr}`;
     } else if (this.distro === 'ubuntu') {
-      installerTool = 'live-build (Casper LTS)';
+      installerTool = isContainer ? 'Podman Appliance (Casper LTS)' : 'live-build (Casper LTS)';
       if (this.flavor === 'workstation-kde') {
         volId = 'APEX_PULSE_KDE';
         recipePath = 'livebuild/apex-pulse-kde/auto/config';
@@ -397,34 +429,34 @@ class ApexConfigurator {
         buildCommand = `sudo ./scripts/build-ubuntu-iso.sh --desktop gnome${extraFlagsStr}`;
       }
     } else if (this.distro === 'rocky') {
-      installerTool = 'livemedia-creator (Lorax)';
+      installerTool = isContainer ? 'Podman Appliance (Lorax EL9)' : 'livemedia-creator (Lorax)';
       if (this.flavor === 'server') {
         volId = 'APEX-IRON-9-SRV';
         recipePath = 'kickstarts/apex-iron-9-server.ks';
         isoName = 'Apex-Iron-Server-9_x86_64.iso';
         description = 'Rocky Linux 9 Enterprise Server, KVM virtualization, LVM on XFS, and Cockpit web console.';
-        buildCommand = `sudo setenforce 0\nsudo ./scripts/build-iso.sh --distro rocky --release 9 --spin server${extraFlagsStr}`;
+        buildCommand = `${runnerPrefix} --distro rocky --release 9 --spin server${extraFlagsStr}`;
       } else {
         volId = 'APEX-IRON-9-WS';
         recipePath = 'kickstarts/apex-iron-9-workstation.ks';
         isoName = 'Apex-Iron-Workstation-Live-9_x86_64.iso';
         description = 'Rocky Linux 9 Enterprise Workstation, GNOME 40 enterprise baseline, PipeWire, and EPEL 9.';
-        buildCommand = `sudo setenforce 0\nsudo ./scripts/build-iso.sh --distro rocky --release 9 --spin workstation${extraFlagsStr}`;
+        buildCommand = `${runnerPrefix} --distro rocky --release 9 --spin workstation${extraFlagsStr}`;
       }
     } else if (this.distro === 'alma') {
-      installerTool = 'livemedia-creator (Lorax)';
+      installerTool = isContainer ? 'Podman Appliance (Lorax EL9)' : 'livemedia-creator (Lorax)';
       if (this.flavor === 'server') {
         volId = 'APEX-CORE-9-SRV';
         recipePath = 'kickstarts/apex-core-9-server.ks';
         isoName = 'Apex-Core-Server-9_x86_64.iso';
         description = 'AlmaLinux 9 Enterprise Cloud & Compute Server, Cockpit, Podman 5, and LVM storage.';
-        buildCommand = `sudo setenforce 0\nsudo ./scripts/build-iso.sh --distro alma --release 9 --spin server${extraFlagsStr}`;
+        buildCommand = `${runnerPrefix} --distro alma --release 9 --spin server${extraFlagsStr}`;
       } else {
         volId = 'APEX-CORE-9-WS';
         recipePath = 'kickstarts/apex-core-9-workstation.ks';
         isoName = 'Apex-Core-Workstation-Live-9_x86_64.iso';
         description = 'AlmaLinux 9 Community Workstation, GNOME 40 enterprise desktop, PipeWire, and CRB.';
-        buildCommand = `sudo setenforce 0\nsudo ./scripts/build-iso.sh --distro alma --release 9 --spin workstation${extraFlagsStr}`;
+        buildCommand = `${runnerPrefix} --distro alma --release 9 --spin workstation${extraFlagsStr}`;
       }
     }
 

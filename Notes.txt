@@ -527,4 +527,78 @@ sudo rm -rf /var/cache/dnf/*
 mock -r rockylinux-9-x86_64 --clean
 ```
 
+## 7. GPG Release Signing, Multi-Distro Repositories & Package Caching
+
+### 7.1 Apex OS GPG Signing Pipeline (`scripts/setup-gpg.sh`)
+```bash
+# Initialize release signing keypair (unattended Ed25519)
+./scripts/setup-gpg.sh --init-key
+
+# Export public key to rpmbuild/SOURCES and /etc/pki/rpm-gpg/
+./scripts/setup-gpg.sh --export-pubkey
+
+# Cryptographically sign RPM packages in a directory
+./scripts/setup-gpg.sh --sign-rpms rpmbuild/RPMS
+
+# Sign repository metadata (detached repomd.xml.asc)
+./scripts/setup-gpg.sh --sign-repo /var/www/html/Extras/fedora/44/x86_64
+
+# Sign ISO image and generate clearsigned SHA256SUMS.txt.asc manifest
+./scripts/setup-gpg.sh --sign-iso out/Apex-Fedora-Workstation-Live-44_x86_64.iso
+
+# Verify RPM signature against system / Apex keyring
+rpm -K rpmbuild/RPMS/noarch/apex-release-44-1.fc44.noarch.rpm
+
+# Inspect GPG key status and fingerprint
+./scripts/setup-gpg.sh --status
+```
+
+### 7.2 Multi-Distribution Repository Isolation (`scripts/update-repo.sh`)
+```bash
+# Sync and sign Fedora 44 repository (/var/www/html/Extras/fedora/44/x86_64)
+sudo ./scripts/update-repo.sh --distro fedora --release 44 --sign
+
+# Sync and sign Enterprise Linux 9 repository (/var/www/html/Extras/el9/x86_64)
+sudo ./scripts/update-repo.sh --distro el9 --sign
+
+# Sync both distributions simultaneously
+sudo ./scripts/update-repo.sh --distro all --sign
+
+# Build, sign, and deploy custom RPMs to isolated target
+./scripts/build-rpms.sh --distro all --sign
+```
+
+### 7.3 Multi-Distro Package Caching Engine (`scripts/setup-cache.sh`)
+```bash
+# Initialize persistent cache directories (/var/cache/apex-build/{dnf,apt,pacman,mock})
+sudo ./scripts/setup-cache.sh --init
+
+# Inspect cache utilization, package counts, and hit rates
+sudo ./scripts/setup-cache.sh --status
+
+# Enable keepcache=1 in host /etc/dnf/dnf.conf
+sudo ./scripts/setup-cache.sh --configure-dnf
+
+# Prune individual ecosystem caches under /var/cache/apex-build
+sudo ./scripts/setup-cache.sh --prune dnf
+sudo ./scripts/setup-cache.sh --prune apt
+sudo ./scripts/setup-cache.sh --prune pacman
+
+# Clean all cached packages under /var/cache/apex-build to reclaim disk space
+sudo ./scripts/setup-cache.sh --clean --cache-dir /var/cache/apex-build
+```
+
+### 7.4 Containerized Build Appliance (`Containerfile.builder`)
+```bash
+# Build the container appliance image
+./scripts/run-container-build.sh --build-image
+
+# Run Live ISO build inside the container with loop device and cache mounts
+./scripts/run-container-build.sh --distro fedora --spin ai --use-cache --gpg-sign
+
+# Launch interactive debugging shell inside the build appliance
+./scripts/run-container-build.sh --shell
+```
+
+
 

@@ -108,11 +108,10 @@ def test_device_activation_flow():
         hostname="server-3",
         os_distro="Apex Iron 9"
     )
-    from fastapi import HTTPException
     limit_hit = False
     try:
         api_v1.activate_device(req_act3, DummyRequest())
-    except HTTPException as e:
+    except api_v1.HTTPException as e:
         if e.status_code == 403 and "seat limit reached" in e.detail:
             limit_hit = True
     assert limit_hit, "Expected HTTPException 403 seat limit reached"
@@ -149,6 +148,34 @@ def test_admin_stats():
     assert data["active_keys"] > 0
     assert data["total_activations"] > 0
     print("  [OK] test_admin_stats passed")
+
+
+import unittest
+
+
+class TestActivationServerAPI(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        setup()
+
+    @classmethod
+    def tearDownClass(cls):
+        teardown()
+
+    def test_01_public_key(self):
+        test_public_key()
+
+    def test_02_generate_keys(self):
+        test_generate_keys()
+
+    def test_03_device_activation_flow(self):
+        test_device_activation_flow()
+
+    def test_04_offline_challenge_solver(self):
+        test_offline_challenge_solver()
+
+    def test_05_admin_stats(self):
+        test_admin_stats()
 
 
 if __name__ == "__main__":

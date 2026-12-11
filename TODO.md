@@ -164,7 +164,7 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [x] Generate HiDPI AppStream metadata and icons via `appstream-builder`.
   - [x] Inject compressed metadata using `modifyrepo_c`.
   - [x] Created `scripts/build-rpms.sh` to automate source archive packing and RPM package building.
-  - [ ] Support isolated repository roots for Fedora (`/var/www/html/Extras/fedora/`) and EL9 (`/var/www/html/Extras/el9/`).
+  - [x] Support isolated repository roots for Fedora (`/var/www/html/Extras/fedora/44/x86_64`) and EL9 (`/var/www/html/Extras/el9/x86_64`) via `scripts/update-repo.sh` and `scripts/build-rpms.sh`.
 - [x] **Integrated Administration Tools Suite (`apex-admin-tools` / `vader431/Shell-Scripts`)**
   - [x] Submodule integration: linked `https://github.com/vader431/Shell-Scripts` at `packages/shell-scripts/`.
   - [x] RPM package specification: created `rpmbuild/SPECS/apex-admin-tools.spec` and source archive generator `apex-admin-tools-1.0.0.tar.gz`.
@@ -219,8 +219,8 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
     - [x] SELinux state check (`setenforce 0` verification for `--no-virt`).
     - [x] Root/sudo execution privileges check.
   - [x] Automatic timestamped ISO naming (`Apex-<Distro>-<Spin>-Live-<Release>-$(date +"%Y.%m.%d")_x86_64.iso`) and SHA-256 generation.
-- [ ] **Package Cache Optimization**
-  - [ ] Configure DNF package caching / local squid proxy instructions to prevent re-downloading identical RPMs across successive ISO builds.
+- [x] **Package Cache Optimization**
+  - [x] Configure persistent multi-distro package caching (/var/cache/apex-build/{dnf,apt,pacman,mock}), DNF `keepcache=1` automation, and local caching proxy recipes via `scripts/setup-cache.sh`.
 
 ---
 
@@ -286,10 +286,12 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 
 ## 🔒 GPG Signing, Security Hardening & Repositories
 
-- [ ] **GPG Key Infrastructure**
-  - [ ] Generate dedicated Apex OS release signing key (`RPM-GPG-KEY-apex-release`).
-  - [ ] Add GPG package signing step (`rpm --addsign`) to repository build pipeline.
-  - [ ] Embed public GPG key into `/etc/pki/rpm-gpg/` via `apex-release.spec`.
+- [x] **GPG Key Infrastructure**
+  - [x] Generate dedicated Apex OS release signing key (`RPM-GPG-KEY-apex-release`) via `scripts/setup-gpg.sh --init-key`.
+  - [x] Add GPG package signing step (`rpmsign --addsign`) to repository build pipeline via `scripts/setup-gpg.sh --sign-rpms`.
+  - [x] Embed public GPG key into `/etc/pki/rpm-gpg/` via `apex-release.spec`.
+  - [x] Detach-sign repository metadata (`repomd.xml.asc`) via `scripts/setup-gpg.sh --sign-repo`.
+  - [x] Sign ISO checksum manifests (`SHA256SUMS.txt.asc`) via `scripts/setup-gpg.sh --sign-iso`.
 - [ ] **Security Defaults & Network Hardening**
   - [ ] Set `firewalld` default zone to `FedoraWorkstation` (Apex Edge) and `workstation` (Apex Iron / Apex Core).
   - [ ] Configure hardened SSH daemon defaults (`PermitRootLogin no`, `PasswordAuthentication no` if public keys present).
@@ -325,9 +327,9 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [x] Built Arch Linux PKGBUILD: `packages/arch/apex-licensing/PKGBUILD`.
 
 
-- [ ] **Containerized Build Appliance (`Containerfile.builder`)**
-  - [ ] Multi-stage Podman/Docker container with `lorax`, `createrepo_c`, `appstream-builder`, `mock`, and `dosfstools` pre-installed.
-  - [ ] Script to run `livemedia-creator` inside a privileged container with loop devices mounted safely without host contamination.
+- [x] **Containerized Build Appliance (`Containerfile.builder`)**
+  - [x] Multi-stage Podman/Docker container with `lorax`, `createrepo_c`, `appstream-builder`, `mock`, `rpm-sign`, and `dosfstools` pre-installed (`Containerfile.builder`).
+  - [x] Script to run `livemedia-creator` inside a privileged container with loop devices and persistent package cache mounted safely without host contamination (`scripts/run-container-build.sh`).
 - [ ] **Continuous Integration (GitHub Actions / GitLab CI)**
   - [ ] Automated pull request workflow: `ksvalidator` syntax verification on all `.ks` profiles.
   - [ ] Automated RPM spec file validation via `rpmlint rpmbuild/SPECS/*.spec`.
@@ -337,8 +339,8 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
 
 ## 📦 Distribution & Release Tooling
 
-- [ ] **Release Verification & Manifest Generation**
-  - [ ] Automatically generate SHA-256 and SHA-512 checksum manifests with GPG signatures (`SHA256SUMS.txt.asc`).
+- [x] **Release Verification & Manifest Generation**
+  - [x] Automatically generate SHA-256 and SHA-512 checksum manifests with GPG signatures (`SHA256SUMS.txt.asc`) via `scripts/setup-gpg.sh --sign-iso`.
   - [ ] Extract full package manifest (`rpm -qa --qf "%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n"`) for each generated ISO.
   - [ ] Generate `.torrent` and `.zsync` files to facilitate efficient community downloading and delta updating.
 
@@ -370,4 +372,6 @@ Task list and technical roadmap for custom Fedora (F43/F44) and Enterprise Linux
   - [x] Built tabbed developer **Quickstart Guide** with host preparation recipes for RPM, Arch, and Debian/Ubuntu systems.
   - [x] Integrated **Apex Control Center Showcase** featuring the unified administration suite, web management console, package formats (.rpm, .deb, Arch PKGBUILD), and interactive terminal simulator commands (`apex-admin`, `apex-firewall`, `apex-clean-storage`).
   - [x] Built in-browser **Branding & Asset Studio** (`website/js/asset-studio.js`) with drag-and-drop image uploads, client-side circular avatar renderer, real-time Desktop and GDM/SDDM Login Screen simulation, turnkey `.zip` package export with pre-generated RPM specs & XML catalogs, and one-click import command generator.
+  - [x] Enhanced **Hardware Support Matrix** (`#hardware`) with visual 'Recommended Standard', 'Best Performance', 'Rolling Power User', 'Low-RAM Target', and 'Enterprise Server' badges, column pills (`Primary Platform`, `High Efficiency`, `Emerging Tier`), row accent highlights, and a target key legend.
+  - [x] Added **Storage Optimization** panel in **Control Center** (`#admin-tools`) providing one-click shell commands and simulated pruning controls for DNF, APT, and Pacman package caches under `/var/cache/apex-build`, backed by `--prune` support in `scripts/setup-cache.sh`.
 

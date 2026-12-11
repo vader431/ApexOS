@@ -541,6 +541,144 @@
 
         </div>
 
+        <!-- Storage Optimization Panel -->
+        <div class="storage-opt-panel" id="storage-opt-panel" aria-labelledby="storage-opt-heading">
+          <div class="storage-opt-header">
+            <div class="storage-opt-title-block">
+              <div class="storage-opt-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="storage-opt-title" id="storage-opt-heading">Storage Optimization</h3>
+                <p class="storage-opt-subtitle">
+                  One-click shell commands to prune persistent DNF, APT, and Pacman build caches inside <code>/var/cache/apex-build</code>.
+                </p>
+              </div>
+            </div>
+            <div class="storage-opt-summary">
+              <div class="storage-opt-total-wrap">
+                <span class="storage-opt-total-label">Cached Footprint</span>
+                <span class="storage-opt-total-val" id="storage-total-size">40.2 GB</span>
+                <span class="storage-opt-total-meta" id="storage-total-pkgs">9,251 packages</span>
+              </div>
+              <button type="button" class="storage-btn storage-btn-ghost" id="storage-reset-btn" title="Restore simulated cache metrics">
+                Reset Preview
+              </button>
+            </div>
+          </div>
+
+          <div class="storage-opt-grid">
+            <!-- DNF / RPM Cache -->
+            <div class="storage-opt-col" data-cache-card="dnf">
+              <div class="storage-col-top">
+                <div class="storage-col-identity">
+                  <h4 class="storage-col-title">DNF / RPM Cache</h4>
+                  <div class="storage-col-editions">Apex Edge · Apex Iron · Apex Core</div>
+                </div>
+                <span class="storage-col-status is-cached" id="storage-status-dnf">Cached</span>
+              </div>
+
+              <div class="storage-col-meta">
+                <code class="storage-col-path">/var/cache/apex-build/dnf</code>
+                <span class="storage-col-metrics" id="storage-metrics-dnf">18.4 GB · 4,821 RPMs</span>
+              </div>
+
+              <div class="storage-cmd-box">
+                <code id="storage-cmd-dnf">sudo dnf clean all --setopt=cachedir=/var/cache/apex-build/dnf && sudo rm -rf /var/cache/apex-build/dnf/*</code>
+              </div>
+
+              <div class="storage-col-actions">
+                <button type="button" class="storage-btn storage-btn-secondary storage-copy-btn" data-copy-target="storage-cmd-dnf" data-ecosystem="DNF">
+                  Copy Command
+                </button>
+                <button type="button" class="storage-btn storage-btn-primary storage-prune-btn" data-prune-target="dnf">
+                  Simulate Prune
+                </button>
+              </div>
+            </div>
+
+            <!-- APT / DEB Cache -->
+            <div class="storage-opt-col" data-cache-card="apt">
+              <div class="storage-col-top">
+                <div class="storage-col-identity">
+                  <h4 class="storage-col-title">APT / DEB Cache</h4>
+                  <div class="storage-col-editions">Apex Horizon · Apex Pulse</div>
+                </div>
+                <span class="storage-col-status is-cached" id="storage-status-apt">Cached</span>
+              </div>
+
+              <div class="storage-col-meta">
+                <code class="storage-col-path">/var/cache/apex-build/apt</code>
+                <span class="storage-col-metrics" id="storage-metrics-apt">12.1 GB · 3,150 DEBs</span>
+              </div>
+
+              <div class="storage-cmd-box">
+                <code id="storage-cmd-apt">sudo apt-get clean -o Dir::Cache::archives=/var/cache/apex-build/apt/archives && sudo rm -rf /var/cache/apex-build/apt/archives/*.deb</code>
+              </div>
+
+              <div class="storage-col-actions">
+                <button type="button" class="storage-btn storage-btn-secondary storage-copy-btn" data-copy-target="storage-cmd-apt" data-ecosystem="APT">
+                  Copy Command
+                </button>
+                <button type="button" class="storage-btn storage-btn-primary storage-prune-btn" data-prune-target="apt">
+                  Simulate Prune
+                </button>
+              </div>
+            </div>
+
+            <!-- Pacman / PKG Cache -->
+            <div class="storage-opt-col" data-cache-card="pacman">
+              <div class="storage-col-top">
+                <div class="storage-col-identity">
+                  <h4 class="storage-col-title">Pacman / PKG Cache</h4>
+                  <div class="storage-col-editions">Apex Velocity · Arch Rolling</div>
+                </div>
+                <span class="storage-col-status is-cached" id="storage-status-pacman">Cached</span>
+              </div>
+
+              <div class="storage-col-meta">
+                <code class="storage-col-path">/var/cache/apex-build/pacman</code>
+                <span class="storage-col-metrics" id="storage-metrics-pacman">9.7 GB · 1,280 PKGs</span>
+              </div>
+
+              <div class="storage-cmd-box">
+                <code id="storage-cmd-pacman">sudo paccache -rk0 -c /var/cache/apex-build/pacman 2>/dev/null || sudo rm -rf /var/cache/apex-build/pacman/*.pkg.tar.*</code>
+              </div>
+
+              <div class="storage-col-actions">
+                <button type="button" class="storage-btn storage-btn-secondary storage-copy-btn" data-copy-target="storage-cmd-pacman" data-ecosystem="Pacman">
+                  Copy Command
+                </button>
+                <button type="button" class="storage-btn storage-btn-primary storage-prune-btn" data-prune-target="pacman">
+                  Simulate Prune
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="storage-opt-footer">
+            <div class="storage-footer-cmd-wrap">
+              <span class="storage-footer-label">Full Matrix Prune Script</span>
+              <code class="storage-footer-cmd" id="storage-cmd-all">sudo ./scripts/setup-cache.sh --clean --cache-dir /var/cache/apex-build</code>
+            </div>
+            <div class="storage-footer-actions">
+              <button type="button" class="storage-btn storage-btn-secondary storage-copy-btn" data-copy-target="storage-cmd-all" data-ecosystem="All Caches">
+                Copy Full Prune
+              </button>
+              <button type="button" class="storage-btn storage-btn-amber" id="storage-prune-all-btn">
+                Prune All Caches
+              </button>
+              <button type="button" class="storage-btn storage-btn-ghost" id="storage-inspect-cache-btn">
+                Inspect Status
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Master Launcher Banner -->
         <div style="margin-top: 2.5rem; background: var(--bg-surface); border: 1px solid var(--border-glow); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
           <div>
@@ -815,10 +953,13 @@
           <button class="quick-cmd-btn" onclick="window.runTermCommand('motd')">motd</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-admin')">apex-admin</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-firewall')">apex-firewall</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-gpg')">apex-gpg</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-cache')">apex-cache</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-clean-storage')">apex-clean-storage</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('manage-assets')">manage-assets</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('editions')">editions</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('build-iso')">build-iso</button>
+          <button class="quick-cmd-btn" onclick="window.runTermCommand('run-container-build')">run-container-build</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('apex-fetch-model --list')">apex-fetch-model</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('podman ps')">podman ps</button>
           <button class="quick-cmd-btn" onclick="window.runTermCommand('zramctl')">zramctl</button>
@@ -933,6 +1074,27 @@
                   <div class="checkbox-text">
                     <span class="checkbox-title">Developer Suite (VS Code, Chrome, Git tools)</span>
                     <span class="checkbox-desc">Pre-bundle modern IDEs, PowerShell, and compilation toolchains.</span>
+                  </div>
+                </label>
+                <label class="checkbox-item" for="chk-cache">
+                  <input type="checkbox" id="chk-cache" checked>
+                  <div class="checkbox-text">
+                    <span class="checkbox-title">Local Package Cache (--use-cache)</span>
+                    <span class="checkbox-desc">Persist DNF/APT/Pacman caches at /var/cache/apex-build to eliminate re-downloads.</span>
+                  </div>
+                </label>
+                <label class="checkbox-item" for="chk-gpg">
+                  <input type="checkbox" id="chk-gpg" checked>
+                  <div class="checkbox-text">
+                    <span class="checkbox-title">GPG Release Signing (--gpg-sign)</span>
+                    <span class="checkbox-desc">Cryptographically sign generated ISO and SHA256SUMS with RPM-GPG-KEY-apex-release.</span>
+                  </div>
+                </label>
+                <label class="checkbox-item" for="chk-container">
+                  <input type="checkbox" id="chk-container">
+                  <div class="checkbox-text">
+                    <span class="checkbox-title">Container Appliance Runner</span>
+                    <span class="checkbox-desc">Build inside hermetic Podman appliance container (run-container-build.sh).</span>
                   </div>
                 </label>
               </div>
@@ -1181,29 +1343,72 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
           </p>
         </div>
 
+        <!-- Matrix Badges & Target Key Legend -->
+        <div class="hw-legend-bar">
+          <span class="hw-legend-title">Deployment Target Badges:</span>
+          <span class="recom-badge recommended"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Recommended Standard</span>
+          <span class="recom-badge best-perf"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Best Performance</span>
+          <span class="recom-badge power-user"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Rolling Power User</span>
+          <span class="recom-badge lightweight"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg> Low-RAM Target</span>
+          <span class="recom-badge enterprise"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Enterprise Server</span>
+        </div>
+
         <!-- Comparative Hardware Table Wrapper -->
         <div class="hw-table-container">
           <table class="hw-table">
             <thead>
               <tr>
-                <th scope="col" style="min-width: 190px;">Edition &amp; Baseline</th>
-                <th scope="col" style="min-width: 140px;">x86_64 (64-bit PC)</th>
-                <th scope="col" style="min-width: 140px;">aarch64 (ARM64)</th>
-                <th scope="col" style="min-width: 140px;">riscv64 (RISC-V)</th>
-                <th scope="col" style="min-width: 170px;">Min / Rec RAM</th>
-                <th scope="col" style="min-width: 250px;">GPU &amp; Display Acceleration</th>
+                <th scope="col" style="min-width: 220px;">
+                  <div class="hw-th-header">
+                    <span>Edition &amp; Baseline</span>
+                  </div>
+                </th>
+                <th scope="col" style="min-width: 160px;">
+                  <div class="hw-th-header">
+                    <span>x86_64 (64-bit PC)</span>
+                    <span class="recom-col-pill primary">Primary Platform</span>
+                  </div>
+                </th>
+                <th scope="col" style="min-width: 160px;">
+                  <div class="hw-th-header">
+                    <span>aarch64 (ARM64)</span>
+                    <span class="recom-col-pill efficiency">High Efficiency</span>
+                  </div>
+                </th>
+                <th scope="col" style="min-width: 160px;">
+                  <div class="hw-th-header">
+                    <span>riscv64 (RISC-V)</span>
+                    <span class="recom-col-pill preview">Emerging Tier</span>
+                  </div>
+                </th>
+                <th scope="col" style="min-width: 170px;">
+                  <div class="hw-th-header">
+                    <span>Min / Rec RAM</span>
+                  </div>
+                </th>
+                <th scope="col" style="min-width: 260px;">
+                  <div class="hw-th-header">
+                    <span>GPU &amp; Display Acceleration</span>
+                  </div>
+                </th>
               </tr>
             </thead>
             <tbody>
               <!-- Row 1: Apex Edge Workstation -->
-              <tr>
+              <tr class="row-recommended">
                 <td>
-                  <div class="hw-edition-title">Apex Edge Workstation</div>
+                  <div class="hw-edition-title-wrap">
+                    <span class="hw-edition-title">Apex Edge Workstation</span>
+                    <span class="recom-badge recommended">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Recommended Desktop
+                    </span>
+                  </div>
                   <div class="hw-edition-meta">Fedora 44 • GNOME 48 / Plasma 6</div>
                 </td>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
                   <div class="tier-subtext">Live ISO &amp; Anaconda</div>
+                  <span class="recom-pill rec"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Optimal PC Target</span>
                 </td>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
@@ -1225,18 +1430,25 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
               </tr>
 
               <!-- Row 2: Apex Edge AI Studio -->
-              <tr>
+              <tr class="row-best-perf">
                 <td>
-                  <div class="hw-edition-title">Apex Edge AI Studio</div>
+                  <div class="hw-edition-title-wrap">
+                    <span class="hw-edition-title">Apex Edge AI Studio</span>
+                    <span class="recom-badge best-perf">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Best Performance
+                    </span>
+                  </div>
                   <div class="hw-edition-meta">Fedora 44 • ComfyUI + PyTorch 2.6</div>
                 </td>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
                   <div class="tier-subtext">CUDA 12.4 &amp; ROCm 6.2</div>
+                  <span class="recom-pill perf"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Peak GPU Compute</span>
                 </td>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
                   <div class="tier-subtext">Jetson AGX Orin, Ampere</div>
+                  <span class="recom-pill opt-arm"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> AGX Orin Lead</span>
                 </td>
                 <td>
                   <span class="tier-badge tier-3">Tier 3 Experimental</span>
@@ -1256,19 +1468,25 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
               <!-- Row 3: Apex Velocity -->
               <tr>
                 <td>
-                  <div class="hw-edition-title">Apex Velocity</div>
+                  <div class="hw-edition-title-wrap">
+                    <span class="hw-edition-title">Apex Velocity</span>
+                    <span class="recom-badge power-user">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Rolling Power User
+                    </span>
+                  </div>
                   <div class="hw-edition-meta">Arch Linux Rolling • Calamares</div>
                 </td>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
                   <div class="tier-subtext">mkarchiso Rolling Tree</div>
+                  <span class="recom-pill perf">Bleeding-Edge Kernel</span>
                 </td>
                 <td>
                   <span class="tier-badge tier-2">Tier 2 Community</span>
                   <div class="tier-subtext">ALARM Kernel / RK3588</div>
                 </td>
                 <td>
-                  <span class="tier-3 tier-badge">Tier 3 Experimental</span>
+                  <span class="tier-badge tier-3">Tier 3 Experimental</span>
                   <div class="tier-subtext">archriscv SIG Port</div>
                 </td>
                 <td>
@@ -1283,9 +1501,14 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
               </tr>
 
               <!-- Row 4: Apex Pulse -->
-              <tr>
+              <tr class="row-recommended">
                 <td>
-                  <div class="hw-edition-title">Apex Pulse</div>
+                  <div class="hw-edition-title-wrap">
+                    <span class="hw-edition-title">Apex Pulse</span>
+                    <span class="recom-badge recommended">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Recommended LTS
+                    </span>
+                  </div>
                   <div class="hw-edition-meta">Ubuntu LTS • Flatpak-First &amp; Debs</div>
                 </td>
                 <td>
@@ -1295,6 +1518,7 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
                   <div class="tier-subtext">Certified OEM ARM Laptops</div>
+                  <span class="recom-pill opt-arm"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> Top ARM Laptop Support</span>
                 </td>
                 <td>
                   <span class="tier-badge tier-2">Tier 2 Preview</span>
@@ -1312,14 +1536,20 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
               </tr>
 
               <!-- Row 5: Apex Horizon -->
-              <tr>
+              <tr class="row-lightweight">
                 <td>
-                  <div class="hw-edition-title">Apex Horizon</div>
+                  <div class="hw-edition-title-wrap">
+                    <span class="hw-edition-title">Apex Horizon</span>
+                    <span class="recom-badge lightweight">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg> Best Low-RAM Target
+                    </span>
+                  </div>
                   <div class="hw-edition-meta">Debian 13 (Trixie) • Calamares</div>
                 </td>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
                   <div class="tier-subtext">live-build Hybrid ISO</div>
+                  <span class="recom-pill light">Legacy PC Savior</span>
                 </td>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
@@ -1328,6 +1558,7 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
                   <div class="tier-subtext">Official Debian 13 Arch</div>
+                  <span class="recom-pill rec">Tier 1 RISC-V Leader</span>
                 </td>
                 <td>
                   <div class="hw-ram-val">2 GB <span class="hw-ram-sep">/</span> 4 GB</div>
@@ -1341,18 +1572,25 @@ sudo ./scripts/build-iso.sh --distro fedora --release 44 --spin ai</div>
               </tr>
 
               <!-- Row 6: Apex Iron & Core -->
-              <tr>
+              <tr class="row-enterprise">
                 <td>
-                  <div class="hw-edition-title">Apex Iron &amp; Core</div>
+                  <div class="hw-edition-title-wrap">
+                    <span class="hw-edition-title">Apex Iron &amp; Core</span>
+                    <span class="recom-badge enterprise">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Recommended Server
+                    </span>
+                  </div>
                   <div class="hw-edition-meta">Rocky 9 / AlmaLinux 9 • Enterprise</div>
                 </td>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
                   <div class="tier-subtext">Enterprise LVM on XFS</div>
+                  <span class="recom-pill enterprise">KVM Virtualization Lead</span>
                 </td>
                 <td>
                   <span class="tier-badge tier-1">Tier 1 Verified</span>
                   <div class="tier-subtext">Neoverse, Ampere Altra</div>
+                  <span class="recom-pill opt-arm"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> Enterprise ARM Cloud</span>
                 </td>
                 <td>
                   <span class="tier-badge tier-3">Tier 3 Experimental</span>
